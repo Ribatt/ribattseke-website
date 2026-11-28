@@ -606,7 +606,7 @@
             <button class="dash-quick-btn" onclick="lmsDashEnterLevel(5)">
               <span class="dash-quick-icon">&#128202;</span>Predictor
             </button>
-            <button class="dash-quick-btn" onclick="window.open('https://www.youtube.com/@ribattseke','_blank')">
+            <button class="dash-quick-btn" onclick="window.open('https://www.youtube.com/@tseke','_blank')">
               <span class="dash-quick-icon">&#9654;</span>YouTube
             </button>
             <button class="dash-quick-btn" onclick="window.open('https://wa.me/27724748888','_blank')">
@@ -617,21 +617,29 @@
           <!-- Achievements strip -->
           <div class="dash-achievements" id="dash-achievements-row"></div>
 
-          <!-- My Courses -->
+          <!-- My Courses — Level Accordion -->
           <div class="dash-section-hd">
             <span>My Courses</span>
-            <span style="font-size:9.5px;font-weight:600;color:var(--fg3);">Tap a book to study</span>
+            <span style="font-size:9.5px;font-weight:600;color:var(--fg3);">Tap a level to study</span>
           </div>
+          <style>
+            .dash-acc-book{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px;cursor:pointer;border:1px solid var(--border);margin-bottom:5px;background:var(--bg-alt);transition:border-color .15s;}
+            .dash-acc-book:hover{border-color:var(--amb);}
+            .dash-acc-num{width:22px;height:22px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:800;color:#fff;flex-shrink:0;}
+            .dash-acc-label{flex:1;min-width:0;font-size:12px;font-weight:600;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+            .dash-acc-arr{color:var(--fg3);flex-shrink:0;font-size:10px;transition:transform .2s;}
+            .dash-acc-arr.open{transform:rotate(180deg);}
+          </style>
           <div id="lms-course-cards" style="margin-bottom:16px;">
 
-            <!-- Book 1 -->
+            <!-- Level 1 — single book, direct entry -->
             <div class="dash-course-card" onclick="lmsDashEnterLevel(1)" style="border-left:4px solid #1E8540;">
               <div class="dash-cc-top">
                 <div class="dash-cc-icon" style="background:#1E8540;">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
                 </div>
                 <div class="dash-cc-info">
-                  <div class="dash-cc-eyebrow">Book 1 &mdash; Level 1</div>
+                  <div class="dash-cc-eyebrow">Level 1 &mdash; 1 Book</div>
                   <div class="dash-cc-title">Orientation &amp; Regulatory Framework</div>
                   <div class="dash-cc-desc">OHS Act, EIR 2009, DoEL registration, exam structure, SANS navigation</div>
                 </div>
@@ -640,14 +648,14 @@
               <div class="dash-cc-bar"><div class="dash-cc-bar-fill" id="dash-bar-1" style="background:#1E8540;"></div></div>
             </div>
 
-            <!-- Book 2 -->
+            <!-- Level 2 — single book, direct entry -->
             <div class="dash-course-card" onclick="lmsDashEnterLevel(2)" style="border-left:4px solid #2980b9;">
               <div class="dash-cc-top">
                 <div class="dash-cc-icon" style="background:#2980b9;">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M13 2.05v2.02c3.95.49 7 3.85 7 7.93 0 3.21-1.81 6-4.72 7.72L13 17v5h5l-1.22-1.22C19.91 19.07 22 15.76 22 12c0-5.18-3.95-9.45-9-9.95zM11 2.05C5.95 2.55 2 6.82 2 12c0 3.76 2.09 7.07 5.22 8.78L6 22h5V2.05z"/></svg>
                 </div>
                 <div class="dash-cc-info">
-                  <div class="dash-cc-eyebrow">Book 2 &mdash; Level 2</div>
+                  <div class="dash-cc-eyebrow">Level 2 &mdash; 1 Book</div>
                   <div class="dash-cc-title">Electrical Fundamentals</div>
                   <div class="dash-cc-desc">Ohm's law, cable sizing, voltage drop, fault currents, CoC</div>
                 </div>
@@ -656,46 +664,88 @@
               <div class="dash-cc-bar"><div class="dash-cc-bar-fill" id="dash-bar-2" style="background:#2980b9;"></div></div>
             </div>
 
-            <!-- Book 3 -->
-            <div class="dash-course-card" onclick="lmsDashEnterLevel(3)" style="border-left:4px solid #c0392b;">
-              <div class="dash-cc-top">
+            <!-- Level 3 — 16 P1 books, accordion -->
+            <div class="dash-course-card" style="border-left:4px solid #c0392b;cursor:default;">
+              <div class="dash-cc-top" onclick="lmsDashToggleAcc('lv3-books','lv3-arr')" style="cursor:pointer;">
                 <div class="dash-cc-icon" style="background:#c0392b;">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/></svg>
                 </div>
                 <div class="dash-cc-info">
-                  <div class="dash-cc-eyebrow">Book 3 &mdash; Level 3 &mdash; Paper 1 (Code 11040412)</div>
+                  <div class="dash-cc-eyebrow">Level 3 &mdash; 16 Books &mdash; Paper 1 (Code 11040412)</div>
                   <div class="dash-cc-title">Paper 1 Standards &amp; Books</div>
-                  <div class="dash-cc-desc">OHS, EIR, EMR, Construction Regs, SANS 10142-1 Sections 1&ndash;5 &amp; 7</div>
+                  <div class="dash-cc-desc">OHS, EIR, EMR, Construction Regs, SANS 10142-1 &sect;&sect;1&ndash;5 &amp; 7, Annexes + more</div>
                 </div>
-                <div class="dash-cc-pct" id="dash-pct-3" style="color:#c0392b;">0%</div>
+                <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;">
+                  <div class="dash-cc-pct" id="dash-pct-3" style="color:#c0392b;">0%</div>
+                  <span id="lv3-arr" class="dash-acc-arr">&#9660;</span>
+                </div>
               </div>
               <div class="dash-cc-bar"><div class="dash-cc-bar-fill" id="dash-bar-3" style="background:#c0392b;"></div></div>
+              <!-- P1 Book list -->
+              <div id="lv3-books" style="display:none;margin-top:10px;padding-bottom:4px;">
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#c0392b;">1</div><div class="dash-acc-label">OHS Act 85/1993</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#c0392b;">2</div><div class="dash-acc-label">EIR 2009</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#c0392b;">3</div><div class="dash-acc-label">EMR 2011</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#c0392b;">4</div><div class="dash-acc-label">Construction Regs 2014</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#c0392b;">5</div><div class="dash-acc-label">SANS 10142-1 &sect;1</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#c0392b;">6</div><div class="dash-acc-label">SANS 10142-1 &sect;2</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#c0392b;">7</div><div class="dash-acc-label">SANS 10142-1 &sect;3</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#c0392b;">8</div><div class="dash-acc-label">SANS 10142-1 &sect;4</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#c0392b;">9</div><div class="dash-acc-label">SANS 10142-1 &sect;5</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#c0392b;">10</div><div class="dash-acc-label">SANS 10142-1 &sect;7</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#c0392b;">11</div><div class="dash-acc-label">SANS 10142-1 Annexes (P1)</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#c0392b;">12</div><div class="dash-acc-label">SANS 10198-1</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#c0392b;">13</div><div class="dash-acc-label">SANS 10198-2</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#c0392b;">14</div><div class="dash-acc-label">SANS 10292</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#c0392b;">15</div><div class="dash-acc-label">SANS 1507-1</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#c0392b;">16</div><div class="dash-acc-label">SANS 10313</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+              </div>
             </div>
 
-            <!-- Book 4 -->
-            <div class="dash-course-card" onclick="lmsDashEnterLevel(4)" style="border-left:4px solid #e67e22;">
-              <div class="dash-cc-top">
+            <!-- Level 4 — 14 P2 books, accordion -->
+            <div class="dash-course-card" style="border-left:4px solid #e67e22;cursor:default;">
+              <div class="dash-cc-top" onclick="lmsDashToggleAcc('lv4-books','lv4-arr')" style="cursor:pointer;">
                 <div class="dash-cc-icon" style="background:#e67e22;">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/></svg>
                 </div>
                 <div class="dash-cc-info">
-                  <div class="dash-cc-eyebrow">Book 4 &mdash; Level 4 &mdash; Paper 2 (Code 11040432)</div>
+                  <div class="dash-cc-eyebrow">Level 4 &mdash; 14 Books &mdash; Paper 2 (Code 11040432)</div>
                   <div class="dash-cc-title">Paper 2 Standards &amp; Books</div>
-                  <div class="dash-cc-desc">SANS 10142-1 Sections 6 &amp; 8, SANS 1973-3, all calculations</div>
+                  <div class="dash-cc-desc">SANS 10142-1 &sect;&sect;6 &amp; 8, Annexes B/C/E/G/K/L/N/O, SANS 1973-3, calculations</div>
                 </div>
-                <div class="dash-cc-pct" id="dash-pct-4" style="color:#e67e22;">0%</div>
+                <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;">
+                  <div class="dash-cc-pct" id="dash-pct-4" style="color:#e67e22;">0%</div>
+                  <span id="lv4-arr" class="dash-acc-arr">&#9660;</span>
+                </div>
               </div>
               <div class="dash-cc-bar"><div class="dash-cc-bar-fill" id="dash-bar-4" style="background:#e67e22;"></div></div>
+              <!-- P2 Book list -->
+              <div id="lv4-books" style="display:none;margin-top:10px;padding-bottom:4px;">
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(4)"><div class="dash-acc-num" style="background:#e67e22;">1</div><div class="dash-acc-label">SANS 10142-1 &sect;6</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(4)"><div class="dash-acc-num" style="background:#e67e22;">2</div><div class="dash-acc-label">SANS 10142-1 &sect;8</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(4)"><div class="dash-acc-num" style="background:#e67e22;">3</div><div class="dash-acc-label">SANS 10142-1 Annex B</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(4)"><div class="dash-acc-num" style="background:#e67e22;">4</div><div class="dash-acc-label">SANS 10142-1 Annex C</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(4)"><div class="dash-acc-num" style="background:#e67e22;">5</div><div class="dash-acc-label">SANS 10142-1 Annex E</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(4)"><div class="dash-acc-num" style="background:#e67e22;">6</div><div class="dash-acc-label">SANS 10142-1 Annex G</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(4)"><div class="dash-acc-num" style="background:#e67e22;">7</div><div class="dash-acc-label">SANS 10142-1 Annex K</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(4)"><div class="dash-acc-num" style="background:#e67e22;">8</div><div class="dash-acc-label">SANS 10142-1 Annex L</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(4)"><div class="dash-acc-num" style="background:#e67e22;">9</div><div class="dash-acc-label">SANS 10142-1 Annex N</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(4)"><div class="dash-acc-num" style="background:#e67e22;">10</div><div class="dash-acc-label">SANS 10142-1 Annex O</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(4)"><div class="dash-acc-num" style="background:#e67e22;">11</div><div class="dash-acc-label">SANS 1507-1 (calculations)</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(4)"><div class="dash-acc-num" style="background:#e67e22;">12</div><div class="dash-acc-label">SANS 1973-3</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(4)"><div class="dash-acc-num" style="background:#e67e22;">13</div><div class="dash-acc-label">Calculations (Volt Drop)</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(4)"><div class="dash-acc-num" style="background:#e67e22;">14</div><div class="dash-acc-label">Calculations (Fault/ELI)</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+              </div>
             </div>
 
-            <!-- Book 5 -->
+            <!-- Level 5 — single book, direct entry -->
             <div class="dash-course-card" onclick="lmsDashEnterLevel(5)" style="border-left:4px solid #27ae60;">
               <div class="dash-cc-top">
                 <div class="dash-cc-icon" style="background:#27ae60;">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/></svg>
                 </div>
                 <div class="dash-cc-info">
-                  <div class="dash-cc-eyebrow">Book 5 &mdash; Level 5</div>
+                  <div class="dash-cc-eyebrow">Level 5 &mdash; 1 Book</div>
                   <div class="dash-cc-title">Mock Exam &amp; Sitting Predictor</div>
                   <div class="dash-cc-desc">Timed mock papers, readiness score, recommended sitting date</div>
                 </div>
@@ -1672,8 +1722,9 @@
               <div style="font-size:13.5px;font-weight:700;color:#fff;margin-top:1px;">Trimester Readiness Predictor</div>
             </div>
             <div style="padding:14px 16px;background:var(--bg);">
-              <p style="font-size:12.5px;color:var(--fg2);line-height:1.6;margin:0 0 10px;">Based on your quiz performance across all 20 tracks, this tool predicts your likelihood of passing Paper 1 and Paper 2 at the next DHET sitting, identifies your highest-risk topics, and recommends a focused 2-week revision plan.</p>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <p style="font-size:12.5px;color:var(--fg2);line-height:1.6;margin:0 0 12px;">Based on your quiz performance across all 30 tracks, this tool predicts your likelihood of passing Paper 1 and Paper 2 at the upcoming DHET trimester sitting.</p>
+              <!-- Readiness scores -->
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
                 <div style="border:1px solid var(--border);border-radius:9px;padding:11px;text-align:center;background:var(--bg-alt);">
                   <div style="font-size:22px;font-weight:800;color:var(--fg3);" id="lv4-p1-pred">—</div>
                   <div style="font-size:11px;color:var(--fg3);font-weight:600;margin-top:2px;">Paper 1 Readiness</div>
@@ -1682,6 +1733,19 @@
                   <div style="font-size:22px;font-weight:800;color:var(--fg3);" id="lv4-p2-pred">—</div>
                   <div style="font-size:11px;color:var(--fg3);font-weight:600;margin-top:2px;">Paper 2 Readiness</div>
                 </div>
+              </div>
+              <!-- Trimester recommendation block (shown when scores available) -->
+              <div id="lv4-trim-block" style="display:none;border:1px solid var(--border);border-radius:9px;padding:12px 14px;background:var(--bg-alt);margin-bottom:10px;">
+                <div style="font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--fg3);margin-bottom:4px;">Recommended Sitting</div>
+                <div id="lv4-trim-label" style="font-size:14px;font-weight:800;color:var(--fg);margin-bottom:6px;"></div>
+                <div id="lv4-trim-reason" style="font-size:11.5px;color:var(--fg2);line-height:1.55;margin-bottom:10px;"></div>
+                <div style="font-size:9.5px;font-weight:700;color:var(--fg3);margin-bottom:4px;">Pass Probability</div>
+                <div style="background:rgba(0,0,0,.08);border-radius:4px;height:8px;overflow:hidden;margin-bottom:4px;"><div id="lv4-prob-bar" style="height:100%;border-radius:4px;width:0%;transition:width .5s;background:#1e8540;"></div></div>
+                <div id="lv4-prob-pct" style="font-size:13px;font-weight:800;color:#1e8540;"></div>
+              </div>
+              <!-- Disclaimer -->
+              <div style="font-size:10.5px;color:var(--fg3);line-height:1.5;padding:8px 10px;background:rgba(0,0,0,.04);border-radius:7px;border-left:3px solid var(--border);">
+                <strong>Disclaimer:</strong> This is an AI-estimated readiness indicator based solely on quiz performance within this platform. It is not a guarantee of exam success and should not replace formal exam preparation. DHET exam sitting dates are set by the Department — confirm current trimester dates at <a href="https://www.dhet.gov.za" target="_blank" rel="noopener" style="color:var(--amb);">dhet.gov.za</a>.
               </div>
             </div>
           </div>
@@ -7368,6 +7432,48 @@ function _lmsComputePredictor(){
     }
     if(el1){ el1.textContent = s1!==null ? s1+'%' : '—'; colourEl(el1,s1); }
     if(el2){ el2.textContent = s2!==null ? s2+'%' : '—'; colourEl(el2,s2); }
+
+    /* ── Trimester prediction ── */
+    var _tb=document.getElementById('lv4-trim-block');
+    var _tl=document.getElementById('lv4-trim-label');
+    var _tr=document.getElementById('lv4-trim-reason');
+    var _pb=document.getElementById('lv4-prob-bar');
+    var _pp=document.getElementById('lv4-prob-pct');
+    if(_tb && s1!==null && s2!==null){
+      var now=new Date();
+      var mo=now.getMonth()+1; var yr=now.getFullYear();
+      var trimName, trimReason, probability;
+      /* DHET trimester cycle: T1=Feb, T2=May/Jun, T3=Sep/Oct */
+      var nextTrim, nextTrimAlt;
+      if(mo<=1){nextTrim='February '+yr+' (Trimester 1)';nextTrimAlt='May '+yr+' (Trimester 2)';}
+      else if(mo<=4){nextTrim='May '+yr+' (Trimester 2)';nextTrimAlt='September '+yr+' (Trimester 3)';}
+      else if(mo<=8){nextTrim='September '+yr+' (Trimester 3)';nextTrimAlt='February '+(yr+1)+' (Trimester 1 '+(yr+1)+')';}
+      else{nextTrim='February '+(yr+1)+' (Trimester 1 '+(yr+1)+')';nextTrimAlt='May '+(yr+1)+' (Trimester 2 '+(yr+1)+')';}
+
+      var minS=Math.min(s1,s2);
+      if(minS>=75){
+        trimName=nextTrim;
+        probability=Math.min(90,Math.round(minS*0.95));
+        var colour1=s1>=75?'strong':'moderate';var colour2=s2>=75?'strong':'moderate';
+        trimReason='Your quiz average of '+s1+'% (Paper 1) and '+s2+'% (Paper 2) meets the 75% readiness target. Performance on both papers is '+colour1+' and '+colour2+' respectively. You appear on track for '+nextTrim+'. Focus your final revision on weakest tracks.';
+      } else if(minS>=60){
+        trimName=nextTrimAlt;
+        probability=Math.min(65,Math.round(minS*0.85));
+        trimReason='Your average of '+s1+'% (Paper 1) and '+s2+'% (Paper 2) is above 60% but below the 75% readiness threshold. One additional trimester of targeted revision is recommended. Consider '+nextTrimAlt+' as your sitting date.';
+      } else if(s1!==null||s2!==null){
+        trimName=nextTrimAlt;
+        probability=Math.min(45,Math.round(minS*0.75));
+        trimReason='Your current quiz scores indicate that more preparation is needed before sitting. Paper 1: '+s1+'%, Paper 2: '+s2+'%. Aim for consistent scores above 70% across all tracks before booking your exam.';
+      }
+      if(trimName){
+        _tb.style.display='block';
+        if(_tl) _tl.textContent=trimName;
+        if(_tr) _tr.textContent=trimReason;
+        var probColour=probability>=75?'#1e8540':probability>=60?'#c97b2a':'#c0392b';
+        if(_pb){_pb.style.width=probability+'%';_pb.style.background=probColour;}
+        if(_pp){_pp.textContent=probability+'% estimated pass probability';_pp.style.color=probColour;}
+      }
+    }
   }catch(e){}
 }
 function _lmsShowMistakeReview(){
@@ -7440,19 +7546,44 @@ function lmsShowDash(){lmsDashGoHome();lmsDashUpdateCards();
     return;
   }
   var _dn=document.getElementById('lms-dash-name');
-  if(_dn){var _fn=(_lmsProgress&&(_lmsProgress.displayName||_lmsProgress.firstName||_lmsProgress.name))||'';_dn.textContent='Welcome back, '+(_fn||'Student');
+  if(_dn){var _fn=(_lmsProgress&&(_lmsProgress.displayName||_lmsProgress.firstName||_lmsProgress.name||_lmsProgress.email))||(_lmsUser||'');
+    var _fnShort=_fn.replace(/@.*/,''); // strip email domain for display
+    _dn.textContent='Welcome back, '+(_fnShort||'Student');
     // Avatar initials
     var _av=document.getElementById('dash-avatar-init');
-    if(_av&&_fn){var _pts=_fn.trim().split(/\s+/);_av.textContent=(_pts.length>1?_pts[0][0]+_pts[_pts.length-1][0]:_fn.slice(0,2)).toUpperCase();}
-    // Achievements
+    if(_av){var _avSrc=_fnShort||_lmsUser||'?';var _pts=_avSrc.trim().split(/[\s@._]+/);
+      _av.textContent=(_pts.length>1?_pts[0][0]+(_pts[_pts.length-1][0]||''):_avSrc.slice(0,2)).toUpperCase();}
+    var _fn=_fnShort; // rebind for downstream usage
+    // Achievements — check actual quiz pass in localStorage
     try{var _ach=document.getElementById('dash-achievements-row');
-      if(_ach){var _pp=_lmsProgress||{};
+      if(_ach){
+        var _achEmail=(_lmsUser||'').toLowerCase();
+        var _achNs='lms4_'+_achEmail+'_';
+        function _achQuizPassed(key){
+          try{var v=localStorage.getItem(_achNs+key);return !!(v&&v!=='0');}catch(e){return false;}
+        }
+        // Level 1: eb00 quiz or any segment of eBook 00
+        var _b1=_achQuizPassed('eb00_quiz_passed');
+        // Level 2: eb01 quiz
+        var _b2=_achQuizPassed('eb01_quiz_passed');
+        // Level 3: any P1 track quiz passed (tracks 1-16, stored as q_{n}_{i}_passed)
+        var _b3=false;
+        for(var _t3=1;_t3<=16&&!_b3;_t3++){
+          try{var _t3k=Object.keys(localStorage).filter(function(k){return k.indexOf(_achNs+'q_'+_t3+'_')===0&&k.indexOf('_passed')>0;});
+            for(var _ti=0;_ti<_t3k.length&&!_b3;_ti++){_b3=localStorage.getItem(_t3k[_ti])==='1';}}catch(e){}
+        }
+        // Level 4: any P2 track quiz passed (tracks 17-30)
+        var _b4=false;
+        for(var _t4=17;_t4<=30&&!_b4;_t4++){
+          try{var _t4k=Object.keys(localStorage).filter(function(k){return k.indexOf(_achNs+'q_'+_t4+'_')===0&&k.indexOf('_passed')>0;});
+            for(var _ti4=0;_ti4<_t4k.length&&!_b4;_ti4++){_b4=localStorage.getItem(_t4k[_ti4])==='1';}}catch(e){}
+        }
         var _bgs=[
           {l:'Started',i:'📖',e:true},
-          {l:'Book 1',i:'✅',e:!!(_pp.p1&&Object.keys(_pp.p1).length>0)},
-          {l:'Book 2',i:'✅',e:!!(_pp.p2&&Object.keys(_pp.p2).length>0)},
-          {l:'Book 3',i:'✅',e:!!(_pp.p3&&Object.keys(_pp.p3).length>0)},
-          {l:'Book 4',i:'✅',e:!!(_pp.p4&&Object.keys(_pp.p4).length>0)},
+          {l:'Book 1',i:'✅',e:_b1},
+          {l:'Book 2',i:'✅',e:_b2},
+          {l:'Book 3',i:'✅',e:_b3},
+          {l:'Book 4',i:'✅',e:_b4},
         ];
         _ach.innerHTML=_bgs.map(function(b){return '<span class="dash-badge'+(b.e?' earned':'')+'">'+b.i+' '+b.l+'</span>';}).join('');
       }}catch(_ae){}
@@ -7510,6 +7641,14 @@ window.lmsDashGoHome=function(){
   if(home)home.style.display='';
   if(course)course.style.display='none';
   lmsDashUpdateCards();
+};
+window.lmsDashToggleAcc=function(listId,arrId){
+  var el=document.getElementById(listId);
+  var ar=document.getElementById(arrId);
+  if(!el) return;
+  var open=el.style.display!=='none';
+  el.style.display=open?'none':'block';
+  if(ar) ar.classList.toggle('open',!open);
 };
 window.lmsDashEnterLevel=function(n){
   var home=document.getElementById('lms-dash-home');
@@ -8186,8 +8325,8 @@ function _buildTrackDash(prog){
   var _arc=document.getElementById('dash-ring-arc');
   if(_arc){var _c=188.5;_arc.setAttribute('stroke-dasharray',((_c*ovPct/100).toFixed(1))+' '+_c);}
   // Books active count
-  var _sn=document.getElementById('dash-streak-num');if(_sn)_sn.textContent=activeTracks||'—';
   var activeTracks=LMS_TRACKS.filter(function(t){return !t.placeholder;}).length;
+  var _sn=document.getElementById('dash-streak-num');if(_sn)_sn.textContent=activeTracks||'—';
   var quizDone=doneAll-eb00Done, quizTotal=totalAll-eb00Segs;
   document.getElementById('lms-dash-sub').textContent=
     'eBook 00: '+eb00Done+'/'+eb00Segs+' segments'+(eb00Done===eb00Segs?' ✓':'')+
