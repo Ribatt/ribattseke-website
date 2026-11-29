@@ -1,4 +1,41 @@
-User-agent: *
-Allow: /
+# ribattseke.co.za — Robots Exclusion Protocol
+# © 2024-2026 Riba T Tseke. All rights reserved.
+# Unauthorised scraping, reproduction, or redistribution of content is prohibited.
 
+User-agent: *
+
+# Public pages — allowed
+Allow: /$
+Allow: /index.html
+Allow: /tab-resources.html
+Allow: /llms.txt
+Allow: /robots.txt
+Allow: /sitemap.xml
+Allow: /site.webmanifest
+Allow: /panel.jpg
+Allow: /prokt.jpg
+Allow: /prokt_sm.jpg
+Allow: /stationery.jpg
+Allow: /stationery_sm.jpg
+Allow: /yt-banner.jpg
+
+# LMS study platform — authentication required; do not index
+Disallow: /tab-study.html
+
+# Admin panel and admin assets — private
+Disallow: /admin.html
+Disallow: /admin.js
+
+# Cloudflare serverless functions — private API endpoints
+Disallow: /functions/
+
+# Payment flow pages — not for public indexing
+Disallow: /payment-success.html
+Disallow: /payment-failed.html
+Disallow: /payment-cancel.html
+
+# Internal app manifest — not for indexing
+Disallow: /ard.json
+
+# Sitemap
 Sitemap: https://ribattseke.co.za/sitemap.xml

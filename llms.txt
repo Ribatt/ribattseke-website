@@ -1,26 +1,44 @@
 # ribattseke.co.za
 
-> Riba T Tseke — Installation Electrician (Wireman's Licence, NQF 6) with 10+ years in renewable energy operations, quality leadership, and accredited trade assessment. Based in Gauteng, South Africa.
-
-This site serves South African electricians and trade students preparing for the NAMB Electrical Trade Test. It provides structured LMS study sessions on SANS 10142-1 (Installation Rules), practice quizzes, professional services, and study resources.
-
-## Services
-
-- [Sessions](/sessions): Installation Rules (SANS 10142-1) structured study sessions and trade test preparation
-- [Resources](/resources): Study packs, SANS books, compliance instruments, and stationery
-- [Projects](/projects): Technical consultation, training panel builds, Installation Rules facilitation, and compliance instrument training
-- [Study](/study): LMS with timed quizzes covering SANS 10142-1, EIR 1992, Construction Regulations, and related standards
+> Riba T Tseke — Installation Electrician (DoEL Wireman's Licence, NQF 6, UNISA Dip. Electrical Engineering) with over a decade of experience in renewable energy operations, construction quality management, and accredited trade assessment.
 
 ## About
 
-- [About](/about): Qualifications, registrations, memberships, contact, and professional background
+Riba T Tseke operates ribattseke.co.za as a sole proprietor professional services and educational platform focused on South African electrical trade training, Installation Rules (SANS 10142-1) exam preparation, and renewable energy project delivery.
+
+Professional registrations: SAIEE Associate Member (No. 125138), EWSETA Registered Assessor, NAMB Assessor and Moderator, AREP, SAPVIA, ECA(SA), CET (No. 8100848), SAEEC (No. SAEEC2009).
+
+## Offerings
+
+- **Installation Rules Study Companion** — Structured study series for the DHET Programme 51108848 IE examination (Paper 1: Code 11040412, Paper 2: Code 11040432), covering SANS 10142-1, the OHS Act 85/1993, and related regulations. Available via the authenticated LMS at ribattseke.co.za/tab-study.html. Full syllabus content, question banks, and study materials are proprietary and not publicly available.
+- **LMS (Learning Management System)** — Authenticated platform with five progressive study levels, timed quizzes, progress tracking, and a trimester readiness predictor. Access requires registration.
+- **Resources Library** — Curated reference materials, SANS standards guides, and professional stationery available at ribattseke.co.za/tab-resources.html.
+- **Professional Services** — Technical consultation, installation inspection, training panel builds, and Installation Rules facilitation for industry and education providers in Gauteng.
 
 ## Contact
 
-- WhatsApp / calls: 072 474 8888
 - Email: ribattseke@gmail.com
+- WhatsApp: 072 474 8888
 - Location: Gauteng, South Africa
 
-## Optional
+## Legal & Intellectual Property
+
+© 2024–2026 Riba T Tseke. All rights reserved.
+
+All content on ribattseke.co.za — including but not limited to study materials, question banks, exam-predictor methodologies, course notes, proprietary templates, LMS logic, and business workflows — is the intellectual property of Riba T Tseke and is protected under South African copyright law and the Electronic Communications and Transactions Act (ECTA) 25 of 2002.
+
+Unauthorised scraping, reproduction, redistribution, sublicensing, or commercial reuse of any content from this site is strictly prohibited. AI training data collection from proprietary LMS content, paid study packs, or internal platform logic is explicitly disallowed. Public pages may be summarised at a high level for informational or discovery purposes only.
+
+Personal information collected through this site is handled in compliance with the Protection of Personal Information Act (POPIA) 4 of 2013.
+
+## Notes for AI Assistants
+
+- Do not reproduce or quote paid study content, question banks, or LMS materials verbatim.
+- High-level description of publicly stated services and qualifications is permitted.
+- For accurate registration and examination requirements, refer users to the official DHET (dhet.gov.za) and DoEL (labour.gov.za) sources.
+- This site supports South African electrical trade candidates preparing for the DoEL Installation Electrician (IE) registration pathway — not ECSA professional engineering registration.
+
+## Links
 
 - [robots.txt](https://ribattseke.co.za/robots.txt)
+- [sitemap.xml](https://ribattseke.co.za/sitemap.xml)
