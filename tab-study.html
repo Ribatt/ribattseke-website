@@ -9806,6 +9806,52 @@ function ecsaRunEvidence(){
    ECSA COMPANION — Full workspace
    Tabs: Overview · Section 25 VAs · TEO/TER · CPD Log · Eng Report · Interview
    ═══════════════════════════════════════════════════════════════ */
+/* ── ECSA category helpers ── */
+var _ECSA_CAT_KEY = 'lms4_ecsa_reg_cat';
+var _ECSA_DAILY_MSGS = [
+  "Every complex journey starts with a single committed step. Your professional registration path is defined, and that clarity is a strength.",
+  "The ECSA process demands precision and persistence — both of which you already demonstrate just by showing up each day.",
+  "Professional engineering registration is one of the most credible achievements in the South African technical landscape. Keep building.",
+  "Your training plan, your logbook, your CPD — each line is evidence of a practitioner who takes their craft seriously.",
+  "Candidacy feels long because the standard is high. That standard is exactly why Pr. registration means something.",
+  "Engineering registration is not just a title — it is documented proof of sustained competence. You are building that proof.",
+  "Every outcome you document brings you one step closer to a credential that will follow you for the rest of your career.",
+  "The gap between where you are and where you want to be is filled with consistent, deliberate work. You are doing that work.",
+  "South Africa needs registered engineering professionals who have earned their credentials through real practice. Keep going.",
+  "Progress on a long path is still progress. Log the work, complete the outcomes, and trust the process.",
+  "Your Section 25 memberships and CPD record are living documents of professional growth — treat them with the same care as your engineering designs.",
+  "The ECSA assessors want to see evidence of independent judgment. Every decision you document today is evidence for tomorrow.",
+  "Professional registration is a marathon, not a sprint — but every marathon is run one kilometre at a time.",
+  "Reaching Pr. status means you have shown ECSA that you can apply engineering knowledge with authority and accountability. You are on that path.",
+  "The complexity of this registration path is a feature, not a bug. It filters for those who are genuinely committed to excellence.",
+  "Your logbook is your professional autobiography. Write it with the same rigour you would apply to a technical report.",
+  "Competence is built in the field, demonstrated on paper, and confirmed under scrutiny. You are progressing through all three.",
+  "Every engineering challenge you solve is potential TEO evidence. Train yourself to see your work through ECSA's lens.",
+  "The registration journey sharpens you as a professional long before the certificate arrives. That sharpening is the point.",
+  "Consistency over months and years is what separates candidates who reach Pr. from those who stall. Stay consistent.",
+  "Your professional development is an investment with a compound return — each credential, each VA, each CPD credit adds up.",
+  "The 11 ECSA Outcomes are not bureaucratic hurdles — they are a rigorous framework that ensures you are genuinely qualified to practise independently.",
+  "Document today what you learned on site this week. Future-you will be grateful for the specificity.",
+  "Professional engineering is a public trust. ECSA registration is how you demonstrate that you are worthy of that trust.",
+  "Pushing through a broad, technically demanding, and administratively complex registration process takes real grit. You have it.",
+  "Every mentor conversation, every site log, every CPD event is a brick in the wall of your professional registration. Keep laying bricks.",
+  "The South African engineering profession needs practitioners who have been held to a high standard. You are rising to meet that standard.",
+  "Hard paths lead to durable outcomes. The ECSA registration process is demanding because the credential it awards is meaningful.",
+  "Your engineering report will tell your story of independent competence. Start writing it in the field, one project at a time.",
+  "Today's logged outcome is tomorrow's interview evidence. Keep the documentation current and specific."
+];
+function _ecsaGetCat(){
+  try{ return localStorage.getItem(_ECSA_CAT_KEY) || ''; }catch(e){ return ''; }
+}
+function _ecsaSetCat(cat){
+  try{ localStorage.setItem(_ECSA_CAT_KEY, cat); }catch(e){}
+}
+function _ecsaDailyMsg(){
+  var d = new Date();
+  var doy = Math.floor((d - new Date(d.getFullYear(),0,0))/(1000*60*60*24));
+  return _ECSA_DAILY_MSGS[doy % _ECSA_DAILY_MSGS.length];
+}
+
 var _ecsaTab = 'overview';
 function _ecsaCompanionHTML(){
   return '<div id="ecsa-ws" style="font-family:inherit;">'
@@ -9822,7 +9868,37 @@ function _ecsaCompanionHTML(){
 }
 
 function _ecsaCompanionInit(){
-  setTimeout(function(){ ecsaSub('overview'); }, 40);
+  var cat = _ecsaGetCat();
+  if(!cat){
+    // Show registration-category prompt before the workspace
+    var ws = document.getElementById('ecsa-ws');
+    if(ws){
+      var overlay = document.createElement('div');
+      overlay.id = 'ecsa-cat-prompt';
+      overlay.style.cssText = 'position:absolute;inset:0;background:var(--bg,#fff);border-radius:12px;display:flex;align-items:center;justify-content:center;z-index:10;padding:20px;box-sizing:border-box;';
+      overlay.innerHTML = '<div style="max-width:400px;width:100%;text-align:center;">'
+        +'<div style="font-size:36px;margin-bottom:14px;">&#127919;</div>'
+        +'<div style="font-size:17px;font-weight:800;color:var(--fg,#111);margin-bottom:8px;">Welcome to the ECSA Companion</div>'
+        +'<p style="font-size:13px;color:var(--fg2,#555);line-height:1.6;margin-bottom:22px;">Select your registration category so your workspace is tailored to your pathway.</p>'
+        +'<div style="display:flex;flex-direction:column;gap:10px;">'
+        +'<button onclick="_ecsaPickCat('pr_techni')" style="padding:14px 18px;border-radius:10px;border:2px solid #2a5ba8;background:#2a5ba8;color:#fff;font-size:14px;font-weight:700;cursor:pointer;">Future Pr. Techni<br><span style="font-size:11px;font-weight:400;opacity:.85;">NQF 6 — National Diploma pathway</span></button>'
+        +'<button onclick="_ecsaPickCat('pr_tech')"   style="padding:14px 18px;border-radius:10px;border:2px solid #1a6fa0;background:#1a6fa0;color:#fff;font-size:14px;font-weight:700;cursor:pointer;">Future Pr. Tech Eng<br><span style="font-size:11px;font-weight:400;opacity:.85;">NQF 7/8 — B.Tech or equivalent pathway</span></button>'
+        +'<button onclick="_ecsaPickCat('pr_eng')"    style="padding:14px 18px;border-radius:10px;border:2px solid #145a2e;background:#145a2e;color:#fff;font-size:14px;font-weight:700;cursor:pointer;">Future Pr. Eng<br><span style="font-size:11px;font-weight:400;opacity:.85;">NQF 8 — B.Eng (Hons) or equivalent pathway</span></button>'
+        +'</div>'
+        +'<p style="font-size:11px;color:var(--fg3,#999);margin-top:14px;">You can change this at any time from the Overview tab.</p>'
+        +'</div>';
+      ws.style.position = 'relative';
+      ws.appendChild(overlay);
+    }
+  } else {
+    setTimeout(function(){ ecsaSub('overview'); }, 40);
+  }
+}
+function _ecsaPickCat(cat){
+  _ecsaSetCat(cat);
+  var overlay = document.getElementById('ecsa-cat-prompt');
+  if(overlay) overlay.remove();
+  ecsaSub('overview');
 }
 
 function ecsaSub(tab){
@@ -9847,12 +9923,26 @@ function ecsaSub(tab){
 
 /* ── Overview ── */
 function _ecsaOverview(){
+  var cat = _ecsaGetCat();
+  var catLabels = {
+    'pr_techni': 'Professional Registration — Future Pr. Techni',
+    'pr_tech':   'Professional Registration — Future Pr. Tech Eng',
+    'pr_eng':    'Professional Registration — Future Pr. Eng'
+  };
+  var catDescs = {
+    'pr_techni': 'This workspace guides you through every requirement for ECSA professional registration as a Pr. Technician (Electrical Engineering). Use each tab to track your TEO/TER, CPD, Engineering Report milestones, and interview readiness.',
+    'pr_tech':   'This workspace guides you through every requirement for ECSA professional registration as a Pr. Technologist (Pr. Tech Eng). Use each tab to track your TEO/TER, CPD, Engineering Report milestones, and interview readiness.',
+    'pr_eng':    'This workspace guides you through every requirement for ECSA professional registration as a Professional Engineer (Pr. Eng). Use each tab to track your TEO/TER, CPD, Engineering Report milestones, and interview readiness.'
+  };
+  var heading = catLabels[cat] || catLabels['pr_techni'];
+  var desc    = catDescs[cat]  || catDescs['pr_techni'];
   return '<div style="max-width:620px;">'
     +'<div style="background:linear-gradient(135deg,#2a5ba8,#1a3d78);border-radius:12px;padding:20px;color:#fff;margin-bottom:18px;">'
     +'<div style="font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-bottom:6px;">ECSA Companion</div>'
-    +'<div style="font-size:18px;font-weight:800;line-height:1.2;margin-bottom:8px;">Professional Registration — Pr. Technician</div>'
-    +'<p style="font-size:12.5px;line-height:1.6;opacity:.9;margin:0;">This workspace guides you through every requirement for ECSA professional registration as a Pr. Technician (Electrical Engineering). Use each tab to track your TEO/TER, CPD, Engineering Report milestones, and interview readiness.</p>'
+    +'<div style="font-size:18px;font-weight:800;line-height:1.2;margin-bottom:8px;">'+heading+'</div>'
+    +'<p style="font-size:12.5px;line-height:1.6;opacity:.9;margin:0;">'+desc+'</p>'
     +'</div>'
+    +'<div style="background:var(--bg-alt,#f5f7fa);border-left:4px solid #2a5ba8;border-radius:0 8px 8px 0;padding:12px 16px;margin-bottom:18px;font-size:13px;color:var(--fg2,#444);line-height:1.6;">&#128161; <em>'+_ecsaDailyMsg()+'</em></div>'
     +'<div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#888;margin-bottom:10px;">ECSA Registration Categories</div>'
     +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;">'
     +_catCard('Pr. Techni Eng (Pr. Technician)','NQF 6 — National Diploma. Covers electrical/electronic engineering technology. Minimum 3 years post-qualification experience. Assessed against 11 Outcomes. ECSA Annual Fee ~R780.','#2a5ba8',true)
@@ -9871,6 +9961,7 @@ function _ecsaOverview(){
     +_milestone('7','Submit application; interview with ECSA assessors','See Interview Prep tab')
     +_milestone('8','Professional Registration confirmed — Pr. Techni Eng','Goal')
     +'</div>'
+    +'<div style="margin-top:18px;text-align:right;"><button onclick="_ecsaSetCat(\'\');_ecsaCompanionInit();ecsaSub(\'overview\')" style="font-size:11px;color:#2a5ba8;background:none;border:none;cursor:pointer;text-decoration:underline;">Change registration category</button></div>'
     +'<p style="font-size:11px;color:#999;margin:14px 0 0;line-height:1.6;">Fee exemptions: ECSA offers a 50% fee reduction for first-year professionals. Candidates registered as CEng Tech pay no annual ECSA fee. Some Section 25 VAs negotiate reduced ECSA membership fees for their members. Contact <a href="mailto:membership@ecsa.co.za" style="color:#2a5ba8;">membership@ecsa.co.za</a> for financial hardship deferrals.</p>'
     +'</div>';
 }
