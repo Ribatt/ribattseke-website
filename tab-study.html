@@ -606,7 +606,7 @@
             <button class="dash-quick-btn" onclick="lmsDashEnterLevel(5)">
               <span class="dash-quick-icon">&#128202;</span>Predictor
             </button>
-            <button class="dash-quick-btn" onclick="window.open('https://www.youtube.com/@tseke','_blank')">
+            <button class="dash-quick-btn" onclick="window.open('https://www.youtube.com/@tseke-sk-riba','_blank')">
               <span class="dash-quick-icon">&#9654;</span>YouTube
             </button>
             <button class="dash-quick-btn" onclick="window.open('https://wa.me/27724748888','_blank')">
@@ -5119,7 +5119,7 @@ function _lmsCheckGrpActive(key, cb){
     html+='</div>';
     html+='<div style="text-align:right;">';
     html+='<div style="font-size:9px;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.08em;">Predicted Sitting</div>';
-    html+='<div style="font-size:11px;font-weight:800;color:#fff;">Nov 2026 / Feb 2027</div>';
+    html+='<div style="font-size:11px;font-weight:800;color:#fff;">'+(function(){var n=new Date(),mo=n.getMonth()+1,yr=n.getFullYear();if(mo<=3)return 'Apr '+yr;if(mo<=7)return 'Aug '+yr;if(mo<=10)return 'Nov '+yr;return 'Apr '+(yr+1);})()+'</div>';
     html+='</div>';
     html+='</div>';
     html+='</div>';
@@ -7443,12 +7443,12 @@ function _lmsComputePredictor(){
       var now=new Date();
       var mo=now.getMonth()+1; var yr=now.getFullYear();
       var trimName, trimReason, probability;
-      /* DHET trimester cycle: T1=Feb, T2=May/Jun, T3=Sep/Oct */
+      /* DHET exam sittings: Trimester 1=April, Trimester 2=August, Trimester 3=November */
       var nextTrim, nextTrimAlt;
-      if(mo<=1){nextTrim='February '+yr+' (Trimester 1)';nextTrimAlt='May '+yr+' (Trimester 2)';}
-      else if(mo<=4){nextTrim='May '+yr+' (Trimester 2)';nextTrimAlt='September '+yr+' (Trimester 3)';}
-      else if(mo<=8){nextTrim='September '+yr+' (Trimester 3)';nextTrimAlt='February '+(yr+1)+' (Trimester 1 '+(yr+1)+')';}
-      else{nextTrim='February '+(yr+1)+' (Trimester 1 '+(yr+1)+')';nextTrimAlt='May '+(yr+1)+' (Trimester 2 '+(yr+1)+')';}
+      if(mo<=3){nextTrim='April '+yr+' (Trimester 1 '+yr+')';nextTrimAlt='August '+yr+' (Trimester 2 '+yr+')';}
+      else if(mo<=7){nextTrim='August '+yr+' (Trimester 2 '+yr+')';nextTrimAlt='November '+yr+' (Trimester 3 '+yr+')';}
+      else if(mo<=10){nextTrim='November '+yr+' (Trimester 3 '+yr+')';nextTrimAlt='April '+(yr+1)+' (Trimester 1 '+(yr+1)+')';}
+      else{nextTrim='April '+(yr+1)+' (Trimester 1 '+(yr+1)+')';nextTrimAlt='August '+(yr+1)+' (Trimester 2 '+(yr+1)+')';}
 
       var minS=Math.min(s1,s2);
       if(minS>=75){
