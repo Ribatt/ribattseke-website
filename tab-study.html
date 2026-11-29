@@ -2,7 +2,7 @@
     <h2 class="sec-title" id="study-public-title">Learning Companion</h2>
     <p id="lms-public-desc" style="font-size:13.5px;color:var(--fg2);margin:0 0 20px;line-height:1.6;max-width:620px;">Two structured learning paths, one platform.</p>
     <ul id="lms-public-ul" style="font-size:13.5px;color:var(--fg2);margin:0 0 22px;padding-left:20px;line-height:1.9;max-width:600px;">
-      <li><strong style="color:var(--fg);">Installation Rules Study Companion</strong> — guided study for the IE exam across both Paper 1 (Installation Rules — Code 11040412) and Paper 2 (Installation Rules — Code 11040432), with eBooks, quizzes, session recordings and a sitting predictor.</li>
+      <li><strong style="color:var(--fg);">Installation Rules Companion</strong> — guided study for the IE exam across both Paper 1 (Installation Rules — Code 11040412) and Paper 2 (Installation Rules — Code 11040432), with eBooks, quizzes, session recordings and a sitting predictor.</li>
       <li><strong style="color:var(--fg);">ECSA Companion</strong> — a structured mentorship platform guiding candidate engineers, technologists and technicians from Training Plan setup to Professional Review readiness, with direct WhatsApp access throughout.</li>
     </ul>
     <p id="lms-public-hint" style="font-size:12px;color:var(--fg3);margin:0 0 20px;">Sign in below to access your portal. No login is needed to watch YouTube session recordings.</p>
@@ -39,7 +39,7 @@
           <div class="lms-card lms-login-card">
             <div style="text-align:center;margin-bottom:20px;">
               <div style="font-size:17px;font-weight:800;color:var(--fg);letter-spacing:-.01em;">Sign in</div>
-              <div style="font-size:12px;color:var(--fg3);margin-top:3px;" id="lms-login-route-label">Installation Rules Study Companion</div>
+              <div style="font-size:12px;color:var(--fg3);margin-top:3px;" id="lms-login-route-label">Installation Rules Companion</div>
             </div>
 
             <label class="lms-label">Email address or username</label>
@@ -4410,15 +4410,24 @@ function _lmsCheckGrpActive(key, cb){
     if(cb)_fbQ.push(cb);
     if(_fbBusy)return;
     _fbBusy=true;
+    /* Drain the callback queue — called on both success and error paths so
+       nothing is ever left blocked waiting for Firebase to load. */
+    function _drain(){
+      _fbBusy=false;
+      var q=_fbQ.slice();_fbQ=[];
+      q.forEach(function(f){try{f();}catch(e){}});
+    }
     function _init(){
       try{
-        if(typeof firebase==='undefined'){_fbBusy=false;return;}
+        if(typeof firebase==='undefined'){_drain();return;}
         if(!firebase.apps.length) firebase.initializeApp(_FB_CFG);
         _fbDb=firebase.firestore();
-        _fbReady=true;_fbBusy=false;
-        _fbQ.forEach(function(f){try{f();}catch(e){}});_fbQ=[];
-      }catch(e){_fbBusy=false;}
+        _fbReady=true;
+        _drain();
+      }catch(e){_drain();}
     }
+    /* 6-second timeout: if CDN scripts hang (no error, no load), unblock anyway */
+    setTimeout(function(){if(!_fbReady&&_fbQ.length){_drain();}},6000);
     /* Only load Firebase SDK if not already present (prevents double-load warning) */
     if(typeof firebase!=='undefined'&&firebase.apps!==undefined){_init();return;}
     var s1=document.createElement('script');
@@ -4427,10 +4436,10 @@ function _lmsCheckGrpActive(key, cb){
       var s2=document.createElement('script');
       s2.src='https://cdnjs.cloudflare.com/ajax/libs/firebase/9.23.0/firebase-firestore-compat.min.js';
       s2.onload=_init;
-      s2.onerror=function(){_fbBusy=false;};
+      s2.onerror=function(){_drain();};
       document.head.appendChild(s2);
     };
-    s1.onerror=function(){_fbBusy=false;};
+    s1.onerror=function(){_drain();};
     document.head.appendChild(s1);
   }
   function _docId(em){return (em||'').toLowerCase().replace(/[^a-z0-9_\-]/g,'_');}
@@ -5837,7 +5846,7 @@ function lmsSetLoginRoute(route){
   var lbl = document.getElementById('lms-login-route-label');
   if(irBtn) irBtn.className = 'lms-route-pill' + (route === 'ir' ? ' lms-route-active' : '');
   if(ecsaBtn) ecsaBtn.className = 'lms-route-pill' + (route === 'ecsa' ? ' lms-route-active' : '');
-  if(lbl) lbl.textContent = route === 'ecsa' ? 'ECSA Companion — Professional Registration' : 'Installation Rules Study Companion';
+  if(lbl) lbl.textContent = route === 'ecsa' ? 'ECSA Companion — Professional Registration' : 'Installation Rules Companion';
 }
 
 function lmsSetCompanion(type){
@@ -7180,6 +7189,10 @@ function lmsDoEmailLogin(){
   pw=pw.trim();
   if(!input){if(errEl)errEl.textContent='Please enter your email or username.';return;}
   if(!pw){if(errEl)errEl.textContent='Please enter your PIN.';return;}
+  /* Show loading state on the button */
+  var loginBtn=document.querySelector('#lms-login .lms-btn');
+  if(loginBtn){loginBtn.disabled=true;loginBtn.textContent='Signing in…';}
+  function _resetBtn(){if(loginBtn){loginBtn.disabled=false;loginBtn.textContent='Sign In';}}
   /* Save credentials if remember me is checked */
   try{
     var remCb=document.getElementById('lms-login-remember');
@@ -7217,7 +7230,24 @@ function lmsDoEmailLogin(){
       }
     }catch(e){}
   }
+  /* Wrap lmsSignin so we can reset the button on any early-return error path.
+     lmsSignin sets the hidden lms-login-err; mirror it to lms-login-main-err
+     and restore the button after each attempt. */
+  var _origErr=document.getElementById('lms-login-err');
+  var _prevText=_origErr?_origErr.textContent:'';
   lmsSignin();
+  /* lmsSignin is synchronous for error paths; check if err was set */
+  setTimeout(function(){
+    var nowText=_origErr?_origErr.textContent:'';
+    if(nowText&&nowText!==_prevText){
+      if(errEl) errEl.textContent=nowText;
+      _resetBtn();
+    } else if(document.getElementById('lms-login')&&document.getElementById('lms-login').classList.contains('active')){
+      /* Still on login screen after 100ms — Firebase sync pending, button stays disabled
+         until lmsShowDash fires. Reset it after max 8s just in case. */
+      setTimeout(_resetBtn,8000);
+    }
+  },100);
 }
 
 function lmsLogout(){
