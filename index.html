@@ -13,8 +13,11 @@
 .lms-login-brand{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding:0 2px;}
 .lms-login-logo{width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 .lms-login-route-row{display:flex;gap:8px;margin-bottom:16px;}
-.lms-route-pill{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;padding:8px 10px;border-radius:20px;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:rgba(255,255,255,.75);font-size:12px;font-weight:600;cursor:pointer;transition:all .15s;white-space:nowrap;}
+.lms-route-pill{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;padding:11px 10px;border-radius:20px;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:rgba(255,255,255,.75);font-size:12px;font-weight:600;cursor:pointer;transition:all .15s;white-space:nowrap;min-height:44px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
 .lms-route-pill.lms-route-active{background:rgba(255,255,255,.95);color:#0d4f26;border-color:transparent;box-shadow:0 2px 10px rgba(0,0,0,.2);}
+.lms-route-pill:hover:not(.lms-route-active){background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.55);}
+.lms-route-pill:active{transform:scale(.96);opacity:.85;}
+.lms-route-pill:focus-visible{outline:2px solid rgba(255,255,255,.7);outline-offset:2px;}
 .lms-login-card{margin-top:0;border:none;box-shadow:0 4px 20px rgba(0,0,0,.14);}
 .lms-wrap{max-width:720px;margin:0 auto;}
 .lms-view{display:none;}
@@ -69,6 +72,7 @@
 .lms-mod-badge.fail{background:rgba(192,57,43,.1);color:#c0392b;}
 .lms-mod-badge.new{background:var(--bg-alt);color:var(--fg3);}
 .lms-logout{font-size:12px;color:var(--fg3);background:none;border:none;cursor:pointer;padding:0;margin-top:16px;text-decoration:underline;}
+.lms-logout:hover{color:var(--fg2);}
 .lms-quiz-hdr{margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;}
 .lms-quiz-hdr-left{flex:1;min-width:0;}
 .lms-quiz-hdr h3{font-family:'Playfair Display',serif;font-size:17px;margin:0 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
@@ -103,6 +107,7 @@
 .lms-btn-next{padding:9px 22px;background:var(--amb);color:#fff;font-size:13.5px;font-weight:700;border:none;border-radius:7px;cursor:pointer;}
 .lms-btn-next:hover{background:#156830;}
 .lms-btn-back{padding:9px 16px;background:transparent;color:var(--fg2);font-size:13px;border:1px solid var(--border);border-radius:7px;cursor:pointer;margin-right:8px;}
+.lms-btn-back:hover{border-color:var(--amb);color:var(--amb);}
 .lms-score-card{text-align:center;padding:24px 16px;}
 .lms-score-ring{position:relative;width:120px;height:120px;margin:0 auto 16px;}
 .lms-score-ring svg{transform:rotate(-90deg);}
@@ -119,10 +124,13 @@
 .lms-score-msg{font-size:16px;font-weight:600;margin-bottom:6px;}
 .lms-score-sub{font-size:13px;color:var(--fg2);line-height:1.6;max-width:340px;margin:0 auto 20px;}
 .lms-btn-retry{padding:9px 22px;background:var(--amb);color:#fff;font-size:13.5px;font-weight:700;border:none;border-radius:7px;cursor:pointer;margin:4px;}
+.lms-btn-retry:hover{background:#156830;}
 .lms-btn-dash{padding:9px 22px;background:transparent;color:var(--fg2);font-size:13px;border:1px solid var(--border);border-radius:7px;cursor:pointer;margin:4px;}
+.lms-btn-dash:hover{border-color:var(--amb);color:var(--amb);}
 /* Paywall */
 .lms-paywall-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:28px;max-width:480px;margin:0 auto;}
 .lms-amt-btn{padding:9px 16px;border-radius:8px;border:2px solid var(--border);background:var(--bg-alt);color:var(--fg);font-size:14px;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s;}
+.lms-amt-btn:hover:not(.lms-amt-sel){border-color:var(--amb);}
 .lms-amt-btn.lms-amt-sel{border-color:var(--amb);background:rgba(30,133,64,.12);color:var(--amb);}
 .lms-bank-btn{display:block;padding:11px 10px;border-radius:9px;border:none;font-size:13px;font-weight:700;text-align:center;cursor:pointer;text-decoration:none;transition:opacity .15s;}
 .lms-bank-btn:hover{opacity:.85;}
@@ -171,6 +179,7 @@
 .hub-nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:18px;border-bottom:1px solid var(--border);padding-bottom:12px;}
 .hub-nav-grp{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:var(--fg3);padding:3px 6px 2px;background:var(--bg-alt);border-radius:5px;white-space:nowrap;margin-left:4px;margin-top:4px;}
 .hub-nav-btn{font-size:11.5px;font-weight:600;padding:6px 12px;border-radius:20px;border:1px solid var(--border);background:var(--surface);color:var(--fg2);cursor:pointer;white-space:nowrap;transition:background .15s,color .15s;}
+.hub-nav-btn:hover:not(.active){background:var(--bg-alt);color:var(--fg);}
 .hub-nav-btn.active{background:var(--amb);color:#fff;border-color:var(--amb);}
 /* Vertical accordion nav */
 .hub-nav-v{display:flex;flex-direction:column;gap:4px;margin-bottom:18px;}
