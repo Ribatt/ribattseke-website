@@ -1906,7 +1906,7 @@
             Back to Dashboard
           </button>
           <div class="pp-view-title">Past Exam Papers</div>
-          <p class="pp-view-sub">DHET Programme 51108848 &mdash; Installation Electrician. Tap a paper to view or download.</p>
+          <p class="pp-view-sub">Installation Electrician (Wireman&#8217;s Licence). Tap a paper to open it read-only in a new tab.</p>
           <div class="pp-tabs">
             <button class="pp-tab active" id="pp-tab-p1" onclick="ppSwitchTab('p1')">Paper 1 &mdash; Code 11040412</button>
             <button class="pp-tab" id="pp-tab-p2" onclick="ppSwitchTab('p2')">Paper 2 &mdash; Code 11040432</button>
@@ -8883,29 +8883,49 @@ function ppSwitchTab(tab){
 function ppLoadPapers(paper,panelId){
   var panel=document.getElementById(panelId);
   if(!panel)return;
-  panel.innerHTML='<div class="pp-loading">Loading past papers…</div>';
+  panel.innerHTML='<div class="pp-loading">Loading past papers&#8230;</div>';
   var db=(typeof _lmsFbDb!=='undefined'&&_lmsFbDb)?_lmsFbDb:null;
-  if(!db){panel.innerHTML='<div class="pp-empty">🔒 Past papers require a live connection. Check your internet and try again.</div>';return;}
-  db.collection('past_papers').where('paper','==',paper).get()
+  /* Fallback shown if no DB, collection empty, or request times out */
+  function _ppFallback(){
+    panel.innerHTML='<div class="pp-empty" style="text-align:left;padding:20px 0;border:none;">'
+      +'<div style="font-size:13.5px;font-weight:700;color:var(--fg);margin-bottom:8px;">Past papers are managed via the Business Hub.</div>'
+      +'<p style="font-size:12.5px;color:var(--fg2);line-height:1.6;margin:0 0 16px;">Papers are added by the facilitator after each exam sitting. If you need access to a specific past paper, send a WhatsApp message and it will be shared directly with you.</p>'
+      +'<a href="https://wa.me/27724748888?text=Hi+Tseke%2C+I+need+access+to+a+past+IE+paper+('+(paper==='p1'?'Paper 1':'Paper 2')+')" '
+      +'target="_blank" rel="noopener" '
+      +'style="display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#fff;font-weight:700;font-size:13px;padding:10px 18px;border-radius:9px;text-decoration:none;">'
+      +'<svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.401A9.953 9.953 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>'
+      +'Request via WhatsApp</a>'
+      +'</div>';
+  }
+  if(!db){ _ppFallback(); return; }
+  /* Safety net: if Firestore hangs beyond 8 s, show fallback */
+  var _done=false;
+  var _timer=setTimeout(function(){ if(!_done){ _done=true; _ppFallback(); } },8000);
+  db.collection('past_papers').where('paper','==',paper).orderBy('year','desc').get()
     .then(function(snap){
-      if(snap.empty){panel.innerHTML='<div class="pp-empty">No past papers have been added yet for this paper.<br>Check back after your next session, or ask Tseke on WhatsApp.</div>';return;}
-      var rows=[];snap.forEach(function(d){var v=d.data();v._id=d.id;rows.push(v);});
-      var byYear={};rows.forEach(function(r){var y=r.year||'Unknown';if(!byYear[y])byYear[y]=[];byYear[y].push(r);});
+      clearTimeout(_timer); if(_done) return; _done=true;
+      if(snap.empty){ _ppFallback(); return; }
+      var rows=[]; snap.forEach(function(d){ var v=d.data(); v._id=d.id; rows.push(v); });
+      var byYear={};
+      rows.forEach(function(r){ var y=r.year||'Unknown'; if(!byYear[y]) byYear[y]=[]; byYear[y].push(r); });
       var out='';
       Object.keys(byYear).sort(function(a,b){return b-a;}).forEach(function(yr){
         out+='<div class="pp-year-block"><div class="pp-year-hd">'+yr+'</div>';
         byYear[yr].sort(function(a,b){return (b.monthNum||0)-(a.monthNum||0);}).forEach(function(d){
           var lbl=d.title||(d.month||'')+' '+yr;
           out+='<a href="'+(d.url||'#')+'" target="_blank" rel="noopener" class="pp-paper-row">'
-            +'<span class="pp-paper-icon">📄</span>'
+            +'<span class="pp-paper-icon">&#128196;</span>'
             +'<div class="pp-paper-info"><div class="pp-paper-name">'+lbl+'</div>'
-            +(d.desc?'<div class="pp-paper-desc">'+d.desc+'</div>':'')+' </div>'
-            +'<span class="pp-paper-link">View ↗</span></a>';
+            +(d.desc?'<div class="pp-paper-desc">'+d.desc+'</div>':'')+'</div>'
+            +'<span class="pp-paper-link">View &#8599;</span></a>';
         });
         out+='</div>';
       });
       panel.innerHTML=out;
-    }).catch(function(){panel.innerHTML='<div class="pp-empty">Could not load papers. Check your connection and try again.</div>';});
+    }).catch(function(){
+      clearTimeout(_timer); if(_done) return; _done=true;
+      _ppFallback();
+    });
 }
 function _ppGroup(arr){
   var byYear={};
