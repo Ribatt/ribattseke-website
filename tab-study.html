@@ -534,17 +534,17 @@
 .dash-quick-btn.pp-btn{border-color:#c0392b;color:#c0392b;}
 .dash-quick-btn.pp-btn:hover{background:rgba(192,57,43,.06);}
 .dash-section-hd{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--fg3);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;}
-.dash-course-card{background:var(--bg-alt);border:1px solid var(--border);border-radius:13px;padding:13px 15px;cursor:pointer;transition:box-shadow .15s,border-color .15s;margin-bottom:9px;}
-.dash-course-card:hover{box-shadow:0 2px 14px rgba(0,0,0,.09);border-color:var(--amb);}
-.dash-cc-top{display:flex;align-items:center;gap:12px;}
-.dash-cc-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.dash-course-card{background:var(--bg-alt);border:1px solid var(--border);border-radius:14px;padding:15px 16px;cursor:pointer;transition:box-shadow .18s,border-color .18s,transform .1s;margin-bottom:10px;}
+.dash-course-card:hover{box-shadow:0 4px 18px rgba(0,0,0,.12);border-color:var(--amb);transform:translateY(-1px);}
+.dash-cc-top{display:flex;align-items:center;gap:13px;}
+.dash-cc-icon{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 .dash-cc-info{flex:1;min-width:0;}
-.dash-cc-eyebrow{font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--fg3);margin-bottom:2px;}
-.dash-cc-title{font-size:13.5px;font-weight:700;color:var(--fg);line-height:1.25;}
-.dash-cc-desc{font-size:11px;color:var(--fg3);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.dash-cc-pct{font-size:14px;font-weight:800;flex-shrink:0;}
-.dash-cc-bar{margin-top:9px;background:rgba(0,0,0,.08);border-radius:4px;height:5px;overflow:hidden;}
-.dash-cc-bar-fill{height:100%;border-radius:4px;width:0%;transition:width .4s;}
+.dash-cc-eyebrow{font-size:9.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--fg3);margin-bottom:3px;}
+.dash-cc-title{font-size:14px;font-weight:700;color:var(--fg);line-height:1.3;}
+.dash-cc-desc{font-size:11.5px;color:var(--fg3);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.dash-cc-pct{font-size:15px;font-weight:800;flex-shrink:0;min-width:42px;text-align:right;}
+.dash-cc-bar{margin-top:10px;background:rgba(0,0,0,.08);border-radius:5px;height:6px;overflow:hidden;}
+.dash-cc-bar-fill{height:100%;border-radius:5px;width:0%;transition:width .45s ease;}
 .dash-achievements{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px;}
 .dash-badge{display:flex;align-items:center;gap:5px;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:700;background:var(--bg-alt);border:1px solid var(--border);color:var(--fg3);}
 .dash-badge.earned{background:linear-gradient(135deg,rgba(30,133,64,.12),rgba(13,79,38,.08));border-color:rgba(30,133,64,.35);color:#1E8540;}
@@ -633,9 +633,9 @@
           <div id="lms-course-cards" style="margin-bottom:16px;">
 
             <!-- Level 1 — single book, direct entry -->
-            <div class="dash-course-card" onclick="lmsDashEnterLevel(1)" style="border-left:4px solid #1E8540;">
+            <div class="dash-course-card" onclick="lmsDashEnterLevel(1)" style="border-left:4px solid #1a7a46;">
               <div class="dash-cc-top">
-                <div class="dash-cc-icon" style="background:#1E8540;">
+                <div class="dash-cc-icon" style="background:#1a7a46;">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
                 </div>
                 <div class="dash-cc-info">
@@ -643,15 +643,15 @@
                   <div class="dash-cc-title">Orientation &amp; Regulatory Framework</div>
                   <div class="dash-cc-desc">OHS Act, EIR 2009, DoEL registration, exam structure, SANS navigation</div>
                 </div>
-                <div class="dash-cc-pct" id="dash-pct-1" style="color:#1E8540;">0%</div>
+                <div class="dash-cc-pct" id="dash-pct-1" style="color:#1a7a46;">0%</div>
               </div>
-              <div class="dash-cc-bar"><div class="dash-cc-bar-fill" id="dash-bar-1" style="background:#1E8540;"></div></div>
+              <div class="dash-cc-bar"><div class="dash-cc-bar-fill" id="dash-bar-1" style="background:#1a7a46;"></div></div>
             </div>
 
             <!-- Level 2 — single book, direct entry -->
-            <div class="dash-course-card" onclick="lmsDashEnterLevel(2)" style="border-left:4px solid #2980b9;">
+            <div class="dash-course-card" onclick="lmsDashEnterLevel(2)" style="border-left:4px solid #1a5f8e;">
               <div class="dash-cc-top">
-                <div class="dash-cc-icon" style="background:#2980b9;">
+                <div class="dash-cc-icon" style="background:#1a5f8e;">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M13 2.05v2.02c3.95.49 7 3.85 7 7.93 0 3.21-1.81 6-4.72 7.72L13 17v5h5l-1.22-1.22C19.91 19.07 22 15.76 22 12c0-5.18-3.95-9.45-9-9.95zM11 2.05C5.95 2.55 2 6.82 2 12c0 3.76 2.09 7.07 5.22 8.78L6 22h5V2.05z"/></svg>
                 </div>
                 <div class="dash-cc-info">
@@ -659,15 +659,15 @@
                   <div class="dash-cc-title">Electrical Fundamentals</div>
                   <div class="dash-cc-desc">Ohm's law, cable sizing, voltage drop, fault currents, CoC</div>
                 </div>
-                <div class="dash-cc-pct" id="dash-pct-2" style="color:#2980b9;">0%</div>
+                <div class="dash-cc-pct" id="dash-pct-2" style="color:#1a5f8e;">0%</div>
               </div>
-              <div class="dash-cc-bar"><div class="dash-cc-bar-fill" id="dash-bar-2" style="background:#2980b9;"></div></div>
+              <div class="dash-cc-bar"><div class="dash-cc-bar-fill" id="dash-bar-2" style="background:#1a5f8e;"></div></div>
             </div>
 
             <!-- Level 3 — 16 P1 books, accordion -->
-            <div class="dash-course-card" style="border-left:4px solid #c0392b;cursor:default;">
+            <div class="dash-course-card" style="border-left:4px solid #8c3030;cursor:default;">
               <div class="dash-cc-top" onclick="lmsDashToggleAcc('lv3-books','lv3-arr')" style="cursor:pointer;">
-                <div class="dash-cc-icon" style="background:#c0392b;">
+                <div class="dash-cc-icon" style="background:#8c3030;">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/></svg>
                 </div>
                 <div class="dash-cc-info">
@@ -676,36 +676,36 @@
                   <div class="dash-cc-desc">OHS, EIR, EMR, Construction Regs, SANS 10142-1 &sect;&sect;1&ndash;5 &amp; 7, Annexes + more</div>
                 </div>
                 <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;">
-                  <div class="dash-cc-pct" id="dash-pct-3" style="color:#c0392b;">0%</div>
+                  <div class="dash-cc-pct" id="dash-pct-3" style="color:#8c3030;">0%</div>
                   <span id="lv3-arr" class="dash-acc-arr">&#9660;</span>
                 </div>
               </div>
-              <div class="dash-cc-bar"><div class="dash-cc-bar-fill" id="dash-bar-3" style="background:#c0392b;"></div></div>
+              <div class="dash-cc-bar"><div class="dash-cc-bar-fill" id="dash-bar-3" style="background:#8c3030;"></div></div>
               <!-- P1 Book list -->
               <div id="lv3-books" style="display:none;margin-top:10px;padding-bottom:4px;">
-                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#c0392b;">1</div><div class="dash-acc-label">OHS Act 85/1993</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
-                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#c0392b;">2</div><div class="dash-acc-label">EIR 2009</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
-                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#c0392b;">3</div><div class="dash-acc-label">EMR 2011</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
-                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#c0392b;">4</div><div class="dash-acc-label">Construction Regs 2014</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
-                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#c0392b;">5</div><div class="dash-acc-label">SANS 10142-1 &sect;1</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
-                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#c0392b;">6</div><div class="dash-acc-label">SANS 10142-1 &sect;2</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
-                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#c0392b;">7</div><div class="dash-acc-label">SANS 10142-1 &sect;3</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
-                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#c0392b;">8</div><div class="dash-acc-label">SANS 10142-1 &sect;4</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
-                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#c0392b;">9</div><div class="dash-acc-label">SANS 10142-1 &sect;5</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
-                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#c0392b;">10</div><div class="dash-acc-label">SANS 10142-1 &sect;7</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
-                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#c0392b;">11</div><div class="dash-acc-label">SANS 10142-1 Annexes (P1)</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
-                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#c0392b;">12</div><div class="dash-acc-label">SANS 10198-1</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
-                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#c0392b;">13</div><div class="dash-acc-label">SANS 10198-2</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
-                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#c0392b;">14</div><div class="dash-acc-label">SANS 10292</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
-                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#c0392b;">15</div><div class="dash-acc-label">SANS 1507-1</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
-                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#c0392b;">16</div><div class="dash-acc-label">SANS 10313</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#8c3030;">1</div><div class="dash-acc-label">OHS Act 85/1993</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#8c3030;">2</div><div class="dash-acc-label">EIR 2009</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#8c3030;">3</div><div class="dash-acc-label">EMR 2011</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#8c3030;">4</div><div class="dash-acc-label">Construction Regs 2014</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#8c3030;">5</div><div class="dash-acc-label">SANS 10142-1 &sect;1</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#8c3030;">6</div><div class="dash-acc-label">SANS 10142-1 &sect;2</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#8c3030;">7</div><div class="dash-acc-label">SANS 10142-1 &sect;3</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#8c3030;">8</div><div class="dash-acc-label">SANS 10142-1 &sect;4</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#8c3030;">9</div><div class="dash-acc-label">SANS 10142-1 &sect;5</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#8c3030;">10</div><div class="dash-acc-label">SANS 10142-1 &sect;7</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#8c3030;">11</div><div class="dash-acc-label">SANS 10142-1 Annexes (P1)</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#8c3030;">12</div><div class="dash-acc-label">SANS 10198-1</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#8c3030;">13</div><div class="dash-acc-label">SANS 10198-2</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#8c3030;">14</div><div class="dash-acc-label">SANS 10292</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#8c3030;">15</div><div class="dash-acc-label">SANS 1507-1</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(3)"><div class="dash-acc-num" style="background:#8c3030;">16</div><div class="dash-acc-label">SANS 10313</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
               </div>
             </div>
 
             <!-- Level 4 — 14 P2 books, accordion -->
-            <div class="dash-course-card" style="border-left:4px solid #e67e22;cursor:default;">
+            <div class="dash-course-card" style="border-left:4px solid #b5620d;cursor:default;">
               <div class="dash-cc-top" onclick="lmsDashToggleAcc('lv4-books','lv4-arr')" style="cursor:pointer;">
-                <div class="dash-cc-icon" style="background:#e67e22;">
+                <div class="dash-cc-icon" style="background:#b5620d;">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/></svg>
                 </div>
                 <div class="dash-cc-info">
@@ -714,34 +714,34 @@
                   <div class="dash-cc-desc">SANS 10142-1 &sect;&sect;6 &amp; 8, Annexes B/C/E/G/K/L/N/O, SANS 1973-3, calculations</div>
                 </div>
                 <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;">
-                  <div class="dash-cc-pct" id="dash-pct-4" style="color:#e67e22;">0%</div>
+                  <div class="dash-cc-pct" id="dash-pct-4" style="color:#b5620d;">0%</div>
                   <span id="lv4-arr" class="dash-acc-arr">&#9660;</span>
                 </div>
               </div>
-              <div class="dash-cc-bar"><div class="dash-cc-bar-fill" id="dash-bar-4" style="background:#e67e22;"></div></div>
+              <div class="dash-cc-bar"><div class="dash-cc-bar-fill" id="dash-bar-4" style="background:#b5620d;"></div></div>
               <!-- P2 Book list -->
               <div id="lv4-books" style="display:none;margin-top:10px;padding-bottom:4px;">
-                <div class="dash-acc-book" onclick="lmsDashEnterLevel(4)"><div class="dash-acc-num" style="background:#e67e22;">1</div><div class="dash-acc-label">SANS 10142-1 &sect;6</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
-                <div class="dash-acc-book" onclick="lmsDashEnterLevel(4)"><div class="dash-acc-num" style="background:#e67e22;">2</div><div class="dash-acc-label">SANS 10142-1 &sect;8</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
-                <div class="dash-acc-book" onclick="lmsDashEnterLevel(4)"><div class="dash-acc-num" style="background:#e67e22;">3</div><div class="dash-acc-label">SANS 10142-1 Annex B</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
-                <div class="dash-acc-book" onclick="lmsDashEnterLevel(4)"><div class="dash-acc-num" style="background:#e67e22;">4</div><div class="dash-acc-label">SANS 10142-1 Annex C</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
-                <div class="dash-acc-book" onclick="lmsDashEnterLevel(4)"><div class="dash-acc-num" style="background:#e67e22;">5</div><div class="dash-acc-label">SANS 10142-1 Annex E</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
-                <div class="dash-acc-book" onclick="lmsDashEnterLevel(4)"><div class="dash-acc-num" style="background:#e67e22;">6</div><div class="dash-acc-label">SANS 10142-1 Annex G</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
-                <div class="dash-acc-book" onclick="lmsDashEnterLevel(4)"><div class="dash-acc-num" style="background:#e67e22;">7</div><div class="dash-acc-label">SANS 10142-1 Annex K</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
-                <div class="dash-acc-book" onclick="lmsDashEnterLevel(4)"><div class="dash-acc-num" style="background:#e67e22;">8</div><div class="dash-acc-label">SANS 10142-1 Annex L</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
-                <div class="dash-acc-book" onclick="lmsDashEnterLevel(4)"><div class="dash-acc-num" style="background:#e67e22;">9</div><div class="dash-acc-label">SANS 10142-1 Annex N</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
-                <div class="dash-acc-book" onclick="lmsDashEnterLevel(4)"><div class="dash-acc-num" style="background:#e67e22;">10</div><div class="dash-acc-label">SANS 10142-1 Annex O</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
-                <div class="dash-acc-book" onclick="lmsDashEnterLevel(4)"><div class="dash-acc-num" style="background:#e67e22;">11</div><div class="dash-acc-label">SANS 1507-1 (calculations)</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
-                <div class="dash-acc-book" onclick="lmsDashEnterLevel(4)"><div class="dash-acc-num" style="background:#e67e22;">12</div><div class="dash-acc-label">SANS 1973-3</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
-                <div class="dash-acc-book" onclick="lmsDashEnterLevel(4)"><div class="dash-acc-num" style="background:#e67e22;">13</div><div class="dash-acc-label">Calculations (Volt Drop)</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
-                <div class="dash-acc-book" onclick="lmsDashEnterLevel(4)"><div class="dash-acc-num" style="background:#e67e22;">14</div><div class="dash-acc-label">Calculations (Fault/ELI)</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(4)"><div class="dash-acc-num" style="background:#b5620d;">1</div><div class="dash-acc-label">SANS 10142-1 &sect;6</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(4)"><div class="dash-acc-num" style="background:#b5620d;">2</div><div class="dash-acc-label">SANS 10142-1 &sect;8</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(4)"><div class="dash-acc-num" style="background:#b5620d;">3</div><div class="dash-acc-label">SANS 10142-1 Annex B</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(4)"><div class="dash-acc-num" style="background:#b5620d;">4</div><div class="dash-acc-label">SANS 10142-1 Annex C</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(4)"><div class="dash-acc-num" style="background:#b5620d;">5</div><div class="dash-acc-label">SANS 10142-1 Annex E</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(4)"><div class="dash-acc-num" style="background:#b5620d;">6</div><div class="dash-acc-label">SANS 10142-1 Annex G</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(4)"><div class="dash-acc-num" style="background:#b5620d;">7</div><div class="dash-acc-label">SANS 10142-1 Annex K</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(4)"><div class="dash-acc-num" style="background:#b5620d;">8</div><div class="dash-acc-label">SANS 10142-1 Annex L</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(4)"><div class="dash-acc-num" style="background:#b5620d;">9</div><div class="dash-acc-label">SANS 10142-1 Annex N</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(4)"><div class="dash-acc-num" style="background:#b5620d;">10</div><div class="dash-acc-label">SANS 10142-1 Annex O</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(4)"><div class="dash-acc-num" style="background:#b5620d;">11</div><div class="dash-acc-label">SANS 1507-1 (calculations)</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(4)"><div class="dash-acc-num" style="background:#b5620d;">12</div><div class="dash-acc-label">SANS 1973-3</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(4)"><div class="dash-acc-num" style="background:#b5620d;">13</div><div class="dash-acc-label">Calculations (Volt Drop)</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
+                <div class="dash-acc-book" onclick="lmsDashEnterLevel(4)"><div class="dash-acc-num" style="background:#b5620d;">14</div><div class="dash-acc-label">Calculations (Fault/ELI)</div><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="color:var(--fg3);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg></div>
               </div>
             </div>
 
             <!-- Level 5 — single book, direct entry -->
-            <div class="dash-course-card" onclick="lmsDashEnterLevel(5)" style="border-left:4px solid #27ae60;">
+            <div class="dash-course-card" onclick="lmsDashEnterLevel(5)" style="border-left:4px solid #1a6e3c;">
               <div class="dash-cc-top">
-                <div class="dash-cc-icon" style="background:#27ae60;">
+                <div class="dash-cc-icon" style="background:#1a6e3c;">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/></svg>
                 </div>
                 <div class="dash-cc-info">
@@ -749,7 +749,7 @@
                   <div class="dash-cc-title">Mock Exam &amp; Sitting Predictor</div>
                   <div class="dash-cc-desc">Timed mock papers, readiness score, recommended sitting date</div>
                 </div>
-                <div class="dash-cc-pct" style="color:#27ae60;">
+                <div class="dash-cc-pct" style="color:#1a6e3c;">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/></svg>
                 </div>
               </div>
@@ -769,32 +769,32 @@
           <!-- Level navigator (now inside course view) -->
           <div id="lms-level-nav" style="display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;padding-bottom:4px;">
             <button class="lms-lvl-btn" id="lvl-btn-1" onclick="lmsSetLevel(1)"
-              style="flex-shrink:0;display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:9px;background:#1E8540;color:#fff;border:1.5px solid #155f2e;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;">
+              style="flex-shrink:0;display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:9px;background:#1a7a46;color:#fff;border:1.5px solid #145c34;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-              Book 1
+              L1 — Orientation
             </button>
             <button class="lms-lvl-btn" id="lvl-btn-2" onclick="lmsSetLevel(2)"
-              style="flex-shrink:0;display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:9px;background:#2980b9;color:#fff;border:1.5px solid #2471a3;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;">
+              style="flex-shrink:0;display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:9px;background:#1a5f8e;color:#fff;border:1.5px solid #154d74;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2.05v2.02c3.95.49 7 3.85 7 7.93 0 3.21-1.81 6-4.72 7.72L13 17v5h5l-1.22-1.22C19.91 19.07 22 15.76 22 12c0-5.18-3.95-9.45-9-9.95zM11 2.05C5.95 2.55 2 6.82 2 12c0 3.76 2.09 7.07 5.22 8.78L6 22h5V2.05z"/></svg>
-              Book 2
+              L2 — Fundamentals
             </button>
-            <div id="lvl2-gate-msg" style="display:none;font-size:11.5px;color:#c0392b;padding:6px 12px;background:rgba(192,57,43,.08);border:1px solid rgba(192,57,43,.25);border-radius:7px;text-align:center;white-space:nowrap;">
-              Complete Book 1 quiz first.
+            <div id="lvl2-gate-msg" style="display:none;font-size:11.5px;color:#8c3030;padding:6px 12px;background:rgba(140,48,48,.08);border:1px solid rgba(140,48,48,.25);border-radius:7px;text-align:center;white-space:nowrap;">
+              Complete Level 1 quiz first.
             </div>
             <button class="lms-lvl-btn" id="lvl-btn-3" onclick="lmsSetLevel(3)"
-              style="flex-shrink:0;display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:9px;background:#c0392b;color:#fff;border:1.5px solid #a93226;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;">
+              style="flex-shrink:0;display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:9px;background:#8c3030;color:#fff;border:1.5px solid #6e2424;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/></svg>
-              Book 3 &mdash; P1
+              L3 — Paper 1
             </button>
             <button class="lms-lvl-btn" id="lvl-btn-4" onclick="lmsSetLevel(4)"
-              style="flex-shrink:0;display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:9px;background:#e67e22;color:#fff;border:1.5px solid #ca6f1e;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;">
+              style="flex-shrink:0;display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:9px;background:#b5620d;color:#fff;border:1.5px solid #8e4d0a;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/></svg>
-              Book 4 &mdash; P2
+              L4 — Paper 2
             </button>
             <button class="lms-lvl-btn" id="lvl-btn-5" onclick="lmsSetLevel(5)"
-              style="flex-shrink:0;display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:9px;background:#27ae60;color:#fff;border:1.5px solid #1e8449;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;">
+              style="flex-shrink:0;display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:9px;background:#1a6e3c;color:#fff;border:1.5px solid #145430;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/></svg>
-              Book 5
+              L5 — Mock Exam
             </button>
           </div>
 
@@ -7614,10 +7614,10 @@ function lmsShowDash(){lmsDashGoHome();lmsDashUpdateCards();
         }
         var _bgs=[
           {l:'Started',i:'📖',e:true},
-          {l:'Book 1',i:'✅',e:_b1},
-          {l:'Book 2',i:'✅',e:_b2},
-          {l:'Book 3',i:'✅',e:_b3},
-          {l:'Book 4',i:'✅',e:_b4},
+          {l:'L1 Orientation',i:'✅',e:_b1},
+          {l:'L2 Fundamentals',i:'✅',e:_b2},
+          {l:'L3 Paper 1',i:'✅',e:_b3},
+          {l:'L4 Paper 2',i:'✅',e:_b4},
         ];
         _ach.innerHTML=_bgs.map(function(b){return '<span class="dash-badge'+(b.e?' earned':'')+'">'+b.i+' '+b.l+'</span>';}).join('');
       }}catch(_ae){}
