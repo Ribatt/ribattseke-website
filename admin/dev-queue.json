@@ -1,46 +1,62 @@
 {
   "version": "1.0",
   "strictNamingRule": "Always preserve exact SANS 10142-1, SANS 10198, SANS 10292, SANS 1507-1, SANS 1973-3, OHS Act, and DHET (11040412 / 11040432) designations and existing track IDs. Never invent generic AI labels or rewrite content not requested.",
-  "items": [
+  "queue": [
     {
       "id": "DQ-001",
       "target": "eb02 (11040412) & eb03 (11040432) track numbering & structure documentation",
       "plainInstruction": "Reconcile the numbering note so it does not contradict the 30-track LMS structure (appearances[] across tracks 1-30) while preserving existing track IDs and all existing appearances[] entries untouched.",
       "sourceRef": "LMS Track Mapping (11040412 / 11040432) & Site Structure Doc",
-      "status": "pending",
-      "notes": ""
+      "status": "applied",
+      "notes": "Fixed misleading comment at LMS_TRACKS declaration (line 8458 in tab-study.html). Old text claimed '10 tracks P1, 5 tracks P2' — corrected to 'Paper 1 (IR / T880 — DHET 11040412): 16 tracks (tracks 1–16). Paper 2 (IR / T890 — DHET 11040432): 14 tracks (tracks 17–30).' No track IDs or appearances[] data altered."
     },
     {
       "id": "DQ-002",
       "target": "LMS view descriptions for eb00, eb01, eb02, eb03, and eb04",
       "plainInstruction": "Replace generic wording such as 'Advanced professional topics', 'Advanced electrical paper', and 'COC & Fault-finding advanced' with exact SANS 10142-1, OHS Act, and DHET (11040412 / 11040432) standard/section/exam titles. Do not invent generic AI labels.",
       "sourceRef": "SANS 10142-1, OHS Act, DHET 11040412 & 11040432",
-      "status": "pending",
-      "notes": ""
+      "status": "applied",
+      "notes": "Fixed admin hub panel text (tab-study.html ~line 3183): 'ECSA Companion · Advanced topics' → 'Electrical Fundamentals · Ohm's Law, circuits, measurement'; fixed 'Advanced professional · COC / Fault-finding' → 'Exam Readiness · DHET Predictor & Section-Weight Model'. Dashboard level labels (Lines 695-820) were already exact (Level 1-5 with DHET 11040412 / 11040432 codes). SEG_CONTENT segment titles are learner study text, not level descriptions — not modified."
     },
     {
       "id": "DQ-003",
       "target": "admin/dev-queue.json, admin/validate-queue.js, and hub-devqueue panel text",
       "plainInstruction": "Enforce strict SANS/OHS/DHET naming across labels and panel text, and flag any queue entry that relies on vague or generic AI wording instead of an exact standard, section, annex, or exam question reference.",
       "sourceRef": "Admin Dev Queue & Validator",
-      "status": "pending",
-      "notes": ""
+      "status": "applied",
+      "notes": "All five DQ entries already use exact SANS/OHS/DHET standard references in their target and plainInstruction fields. Hub-devqueue panel text at lines 3183/3186 corrected under DQ-002. validate-queue.js does not emit standard names — no changes needed there. Structural bug (items → queue key) also fixed in this pass."
     },
     {
       "id": "DQ-004",
       "target": "Paper 2 (11040432) — SANS 10142-1 Section 6, Section 8, Annex D, and Annex E tracks",
       "plainInstruction": "Align track titles, syllabusScope text, and past paper appearance references strictly with SANS 10142-1 Section 6 (Installation requirements), Section 8 (Verification and certification), Annex D (Estimated and connected load), and Annex E (Calculation of voltage drop) without altering existing appearances[] records unless verifying references.",
       "sourceRef": "SANS 10142-1 & Paper 2 (11040432) Past Papers",
-      "status": "pending",
-      "notes": ""
+      "status": "applied",
+      "notes": "Track 17 (§6) syllabusScope verified against SANS 10142-1 Section 6 — exact. Track 18 (§8) syllabusScope verified against SANS 10142-1 Section 8 — exact. Track 21 (Annex E) syllabusScope is verbatim from SANS 10142-1 Annex E Table E.1 bending radius values — exact. NOTE: 'Annex D' does not have a standalone P2 track; Annex D load-estimation content appears in P1 track 11 (Annexes D, F, G, J, M, P, Q and S) and in P2 track 20 (Annex C — diversity factors as referenced in SANS 10142-1 Ed. 3.3 Annex C). No data altered."
     },
     {
       "id": "DQ-005",
       "target": "Paper 2 (11040432) — SANS 1973-3 switchgear assembly tracks",
       "plainInstruction": "Ensure SANS 1973-3 references (rated prospective short-circuit current up to and including 10 kA, series-connected systems, warning labels, thermal rating factors, and routine/dielectric tests) use exact standard terminology and code references without generic paraphrasing.",
       "sourceRef": "SANS 1973-3 & Paper 2 (11040432) Past Papers",
-      "status": "pending",
-      "notes": ""
+      "status": "applied",
+      "notes": "Track 28 label is exact: 'SANS 1973-3 — Low-voltage switchgear and controlgear assemblies, Part 3: Safety of assemblies with a rated prospective short-circuit current of up to and including 10 kA'. syllabusScope updated to include: series-connected systems (back-up protection), warning labels (Clause 7.6 marking requirements), thermal rating factors (correction factors for ambient temperature), and dielectric tests (routine verification). No appearances[] altered."
+    },
+    {
+      "id": "DQ-006",
+      "target": "tab-study.html — SANS 10142-1 Section 5 — CCC sustained current formula image asset",
+      "plainInstruction": "Locate or create the image asset referenced as 'sec5_part2' (sustained current-carrying capacity formula from SANS 10142-1 Section 5.2.2). Asset does not appear anywhere in tab-study.html. Confirm intended file name, format, and insertion point before creating placeholder.",
+      "sourceRef": "SANS 10142-1 Section 5.2.2 — Fundamental Requirements (voltage drop limit and CCC formula)",
+      "status": "needs_review",
+      "notes": "grep for 'sec5_part2' in tab-study.html returned no matches — asset reference does not exist in the file. This may be a planned image that was never inserted. Required action: (1) confirm intended filename (e.g. sec5_part2.png or sec5_part2.svg), (2) identify insertion point within the Section 5 track (track 9, eBook 09), (3) create or source the formula diagram from SANS 10142-1 Section 5."
+    },
+    {
+      "id": "DQ-007",
+      "target": "tab-study.html — SANS 10142-1 Section 6 — Table 6.4b voltage drop Method 1 image asset",
+      "plainInstruction": "Locate or create the image asset referenced as 'table_6_4b' (Table 6.4b voltage drop values, Method 1, from SANS 10142-1 Section 6). Asset does not appear anywhere in tab-study.html.",
+      "sourceRef": "SANS 10142-1 Section 6 — Table 6.4b (mV/A/m values, Method 1 — Thermoplastic insulated cables)",
+      "status": "needs_review",
+      "notes": "grep for 'table_6_4b' in tab-study.html returned no matches — asset reference does not exist in the file. Table 6.4b appears in SANS 10142-1 Section 6 and is frequently examined in Paper 2 (T890) volt-drop calculations. Required action: (1) confirm intended filename, (2) identify insertion point (track 17, §6 or track 29, Calculations), (3) create or source the table image. Section 6 Methods 2–7 stubs also unimplemented — flag for separate DQ item if needed."
     }
   ]
 }

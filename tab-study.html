@@ -672,6 +672,9 @@
             <button class="dash-quick-btn" onclick="window.open('https://wa.me/27724748888','_blank')">
               <span class="dash-quick-icon">&#128172;</span>WhatsApp
             </button>
+            <button class="dash-quick-btn" onclick="lmsShowView('lms-unisa')" style="color:#1E8540;">
+              <span class="dash-quick-icon">&#127979;</span>myStudy
+            </button>
           </div>
 
           <!-- Achievements strip -->
@@ -2227,6 +2230,145 @@
       </div><!-- /lms-dash-course -->
       </div><!-- /lms-dash -->
 
+      <!-- ══ UNISA-STYLE PORTAL VIEW ══ -->
+      <div id="lms-unisa" class="lms-view">
+<style>
+/* ── myStudy Portal ──────────────────────────────────── */
+.msp-topbar{background:#0d4f26;color:#fff;padding:0 16px;margin:0 -16px 0;display:flex;align-items:center;justify-content:space-between;min-height:54px;}
+.msp-brand{display:flex;align-items:center;gap:10px;}
+.msp-logo{width:30px;height:30px;border-radius:7px;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:15px;}
+.msp-site{font-size:13.5px;font-weight:800;letter-spacing:-.01em;color:#fff;}
+.msp-label{font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6);}
+.msp-actions{display:flex;align-items:center;gap:8px;}
+.msp-user-chip{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:4px 10px 4px 4px;}
+.msp-user-av{width:24px;height:24px;border-radius:50%;background:#1E8540;border:1.5px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#fff;}
+.msp-user-name{font-size:11.5px;font-weight:600;color:rgba(255,255,255,.92);max-width:80px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.msp-back-btn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:11px;font-weight:700;padding:5px 11px;border-radius:6px;cursor:pointer;white-space:nowrap;}
+.msp-back-btn:hover{background:rgba(255,255,255,.2);}
+.msp-subbar{background:#0a3d1e;padding:0 16px;margin:0 -16px 0;display:flex;align-items:center;gap:14px;min-height:34px;border-bottom:1px solid rgba(255,255,255,.07);}
+.msp-subbar-pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:3px 10px;font-size:9.5px;font-weight:700;letter-spacing:.04em;color:rgba(255,255,255,.75);text-transform:uppercase;white-space:nowrap;}
+.msp-body{padding:14px 0;}
+/* ── Module tiles ──────────── */
+.msp-section-hd{font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--fg3);margin:12px 0 8px;}
+.msp-modules{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px;}
+.msp-module{background:var(--bg-alt);border:1.5px solid var(--border);border-radius:11px;padding:11px 12px;cursor:pointer;transition:border-color .15s,box-shadow .12s;display:flex;flex-direction:column;gap:4px;}
+.msp-module:hover{border-color:#1E8540;box-shadow:0 2px 10px rgba(30,133,64,.12);}
+.msp-module-code{font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:4px;color:#fff;width:fit-content;}
+.msp-module-title{font-size:11.5px;font-weight:700;color:var(--fg);line-height:1.3;margin-top:1px;}
+.msp-module-sub{font-size:10px;color:var(--fg3);}
+.msp-module-prog{height:3px;border-radius:2px;background:var(--border);margin-top:5px;overflow:hidden;}
+.msp-module-prog-fill{height:100%;border-radius:2px;background:#1E8540;transition:width .4s;}
+/* ── Schedule table ──────────── */
+.msp-schedule-tbl{width:100%;border-collapse:collapse;font-size:11.5px;margin-bottom:14px;}
+.msp-schedule-tbl th{font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--fg3);padding:5px 8px;border-bottom:1.5px solid var(--border);text-align:left;}
+.msp-schedule-tbl td{padding:7px 8px;border-bottom:1px solid var(--border);color:var(--fg);}
+.msp-schedule-tbl tr:last-child td{border-bottom:none;}
+.msp-sched-badge{display:inline-block;padding:2px 7px;border-radius:4px;font-size:9px;font-weight:700;letter-spacing:.04em;}
+/* ── Discussion / Notes ──────── */
+.msp-notes-area{background:var(--bg-alt);border:1.5px solid var(--border);border-radius:11px;padding:12px 14px;margin-bottom:14px;}
+.msp-notes-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+.msp-notes-title{font-size:12px;font-weight:800;color:var(--fg);}
+.msp-note-item{display:flex;gap:9px;padding:7px 0;border-bottom:1px solid var(--border);}
+.msp-note-item:last-child{border-bottom:none;padding-bottom:0;}
+.msp-note-av{width:26px;height:26px;border-radius:50%;background:#1E8540;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#fff;flex-shrink:0;}
+.msp-note-body{flex:1;min-width:0;}
+.msp-note-who{font-size:10px;font-weight:700;color:var(--fg2);}
+.msp-note-txt{font-size:11px;color:var(--fg3);line-height:1.4;margin-top:1px;}
+.msp-note-add{width:100%;margin-top:8px;background:var(--bg);border:1.5px solid var(--border);border-radius:8px;padding:8px 10px;font-size:12px;color:var(--fg);resize:none;min-height:48px;font-family:inherit;}
+.msp-note-add:focus{outline:none;border-color:#1E8540;}
+.msp-note-send{margin-top:6px;background:#1E8540;color:#fff;border:none;border-radius:7px;padding:7px 16px;font-size:12px;font-weight:700;cursor:pointer;width:100%;}
+.msp-note-send:active{background:#0d4f26;}
+</style>
+        <!-- top bar -->
+        <div class="msp-topbar">
+          <div class="msp-brand">
+            <div class="msp-logo">&#9889;</div>
+            <div>
+              <div class="msp-site">myStudy Portal</div>
+              <div class="msp-label">Riba T Tseke · LMS</div>
+            </div>
+          </div>
+          <div class="msp-actions">
+            <div class="msp-user-chip">
+              <div class="msp-user-av" id="msp-av">?</div>
+              <div class="msp-user-name" id="msp-name">Student</div>
+            </div>
+            <button class="msp-back-btn" onclick="lmsShowDash()">&#8592; Dashboard</button>
+          </div>
+        </div>
+        <!-- sub-bar -->
+        <div class="msp-subbar">
+          <div class="msp-subbar-pill">DHET 11040412 &amp; 11040432</div>
+          <div class="msp-subbar-pill">Installation Electrician (Wireman&#8217;s Licence)</div>
+        </div>
+
+        <div class="msp-body">
+          <!-- Modules -->
+          <div class="msp-section-hd">My Registered Modules</div>
+          <div class="msp-modules" id="msp-modules-grid">
+            <!-- populated by lmsUnisaRender() -->
+          </div>
+
+          <!-- Study schedule -->
+          <div class="msp-section-hd">Study &amp; Exam Schedule</div>
+          <table class="msp-schedule-tbl">
+            <thead>
+              <tr><th>Date</th><th>Activity</th><th>Module</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Aug 2026</td>
+                <td>DHET Paper 1 (T880)</td>
+                <td>DHET 11040412</td>
+                <td><span class="msp-sched-badge" style="background:rgba(37,99,168,.12);color:#2563a8;">Upcoming</span></td>
+              </tr>
+              <tr>
+                <td>Aug 2026</td>
+                <td>DHET Paper 2 (T890)</td>
+                <td>DHET 11040432</td>
+                <td><span class="msp-sched-badge" style="background:rgba(37,99,168,.12);color:#2563a8;">Upcoming</span></td>
+              </tr>
+              <tr>
+                <td>Nov 2026</td>
+                <td>DHET Paper 1 (T880)</td>
+                <td>DHET 11040412</td>
+                <td><span class="msp-sched-badge" style="background:rgba(30,133,64,.1);color:#1E8540;">Open</span></td>
+              </tr>
+              <tr>
+                <td>Nov 2026</td>
+                <td>DHET Paper 2 (T890)</td>
+                <td>DHET 11040432</td>
+                <td><span class="msp-sched-badge" style="background:rgba(30,133,64,.1);color:#1E8540;">Open</span></td>
+              </tr>
+              <tr>
+                <td>Ongoing</td>
+                <td>Study Pack: 30-Track Programme</td>
+                <td>All Modules</td>
+                <td><span class="msp-sched-badge" style="background:rgba(240,153,0,.1);color:#b87a00;">In Progress</span></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Notes / Discussion -->
+          <div class="msp-notes-area">
+            <div class="msp-notes-top">
+              <div class="msp-notes-title">&#128172; Study Notes &amp; Discussion</div>
+            </div>
+            <div id="msp-notes-list">
+              <div class="msp-note-item">
+                <div class="msp-note-av">R</div>
+                <div class="msp-note-body">
+                  <div class="msp-note-who">Riba T Tseke · Facilitator</div>
+                  <div class="msp-note-txt">Welcome to the myStudy Portal. Post your questions on any SANS 10142-1, SANS 1973-3, OHS Act or calculation topic below. Your notes are saved locally on this device.</div>
+                </div>
+              </div>
+            </div>
+            <textarea class="msp-note-add" id="msp-note-input" placeholder="Type a note or question (e.g. SANS 10142-1 §6 volt drop)…"></textarea>
+            <button class="msp-note-send" onclick="mspAddNote()">Save Note</button>
+          </div>
+        </div><!-- /msp-body -->
+      </div><!-- /lms-unisa -->
+
       <!-- ══ PAST PAPERS VIEW ══ -->
       <div id="lms-past-papers" class="lms-view">
 <style>
@@ -3180,10 +3322,10 @@
               <div style="font-weight:700;color:var(--fg);margin:10px 0 4px;">&#127891; LMS Views (inside tab-study.html)</div>
               <div style="padding-left:14px;">
                 <div>&#9679; <strong>Level 1</strong> (eb00) — IR Companion · Section 1–7 + quiz · Tracks 1–N per section</div>
-                <div>&#9679; <strong>Level 2</strong> (eb01) — ECSA Companion · Advanced topics · Tracks 1–N</div>
+                <div>&#9679; <strong>Level 2</strong> (eb01) — Electrical Fundamentals · Ohm's Law, circuits, measurement · Tracks 1–N</div>
                 <div>&#9679; <strong>Level 3 P1</strong> (eb02) — DHET Code 11040412 · Tracks start at 1 per section</div>
                 <div>&#9679; <strong>Level 4 P2</strong> (eb03) — DHET Code 11040432 · Tracks start at 1 per section</div>
-                <div>&#9679; <strong>Level 5</strong> (eb04) — Advanced professional · COC / Fault-finding</div>
+                <div>&#9679; <strong>Level 5</strong> (eb04) — Exam Readiness · DHET Predictor &amp; Section-Weight Model</div>
                 <div>&#9679; <strong>Quiz Engine</strong> — Per-level quizzes with Firestore attempt sync</div>
                 <div>&#9679; <strong>Exam Predictor</strong> — P1/P2 section-weight model</div>
                 <div>&#9679; <strong>Past Papers</strong> — DHET T880/T890 PDF viewer per level</div>
@@ -7073,6 +7215,8 @@ function lmsShowView(id){
   if(id==='lms-admin-login'){
     setTimeout(function(){lmsAdminLoginPrefill();if(!localStorage.getItem('biz_adm_remember')){var el=document.getElementById('lms-adm-u');if(el)el.focus();}},80);
   }
+  // myStudy portal: render module tiles and notes when view activates
+  if(id==='lms-unisa'&&typeof lmsUnisaRender==='function') setTimeout(lmsUnisaRender,10);
 }
 
 
@@ -7926,6 +8070,101 @@ function lmsLogout(){
   lmsShowView('lms-login');
 }
 
+/* ── myStudy Portal helpers ────────────────────────────── */
+function lmsUnisaRender(){
+  /* Populate top bar with learner name */
+  var nm=_lmsUser||'Student';
+  var init=nm.charAt(0).toUpperCase();
+  var avEl=document.getElementById('msp-av');
+  if(avEl) avEl.textContent=init;
+  var nmEl=document.getElementById('msp-name');
+  if(nmEl) nmEl.textContent=nm;
+
+  /* Module tiles: eb00–eb04 */
+  var modules=[
+    {code:'MOD-01',color:'#1a7a46',title:'Level 1 — Orientation & Regulatory Framework',sub:'OHS Act 85/1993 · Electrical Installation Regs, 2009',level:1},
+    {code:'MOD-02',color:'#2a7a4b',title:'Level 2 — Electrical Fundamentals',sub:'Ohm\'s Law · Circuits · Measurement',level:2},
+    {code:'MOD-03',color:'#2563a8',title:'Level 3 — DHET 11040412 (Paper 1)',sub:'SANS 10142-1 §1–§7 · 16 tracks',level:3},
+    {code:'MOD-04',color:'#1b4d8a',title:'Level 4 — DHET 11040432 (Paper 2)',sub:'SANS 10142-1 §6/§8 · Annexes · 14 tracks',level:4},
+    {code:'MOD-05',color:'#1a4d6a',title:'Level 5 — Exam Readiness & Predictor',sub:'Section-weight model · Past papers',level:5}
+  ];
+  var prog=_lmsProgress||{};
+  var grid=document.getElementById('msp-modules-grid');
+  if(!grid) return;
+  grid.innerHTML=modules.map(function(m){
+    /* Rough progress: count passed quizzes for the level */
+    var lvlTracks=LMS_TRACKS.filter(function(t){
+      if(m.level===1) return false; // orientation, no quizzes tracked yet
+      if(m.level===3) return t.exam_paper==='P1';
+      if(m.level===4) return t.exam_paper==='P2';
+      return false;
+    });
+    var total=lvlTracks.length||1;
+    var passed=0;
+    lvlTracks.forEach(function(t){
+      var k='p'+t.num+'_quiz';
+      if(prog[k]&&prog[k].best>=50) passed++;
+    });
+    var pct=Math.round((passed/total)*100);
+    return '<div class="msp-module" onclick="lmsDashEnterLevel('+m.level+')">'
+      +'<div class="msp-module-code" style="background:'+m.color+';">'+m.code+'</div>'
+      +'<div class="msp-module-title">'+m.title+'</div>'
+      +'<div class="msp-module-sub">'+m.sub+'</div>'
+      +'<div class="msp-module-prog"><div class="msp-module-prog-fill" style="width:'+pct+'%;"></div></div>'
+      +'</div>';
+  }).join('');
+
+  /* Load saved notes */
+  mspLoadNotes();
+}
+
+function mspLoadNotes(){
+  var list=document.getElementById('msp-notes-list');
+  if(!list) return;
+  var stored=[];
+  try{stored=JSON.parse(localStorage.getItem(LMS_NS+'_msp_notes')||'[]');}catch(e){}
+  if(!stored.length) return;
+  var nm=_lmsUser||'Student';
+  var init=nm.charAt(0).toUpperCase();
+  var extra=stored.map(function(n){
+    return '<div class="msp-note-item">'
+      +'<div class="msp-note-av" style="background:#2563a8;">'+init+'</div>'
+      +'<div class="msp-note-body">'
+      +'<div class="msp-note-who">'+nm+' &mdash; <span style="font-weight:400;color:var(--fg3);">'+n.ts+'</span></div>'
+      +'<div class="msp-note-txt">'+n.txt+'</div>'
+      +'</div></div>';
+  }).join('');
+  /* append after existing welcome note */
+  list.insertAdjacentHTML('beforeend',extra);
+}
+
+function mspAddNote(){
+  var inp=document.getElementById('msp-note-input');
+  if(!inp||!inp.value.trim()) return;
+  var txt=inp.value.trim();
+  inp.value='';
+  var stored=[];
+  try{stored=JSON.parse(localStorage.getItem(LMS_NS+'_msp_notes')||'[]');}catch(e){}
+  var now=new Date();
+  var ts=now.toLocaleDateString('en-ZA',{day:'2-digit',month:'short',year:'numeric'});
+  stored.push({txt:txt,ts:ts});
+  try{localStorage.setItem(LMS_NS+'_msp_notes',JSON.stringify(stored));}catch(e){}
+  /* render into list */
+  var list=document.getElementById('msp-notes-list');
+  var nm=_lmsUser||'Student';
+  var init=nm.charAt(0).toUpperCase();
+  if(list){
+    list.insertAdjacentHTML('beforeend',
+      '<div class="msp-note-item">'
+      +'<div class="msp-note-av" style="background:#2563a8;">'+init+'</div>'
+      +'<div class="msp-note-body">'
+      +'<div class="msp-note-who">'+nm+' &mdash; <span style="font-weight:400;color:var(--fg3);">'+ts+'</span></div>'
+      +'<div class="msp-note-txt">'+txt+'</div>'
+      +'</div></div>'
+    );
+  }
+}
+
 /* Auto-restore a learner session on page refresh — no visible login flash */
 function lmsAutoRestore(){
   try{
@@ -8455,7 +8694,7 @@ window.lmsDashUpdateCards=function(){
    ═══════════════════════════════════════════════════════════════════ */
 /* LMS_TRACKS — exam-aligned track structure.
    Each track maps to exactly one DHET syllabus topic slot.
-   Paper 1 (IR / T880): 10 tracks.  Paper 2 (IR / T890): 5 tracks.
+   Paper 1 (IR / T880 — DHET 11040412): 16 tracks (tracks 1–16).  Paper 2 (IR / T890 — DHET 11040432): 14 tracks (tracks 17–30).  Total: 30 tracks.
    placeholder:true  → quiz data being developed; block renders as "coming soon".
    exam_paper:'P1'|'P2' → groups tracks under their paper header in the dashboard. */
 var LMS_TRACKS=[
@@ -8949,7 +9188,7 @@ var LMS_TRACKS=[
     color:'#4a2a7a',
     icon:'<path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V6h16v12zm-6-6h-2v2h2v-2zm-4 0H8v2h2v-2zm8 0h-2v2h2v-2z"/>',
     ebookTitle:'eBook P2-12: SANS 1973-3 — LV Switchgear & Controlgear Assemblies (up to 10 kA)',
-    syllabusScope:'SANS 1973-3 (aligns with IEC 61439-1 & IEC 61439-2): Classification of assemblies (TTA, PTTA), forms of internal separation (Form 1 through 4b), rated short-circuit withstand (Icw), temperature rise limits, degree of protection (IP ratings), busbar sizing, diversity factor, routine and type tests, verification requirements. Whole part as examined in Paper 2 (Code 11040432).',
+    syllabusScope:'SANS 1973-3 — Low-voltage switchgear and controlgear assemblies, Part 3: Safety of assemblies with a rated prospective short-circuit current of up to and including 10 kA (aligns with IEC 61439-1 & IEC 61439-2). Scope: classification of assemblies — totally type-tested assemblies (TTA) and partially type-tested assemblies (PTTA). Forms of internal separation: Form 1 (no separation) through Form 4b (each functional unit terminal compartment fully enclosed). Rated short-circuit withstand current (Icw) up to and including 10 kA. Series-connected systems (back-up protection: upstream device limits let-through energy). Temperature rise limits and thermal rating factors (correction factors for ambient temperature above 35 °C). Degree of protection (IP ratings): IP2X minimum on external surfaces; IPXXB on internal live parts. Marking and warning labels (Clause 7.6): rated voltage, rated current, rated short-circuit current (Icc or Isc), manufacturer name, type designation. Busbar sizing and diversity factor. Routine verification: dielectric tests (applied voltage), functional checks, inspection of wiring and connections. Type tests: short-circuit withstand, temperature rise, degree of protection, dielectric. Whole part as examined in Paper 2 (Code 11040432).',
     bundles:['Paper 2 Complete Bundle'],
     appearances:[
       {year:2022,month:'Nov',qNum:4,ieee:'DHET, "Installation Rules (Second Paper — T890)," Q4: LV Switchgear Assemblies, Nov. 2022.',questionPreview:'Describe the difference between a Form 3b and Form 4b internal separation arrangement per SANS 1973-3.',memoPreview:'Form 3b: busbars & terminals separated from functional units; Form 4b additionally has each functional unit terminal compartment fully separated from other units.'},
