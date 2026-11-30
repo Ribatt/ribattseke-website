@@ -7519,6 +7519,9 @@ function lmsLogout(){
     /* Always require re-login after logout — clear session flag */
     localStorage.removeItem(LMS_NS+'_session');
   }catch(e){}
+  /* Reset login route toggle back to IR (default) so the form looks correct */
+  _lmsLoginRoute = 'ir';
+  lmsSetLoginRoute('ir');
   window.scrollTo({top:0,behavior:'smooth'});
   lmsShowView('lms-login');
 }
@@ -7906,13 +7909,17 @@ function lmsShowDash(){lmsDashGoHome();lmsDashUpdateCards();
   if(togEC) togEC.style.display = hasECSAKey ? '' : 'none';
   // Hide the whole toggle bar if user only has one companion type
   if(togBar) togBar.style.display = (hasIRKey && hasECSAKey) ? 'flex' : 'none';
-  // Initialise companion: respect the route the user selected on login,
-  // then fall back to their key tier if they don't have that companion.
-  if (_lmsLoginRoute === 'ecsa' && hasECSAKey) {
+  // Initialise companion: always respect the route the user selected on the
+  // login form. lmsSetCompanion() will show the upgrade prompt internally if
+  // the user selected a companion they don't have access to, so we don't need
+  // to gate on hasECSAKey / hasIRKey here — that guard was causing ECSA-route
+  // logins to silently fall back to IR when the stored tier didn't match.
+  if (_lmsLoginRoute === 'ecsa') {
     _lmsCompanionType = 'ecsa';
-  } else if (hasIRKey) {
+  } else if (_lmsLoginRoute === 'ir') {
     _lmsCompanionType = 'ir';
   } else if (hasECSAKey) {
+    // No explicit route selected — infer from key tier
     _lmsCompanionType = 'ecsa';
   } else {
     _lmsCompanionType = 'ir';
