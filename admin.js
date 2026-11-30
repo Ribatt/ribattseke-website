@@ -1041,19 +1041,55 @@ window.hubClose=function(){
   if(_home){ _home.style.display='block'; _home.classList.add('active'); }
   try{ localStorage.removeItem('biz_hub_active'); }catch(e){}
 };
-/* hubHomeOpen: open sidebar for one category then show first section */
+/* hubHomeOpen: show category sub-menu or first section — sidebar never shown */
 window.hubHomeOpen=function(accId,sectionIds){
-  var _nav=document.getElementById('hub-nav-v');
-  if(_nav) _nav.style.display='block';
+  if(!sectionIds||sectionIds.length===0) return;
+  /* If only one section in the category, open it directly */
+  if(sectionIds.length===1){ hubShow(sectionIds[0],null); return; }
+  /* Multiple sections — show a sub-menu inside hub-home */
   var _home=document.getElementById('hub-home');
-  if(_home){ _home.style.display='none'; _home.classList.remove('active'); }
-  document.querySelectorAll('.hub-acc').forEach(function(a){ a.classList.remove('hub-acc-open'); });
-  var target=document.getElementById(accId);
-  if(target) target.classList.add('hub-acc-open');
-  if(sectionIds&&sectionIds.length>0){
-    var firstBtn=document.querySelector('#'+accId+' .hub-nav-btn');
-    hubShow(sectionIds[0],firstBtn);
-  }
+  if(!_home) return;
+  /* Build sub-menu heading and back link */
+  var labels={
+    'hnacc-design':'Design & IT','hnacc-compliance':'Compliance',
+    'hnacc-people':'People','hnacc-training':'Training',
+    'hnacc-pipeline':'Pipeline','hnacc-finance':'Finance',
+    'hnacc-logistics':'Logistics','hnacc-delivery':'Delivery'
+  };
+  var catName=labels[accId]||'Category';
+  /* Collect nav button labels for each sectionId */
+  var sectionMeta=[];
+  sectionIds.forEach(function(sid){
+    var btn=document.querySelector('.hub-nav-btn[onclick*="\''+sid+'\'"]')||document.querySelector('.hub-nav-btn[onclick*=\'"'+sid+'"\']');
+    var label=btn?btn.textContent.trim():sid;
+    sectionMeta.push({id:sid,label:label});
+  });
+  var cards=sectionMeta.map(function(m){
+    return '<button class="hub-home-card" onclick="hubShow(\''+m.id+'\',null)" style="flex-direction:row;align-items:center;gap:10px;padding:12px 14px;">'+
+      '<div style="font-weight:600;font-size:13px;">'+m.label+'</div>'+
+    '</button>';
+  }).join('');
+  _home.innerHTML=
+    '<div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">'+
+      '<button onclick="hubHomeReset()" style="background:none;border:none;cursor:pointer;font-size:20px;color:var(--amb);">&#8592;</button>'+
+      '<div>'+
+        '<div style="font-size:17px;font-weight:800;color:var(--fg);">'+catName+'</div>'+
+        '<div style="font-size:11.5px;color:var(--fg3);">Select a section</div>'+
+      '</div>'+
+    '</div>'+
+    '<div style="display:flex;flex-direction:column;gap:8px;">'+cards+'</div>';
+  _home.style.display='block';
+  _home.classList.add('active');
+  /* make sure no other sections are showing */
+  document.querySelectorAll('.hub-section').forEach(function(s){
+    if(s.id!=='hub-home'){s.style.display='none';s.classList.remove('active');}
+  });
+  var _nav=document.getElementById('hub-nav-v');
+  if(_nav) _nav.style.display='none';
+};
+/* hubHomeReset: restore the original hub-home main menu cards */
+window.hubHomeReset=function(){
+  hubClose();
 };
 
 /* ===========================================
