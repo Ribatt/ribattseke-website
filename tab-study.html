@@ -478,17 +478,70 @@
         <!-- ══ DASHBOARD HOME ══ -->
         <div id="lms-dash-home">
 <style>
-/* ── 5-star dashboard ───────────────────────────── */
-.dash-profile-strip{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#1E8540 0%,#0d4f26 100%);border-radius:16px;padding:16px 18px;margin-bottom:14px;color:#fff;position:relative;overflow:hidden;}
+/* ══════════════════════════════════════════════
+   PORTAL TOP NAV BAR — myUnisa-quality header
+   ══════════════════════════════════════════════ */
+.portal-topbar{background:#0d4f26;color:#fff;padding:0 16px;margin:0 -16px;display:flex;align-items:center;justify-content:space-between;min-height:56px;flex-shrink:0;position:relative;}
+.portal-topbar-left{display:flex;align-items:center;gap:10px;min-width:0;}
+.portal-topbar-logomark{width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.portal-topbar-brand{line-height:1.2;}
+.portal-topbar-sitename{font-size:14px;font-weight:800;letter-spacing:-.01em;color:#fff;white-space:nowrap;}
+.portal-topbar-portalabel{font-size:9.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:rgba(255,255,255,.65);}
+.portal-topbar-right{display:flex;align-items:center;gap:8px;flex-shrink:0;margin-left:12px;}
+.portal-topbar-useravatar{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;letter-spacing:-.01em;flex-shrink:0;}
+.portal-topbar-username{font-size:12px;font-weight:600;color:rgba(255,255,255,.9);max-width:90px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:none;}
+@media(min-width:420px){.portal-topbar-username{display:block;}}
+.portal-topbar-signout{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff;font-size:11px;font-weight:700;padding:5px 11px;border-radius:6px;cursor:pointer;letter-spacing:.03em;white-space:nowrap;transition:background .15s;}
+.portal-topbar-signout:hover{background:rgba(255,255,255,.22);}
+
+/* ── Portal sub-nav bar (companion selector + breadcrumb) ─── */
+.portal-subbar{background:#0a3d1e;color:#fff;padding:0 16px;margin:0 -16px 16px;display:flex;align-items:center;justify-content:space-between;min-height:38px;border-bottom:1px solid rgba(255,255,255,.08);}
+.portal-subbar-label{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55);}
+#lms-companion-toggle{display:flex;gap:0;overflow:hidden;}
+#lms-tog-ir,#lms-tog-ecsa{padding:0 13px;height:38px;border:none;cursor:pointer;font-size:11.5px;font-weight:700;letter-spacing:.02em;transition:background .15s,color .15s;white-space:nowrap;}
+#lms-tog-ir.tog-active,#lms-tog-ecsa.tog-active{background:#1E8540;color:#fff;}
+#lms-tog-ir:not(.tog-active),#lms-tog-ecsa:not(.tog-active){background:transparent;color:rgba(255,255,255,.55);}
+#lms-tog-ir:not(.tog-active):hover,#lms-tog-ecsa:not(.tog-active):hover{background:rgba(255,255,255,.08);color:#fff;}
+
+/* ── Dashboard content area ───────────────────── */
+.dash-content-wrap{padding-top:4px;}
+
+/* ── Progress summary banner ─────────────────── */
+.dash-progress-banner{display:flex;align-items:center;gap:14px;background:var(--bg-alt);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:14px;}
+.dash-banner-ring-wrap{position:relative;width:64px;height:64px;flex-shrink:0;}
+.dash-banner-ring{transform:rotate(-90deg);width:64px;height:64px;}
+.dash-banner-ring-bg{fill:none;stroke:var(--border);stroke-width:5;}
+.dash-banner-ring-fill{fill:none;stroke:#1E8540;stroke-width:5;stroke-linecap:round;transition:stroke-dasharray .6s ease;}
+.dash-banner-ring-label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.dash-banner-pct{font-size:14px;font-weight:800;color:var(--fg);line-height:1;}
+.dash-banner-sub{font-size:8.5px;color:var(--fg3);font-weight:700;text-transform:uppercase;letter-spacing:.06em;}
+.dash-banner-stats{flex:1;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;}
+.dash-stat-n{font-size:19px;font-weight:800;color:var(--fg);line-height:1;}
+.dash-stat-l{font-size:9.5px;color:var(--fg3);font-weight:700;text-transform:uppercase;letter-spacing:.06em;}
+
+/* ── Predictor mini card ─────────────────────── */
+.dash-pred-mini{background:linear-gradient(135deg,rgba(30,133,64,.1),rgba(13,79,38,.06));border:1px solid rgba(30,133,64,.28);border-radius:12px;padding:12px 14px;margin-bottom:14px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:border-color .15s,box-shadow .15s;}
+.dash-pred-mini:hover{border-color:#1E8540;box-shadow:0 2px 10px rgba(30,133,64,.15);}
+.dash-pred-mini-icon{width:38px;height:38px;border-radius:9px;background:#1E8540;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;}
+.dash-pred-mini-body{flex:1;min-width:0;}
+.dash-pred-mini-label{font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#1E8540;margin-bottom:2px;}
+.dash-pred-mini-scores{display:flex;gap:14px;align-items:baseline;}
+.dash-pred-mini-val{font-size:18px;font-weight:800;color:var(--fg);line-height:1;}
+.dash-pred-mini-vlab{font-size:9.5px;color:var(--fg3);font-weight:600;}
+.dash-pred-mini-arr{color:var(--fg3);font-size:14px;flex-shrink:0;}
+
+/* ── Existing dashboard elements ─────────────── */
+.dash-profile-strip{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#1E8540 0%,#0d4f26 100%);border-radius:12px;padding:14px 16px;margin-bottom:14px;color:#fff;position:relative;overflow:hidden;}
 .dash-profile-strip::before{content:'';position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.07);}
 .dash-profile-strip::after{content:'';position:absolute;right:30px;top:30px;width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.05);}
-.dash-avatar{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.18);border:2.5px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:#fff;flex-shrink:0;letter-spacing:-.01em;position:relative;z-index:1;}
+.dash-avatar{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.18);border:2.5px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;color:#fff;flex-shrink:0;letter-spacing:-.01em;position:relative;z-index:1;}
 .dash-profile-info{flex:1;min-width:0;position:relative;z-index:1;}
-.dash-profile-name{font-size:17px;font-weight:800;line-height:1.2;margin:0 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.dash-profile-prog{font-size:10.5px;opacity:.8;letter-spacing:.03em;margin:0 0 5px;}
+.dash-profile-name{font-size:16px;font-weight:800;line-height:1.2;margin:0 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.dash-profile-prog{font-size:10px;opacity:.8;letter-spacing:.03em;margin:0 0 5px;}
 .dash-profile-badges{display:flex;gap:5px;flex-wrap:wrap;}
 .dash-pbadge{font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:20px;background:rgba(255,255,255,.18);letter-spacing:.04em;text-transform:uppercase;}
-.dash-progress-panel{display:grid;grid-template-columns:88px 1fr;gap:12px;background:var(--bg-alt);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:14px;align-items:center;}
+/* Legacy progress panel — hidden, ring moved to banner */
+.dash-progress-panel{display:none;}
 .dash-ring-wrap{position:relative;width:76px;height:76px;}
 .dash-ring{transform:rotate(-90deg);width:76px;height:76px;}
 .dash-ring-bg{fill:none;stroke:var(--border);stroke-width:5;}
@@ -497,42 +550,56 @@
 .dash-ring-pct{font-size:16px;font-weight:800;color:var(--fg);line-height:1;}
 .dash-ring-sub{font-size:9px;color:var(--fg3);font-weight:700;text-transform:uppercase;letter-spacing:.06em;}
 .dash-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;}
-.dash-stat-n{font-size:19px;font-weight:800;color:var(--fg);line-height:1;}
-.dash-stat-l{font-size:9.5px;color:var(--fg3);font-weight:700;text-transform:uppercase;letter-spacing:.06em;}
-.dash-quick-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px;}
+.dash-quick-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px;}
 .dash-quick-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1.5px solid var(--border);border-radius:12px;background:var(--bg-alt);padding:11px 4px 9px;cursor:pointer;font-size:10.5px;font-weight:700;color:var(--fg2);transition:background .15s,border-color .15s;text-align:center;line-height:1.2;}
 .dash-quick-btn:hover{background:var(--bg);border-color:var(--amb);color:var(--amb);}
 .dash-quick-icon{font-size:20px;line-height:1;}
 .dash-quick-btn.pp-btn{border-color:#c0392b;color:#c0392b;}
 .dash-quick-btn.pp-btn:hover{background:rgba(192,57,43,.06);}
-.dash-section-hd{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--fg3);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;}
-.dash-course-card{background:var(--bg-alt);border:1px solid var(--border);border-radius:14px;padding:15px 16px;cursor:pointer;transition:box-shadow .18s,border-color .18s,transform .1s;margin-bottom:10px;}
-.dash-course-card:hover{box-shadow:0 4px 18px rgba(0,0,0,.12);border-color:var(--amb);transform:translateY(-1px);}
-.dash-cc-top{display:flex;align-items:center;gap:13px;}
-.dash-cc-icon{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.dash-section-hd{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--fg3);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;padding:0 2px;}
+.dash-course-card{background:var(--bg-alt);border:1px solid var(--border);border-radius:12px;padding:14px 15px;cursor:pointer;transition:box-shadow .18s,border-color .18s,transform .1s;margin-bottom:9px;}
+.dash-course-card:hover{box-shadow:0 3px 14px rgba(0,0,0,.1);border-color:var(--amb);transform:translateY(-1px);}
+.dash-cc-top{display:flex;align-items:center;gap:12px;}
+.dash-cc-icon{width:40px;height:40px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 .dash-cc-info{flex:1;min-width:0;}
-.dash-cc-eyebrow{font-size:9.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--fg3);margin-bottom:3px;}
-.dash-cc-title{font-size:14px;font-weight:700;color:var(--fg);line-height:1.3;}
-.dash-cc-desc{font-size:11.5px;color:var(--fg3);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.dash-cc-pct{font-size:15px;font-weight:800;flex-shrink:0;min-width:42px;text-align:right;}
-.dash-cc-bar{margin-top:10px;background:rgba(0,0,0,.08);border-radius:5px;height:6px;overflow:hidden;}
-.dash-cc-bar-fill{height:100%;border-radius:5px;width:0%;transition:width .45s ease;}
+.dash-cc-eyebrow{font-size:9px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--fg3);margin-bottom:2px;}
+.dash-cc-title{font-size:13.5px;font-weight:700;color:var(--fg);line-height:1.3;}
+.dash-cc-desc{font-size:11px;color:var(--fg3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.dash-cc-pct{font-size:14px;font-weight:800;flex-shrink:0;min-width:40px;text-align:right;}
+.dash-cc-bar{margin-top:9px;background:rgba(0,0,0,.08);border-radius:4px;height:5px;overflow:hidden;}
+.dash-cc-bar-fill{height:100%;border-radius:4px;width:0%;transition:width .45s ease;}
 .dash-achievements{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px;}
 .dash-badge{display:flex;align-items:center;gap:5px;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:700;background:var(--bg-alt);border:1px solid var(--border);color:var(--fg3);}
 .dash-badge.earned{background:linear-gradient(135deg,rgba(30,133,64,.12),rgba(13,79,38,.08));border-color:rgba(30,133,64,.35);color:#1E8540;}
-#lms-companion-toggle{margin-bottom:14px;}
 </style>
-          <!-- Companion type toggle -->
-          <div id="lms-companion-toggle" style="display:flex;gap:0;border:1px solid var(--border);border-radius:8px;overflow:hidden;font-size:13px;">
-            <button id="lms-tog-ir" onclick="lmsSetCompanion('ir')"
-              style="flex:1;padding:9px 12px;border:none;cursor:pointer;font-weight:600;transition:background .15s;background:var(--amb);color:#fff;">
-              Installation Rules Companion
-            </button>
-            <button id="lms-tog-ecsa" onclick="lmsSetCompanion('ecsa')"
-              style="flex:1;padding:9px 12px;border:none;cursor:pointer;font-weight:400;transition:background .15s;background:var(--bg-alt);color:var(--fg2);">
-              ECSA Companion
-            </button>
+
+          <!-- ══ PORTAL TOP BAR (institutional header, myUnisa-quality) ══ -->
+          <div class="portal-topbar">
+            <div class="portal-topbar-left">
+              <div class="portal-topbar-logomark">&#9889;</div>
+              <div class="portal-topbar-brand">
+                <div class="portal-topbar-sitename">Riba T Tseke</div>
+                <div class="portal-topbar-portalabel">Student Portal</div>
+              </div>
+            </div>
+            <div class="portal-topbar-right">
+              <div class="portal-topbar-useravatar" id="portal-top-avatar">?</div>
+              <div class="portal-topbar-username" id="portal-top-name">Student</div>
+              <button class="portal-topbar-signout" onclick="lmsLogout()">Sign Out</button>
+            </div>
           </div>
+
+          <!-- ══ PORTAL SUB-BAR (companion selector) ══ -->
+          <div class="portal-subbar">
+            <span class="portal-subbar-label">Companion</span>
+            <div id="lms-companion-toggle">
+              <button id="lms-tog-ir" class="tog-active" onclick="lmsSetCompanion('ir')">Installation Rules</button>
+              <button id="lms-tog-ecsa" onclick="lmsSetCompanion('ecsa')">ECSA Companion</button>
+            </div>
+          </div>
+
+          <!-- ══ DASHBOARD CONTENT ══ -->
+          <div class="dash-content-wrap">
 
           <!-- Profile strip -->
           <div class="dash-profile-strip">
@@ -546,29 +613,43 @@
             </div>
           </div>
 
-          <!-- Progress ring + stats -->
-          <div class="dash-progress-panel">
-            <div class="dash-ring-wrap">
-              <svg class="dash-ring" viewBox="0 0 76 76">
-                <circle class="dash-ring-bg" cx="38" cy="38" r="30"/>
-                <circle class="dash-ring-fill" id="dash-ring-arc" cx="38" cy="38" r="30" stroke-dasharray="0 188.5" stroke-dashoffset="0"/>
+          <!-- Progress banner (replaces ring panel) -->
+          <div class="dash-progress-banner">
+            <div class="dash-banner-ring-wrap">
+              <svg class="dash-banner-ring" viewBox="0 0 64 64">
+                <circle class="dash-banner-ring-bg" cx="32" cy="32" r="26"/>
+                <circle class="dash-banner-ring-fill" id="dash-ring-arc" cx="32" cy="32" r="26" stroke-dasharray="0 163.4" stroke-dashoffset="0"/>
               </svg>
-              <div class="dash-ring-label">
-                <div class="dash-ring-pct" id="lms-ov-pct">0%</div>
-                <div class="dash-ring-sub">Done</div>
+              <div class="dash-banner-ring-label">
+                <div class="dash-banner-pct" id="lms-ov-pct">0%</div>
+                <div class="dash-banner-sub">Done</div>
               </div>
             </div>
-            <div>
-              <div class="dash-stat-grid">
-                <div><div class="dash-stat-n" id="lms-ov-done">0</div><div class="dash-stat-l">Passed</div></div>
-                <div><div class="dash-stat-n" id="lms-ov-total">49</div><div class="dash-stat-l">Topics</div></div>
-                <div><div class="dash-stat-n" id="lms-ov-best">&#8212;</div><div class="dash-stat-l">Best Score</div></div>
-                <div><div class="dash-stat-n" id="dash-streak-num">&#8212;</div><div class="dash-stat-l">Books Active</div></div>
-              </div>
+            <div class="dash-banner-stats">
+              <div><div class="dash-stat-n" id="lms-ov-done">0</div><div class="dash-stat-l">Passed</div></div>
+              <div><div class="dash-stat-n" id="lms-ov-total">49</div><div class="dash-stat-l">Topics</div></div>
+              <div><div class="dash-stat-n" id="lms-ov-best">&#8212;</div><div class="dash-stat-l">Best Score</div></div>
+              <div><div class="dash-stat-n" id="dash-streak-num">&#8212;</div><div class="dash-stat-l">Books Active</div></div>
             </div>
           </div>
-          <!-- Legacy bar hidden, kept for JS compatibility -->
-          <div style="display:none;"><div id="lms-ov-bar"></div></div>
+          <!-- Legacy ring + bar hidden — kept for JS compatibility -->
+          <div style="display:none;">
+            <div class="dash-progress-panel"><div class="dash-ring-wrap"><svg class="dash-ring" viewBox="0 0 76 76"><circle class="dash-ring-bg" cx="38" cy="38" r="30"/></svg><div class="dash-ring-label"><div class="dash-ring-pct"></div><div class="dash-ring-sub"></div></div></div></div>
+            <div id="lms-ov-bar"></div>
+          </div>
+
+          <!-- Predictor mini card -->
+          <div class="dash-pred-mini" onclick="lmsDashEnterLevel(5)" id="dash-pred-mini" style="display:none;">
+            <div class="dash-pred-mini-icon">&#128202;</div>
+            <div class="dash-pred-mini-body">
+              <div class="dash-pred-mini-label">Trimester Readiness</div>
+              <div class="dash-pred-mini-scores">
+                <div><div class="dash-pred-mini-val" id="dash-pred-p1-mini">&#8212;</div><div class="dash-pred-mini-vlab">Paper 1</div></div>
+                <div><div class="dash-pred-mini-val" id="dash-pred-p2-mini">&#8212;</div><div class="dash-pred-mini-vlab">Paper 2</div></div>
+              </div>
+            </div>
+            <span class="dash-pred-mini-arr">&#8250;</span>
+          </div>
 
           <!-- Quick access row -->
           <div class="dash-quick-row">
@@ -728,6 +809,7 @@
             </div>
 
           </div><!-- /lms-course-cards -->
+          </div><!-- /dash-content-wrap -->
         </div><!-- /lms-dash-home -->
 
         <!-- ══ COURSE VIEW (shown when a book is opened) ══ -->
@@ -6135,16 +6217,14 @@ function lmsSetCompanion(type){
   }
 
   _lmsCompanionType = requestedType;
-  // Update toggle button styles
+  // Update toggle button active state (CSS-driven via .tog-active class)
   var irBtn = document.getElementById('lms-tog-ir');
   var ecBtn = document.getElementById('lms-tog-ecsa');
   if(irBtn && ecBtn){
     if(_lmsCompanionType === 'ecsa'){
-      irBtn.style.background='var(--bg-alt)'; irBtn.style.color='var(--fg2)'; irBtn.style.fontWeight='400';
-      ecBtn.style.background='#2a5ba8'; ecBtn.style.color='#fff'; ecBtn.style.fontWeight='600';
+      irBtn.classList.remove('tog-active'); ecBtn.classList.add('tog-active');
     } else {
-      irBtn.style.background='var(--amb)'; irBtn.style.color='#fff'; irBtn.style.fontWeight='600';
-      ecBtn.style.background='var(--bg-alt)'; ecBtn.style.color='var(--fg2)'; ecBtn.style.fontWeight='400';
+      irBtn.classList.add('tog-active'); ecBtn.classList.remove('tog-active');
     }
   }
   // Show content for selected companion
@@ -7813,11 +7893,17 @@ function lmsShowDash(){lmsDashGoHome();lmsDashUpdateCards();
   var _dn=document.getElementById('lms-dash-name');
   if(_dn){var _fn=(_lmsProgress&&(_lmsProgress.displayName||_lmsProgress.firstName||_lmsProgress.name||_lmsProgress.email))||(_lmsUser||'');
     var _fnShort=_fn.replace(/@.*/,''); // strip email domain for display
-    _dn.textContent='Welcome back, '+(_fnShort||'Student');
-    // Avatar initials
+    _dn.textContent='Welcome, '+(_fnShort||'Student');
+    // Portal top bar user info
+    var _ptAvEl=document.getElementById('portal-top-avatar');
+    var _ptNmEl=document.getElementById('portal-top-name');
+    var _avSrc=_fnShort||_lmsUser||'?';var _pts=_avSrc.trim().split(/[\s@._]+/);
+    var _initials=(_pts.length>1?_pts[0][0]+(_pts[_pts.length-1][0]||''):_avSrc.slice(0,2)).toUpperCase();
+    if(_ptAvEl) _ptAvEl.textContent=_initials;
+    if(_ptNmEl) _ptNmEl.textContent=_fnShort||'Student';
+    // Avatar initials (profile strip)
     var _av=document.getElementById('dash-avatar-init');
-    if(_av){var _avSrc=_fnShort||_lmsUser||'?';var _pts=_avSrc.trim().split(/[\s@._]+/);
-      _av.textContent=(_pts.length>1?_pts[0][0]+(_pts[_pts.length-1][0]||''):_avSrc.slice(0,2)).toUpperCase();}
+    if(_av) _av.textContent=_initials;
     var _fn=_fnShort; // rebind for downstream usage
     // Achievements — check actual quiz pass in localStorage
     try{var _ach=document.getElementById('dash-achievements-row');
@@ -7880,8 +7966,40 @@ function lmsShowDash(){lmsDashGoHome();lmsDashUpdateCards();
   var hasECSAKey = (tier === 'ecsa' || tier === 'both');
   if(togIR) togIR.style.display = hasIRKey ? '' : 'none';
   if(togEC) togEC.style.display = hasECSAKey ? '' : 'none';
-  // Hide the whole toggle bar if user only has one companion type
+  // Hide the portal sub-bar's toggle if user only has one companion type
+  var portalSubbar = document.querySelector('.portal-subbar');
   if(togBar) togBar.style.display = (hasIRKey && hasECSAKey) ? 'flex' : 'none';
+  if(portalSubbar) portalSubbar.style.display = (hasIRKey && hasECSAKey) ? 'flex' : 'flex'; // always show sub-bar
+  // Populate predictor mini-card from localStorage quiz scores
+  setTimeout(function(){
+    try{
+      var _ns='lms4_'+((_lmsUser||'').toLowerCase())+'_';
+      var _p1scores=[],_p2scores=[];
+      for(var _k in localStorage){
+        if(_k.indexOf(_ns+'q_')===0 && _k.indexOf('_pct')>0){
+          var _tnum=parseInt((_k.replace(_ns+'q_','').split('_')[0])||'0');
+          var _sc=parseFloat(localStorage.getItem(_k))||0;
+          if(_tnum>=1 && _tnum<=16) _p1scores.push(_sc);
+          else if(_tnum>=17 && _tnum<=30) _p2scores.push(_sc);
+        }
+      }
+      var _avgP1=_p1scores.length?Math.round(_p1scores.reduce(function(a,b){return a+b;},0)/_p1scores.length):null;
+      var _avgP2=_p2scores.length?Math.round(_p2scores.reduce(function(a,b){return a+b;},0)/_p2scores.length):null;
+      var _pmEl=document.getElementById('dash-pred-mini');
+      var _p1El=document.getElementById('dash-pred-p1-mini');
+      var _p2El=document.getElementById('dash-pred-p2-mini');
+      if(_pmEl){
+        if(_avgP1!==null||_avgP2!==null){
+          _pmEl.style.display='flex';
+          if(_p1El) _p1El.textContent=(_avgP1!==null?_avgP1+'%':'—');
+          if(_p2El) _p2El.textContent=(_avgP2!==null?_avgP2+'%':'—');
+          // Colour by readiness
+          if(_p1El&&_avgP1!==null) _p1El.style.color=_avgP1>=75?'#1E8540':_avgP1>=50?'#b5620d':'#c0392b';
+          if(_p2El&&_avgP2!==null) _p2El.style.color=_avgP2>=75?'#1E8540':_avgP2>=50?'#b5620d':'#c0392b';
+        }
+      }
+    }catch(e){}
+  }, 200);
   // Auto-route companion from the user's actual key tier — no login-form toggle needed.
   // tier='ir'   → IR companion
   // tier='ecsa' → ECSA companion
@@ -8594,9 +8712,9 @@ function _buildTrackDash(prog){
   document.getElementById('lms-ov-pct').textContent=ovPct+'%';
   document.getElementById('lms-ov-best').textContent=bestAll?bestAll+'%':'—';
   var _ovBar=document.getElementById('lms-ov-bar');if(_ovBar)_ovBar.style.width=ovPct+'%';
-  // Animate SVG progress ring (r=30, circumference≈188.5)
+  // Animate SVG progress ring (r=26, circumference≈163.4)
   var _arc=document.getElementById('dash-ring-arc');
-  if(_arc){var _c=188.5;_arc.setAttribute('stroke-dasharray',((_c*ovPct/100).toFixed(1))+' '+_c);}
+  if(_arc){var _c=163.4;_arc.setAttribute('stroke-dasharray',((_c*ovPct/100).toFixed(1))+' '+_c);}
   // Books active count
   var activeTracks=LMS_TRACKS.filter(function(t){return !t.placeholder;}).length;
   var _sn=document.getElementById('dash-streak-num');if(_sn)_sn.textContent=activeTracks||'—';
