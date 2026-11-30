@@ -25,30 +25,6 @@
           <!-- White card body -->
           <div class="lms-portal-card">
 
-            <!-- Companion selector -->
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;border:1.5px solid #d1d5db;border-radius:8px;overflow:hidden;margin-bottom:20px;">
-              <button id="lms-route-ir" onclick="lmsSetLoginRoute('ir')"
-                style="padding:10px 6px;border:none;cursor:pointer;font-size:12px;font-weight:700;background:#1E8540;color:#fff;transition:background .15s,color .15s;">
-                Installation Rules
-              </button>
-              <button id="lms-route-ecsa" onclick="lmsSetLoginRoute('ecsa')"
-                style="padding:10px 6px;border:none;cursor:pointer;font-size:12px;font-weight:600;background:#f3f4f6;color:#6b7280;transition:background .15s,color .15s;border-left:1.5px solid #d1d5db;">
-                ECSA Companion
-              </button>
-            </div>
-
-            <!-- ECSA category — hidden unless ECSA selected -->
-            <div id="lms-ecsa-cat-wrap" style="display:none;margin-bottom:16px;">
-              <label class="lms-label">Your ECSA Registration Category</label>
-              <select id="lms-ecsa-cat-sel" class="lms-input">
-                <option value="pr_techni">Pr Techni — Candidate Engineering Technician</option>
-                <option value="pr_tech" disabled>Pr Tech — Candidate Technologist (Coming soon)</option>
-                <option value="pr_eng" disabled>Pr Eng — Candidate Professional Engineer (Coming soon)</option>
-                <option value="cert_eng" disabled>Certificated Engineer (Coming soon)</option>
-              </select>
-              <div style="font-size:11.5px;color:#6b7280;margin-top:6px;">We currently mentor Pr Techni candidates. Other categories open in a future phase.</div>
-            </div>
-
             <label class="lms-label">Student number, email or username</label>
             <input class="lms-input" id="lms-login-email" type="text" placeholder="e.g. john123 or your@email.com" autocomplete="username" autocapitalize="none">
 
@@ -7519,9 +7495,6 @@ function lmsLogout(){
     /* Always require re-login after logout — clear session flag */
     localStorage.removeItem(LMS_NS+'_session');
   }catch(e){}
-  /* Reset login route toggle back to IR (default) so the form looks correct */
-  _lmsLoginRoute = 'ir';
-  lmsSetLoginRoute('ir');
   window.scrollTo({top:0,behavior:'smooth'});
   lmsShowView('lms-login');
 }
@@ -7909,17 +7882,12 @@ function lmsShowDash(){lmsDashGoHome();lmsDashUpdateCards();
   if(togEC) togEC.style.display = hasECSAKey ? '' : 'none';
   // Hide the whole toggle bar if user only has one companion type
   if(togBar) togBar.style.display = (hasIRKey && hasECSAKey) ? 'flex' : 'none';
-  // Initialise companion: always respect the route the user selected on the
-  // login form. lmsSetCompanion() will show the upgrade prompt internally if
-  // the user selected a companion they don't have access to, so we don't need
-  // to gate on hasECSAKey / hasIRKey here — that guard was causing ECSA-route
-  // logins to silently fall back to IR when the stored tier didn't match.
-  if (_lmsLoginRoute === 'ecsa') {
-    _lmsCompanionType = 'ecsa';
-  } else if (_lmsLoginRoute === 'ir') {
-    _lmsCompanionType = 'ir';
-  } else if (hasECSAKey) {
-    // No explicit route selected — infer from key tier
+  // Auto-route companion from the user's actual key tier — no login-form toggle needed.
+  // tier='ir'   → IR companion
+  // tier='ecsa' → ECSA companion
+  // tier='both' → IR companion by default; user switches via dashboard toggle
+  // anything else (pending/legacy/empty) → IR companion
+  if (hasECSAKey && !hasIRKey) {
     _lmsCompanionType = 'ecsa';
   } else {
     _lmsCompanionType = 'ir';
