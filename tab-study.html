@@ -159,6 +159,13 @@
             </label>
             <button type="button" class="lms-btn" onclick="lmsSignin()">Sign In</button>
             <button type="button" class="lms-btn-sec" onclick="lmsShowView('lms-forgot')">Forgot PIN / Reset account</button>
+            <details style="margin-top:10px;">
+              <summary style="font-size:11.5px;color:#9ca3af;cursor:pointer;list-style:none;padding:4px 2px;">&#9881;&#65039; Having trouble signing in? Clear session cache</summary>
+              <div style="margin-top:8px;padding:11px 13px;background:#f9fafb;border-radius:9px;border:1px solid #e5e7eb;font-size:12px;color:#6b7280;line-height:1.6;">
+                Use this if you are stuck on a loading screen, seeing the wrong companion tier, or cannot sign in after a PIN reset. This clears only your LMS session data &mdash; it does not delete your account or progress on the server.
+                <br><button type="button" onclick="lmsClearSessionCache()" style="margin-top:9px;width:100%;padding:8px 12px;border-radius:8px;border:1.5px solid #d1d5db;background:#fff;color:#374151;font-size:12px;font-weight:600;cursor:pointer;">&#128473; Clear session cache &amp; reload</button>
+              </div>
+            </details>
 
             <div style="margin:18px 0 14px;display:flex;align-items:center;gap:10px;">
               <span style="flex:1;height:1px;background:#e5e7eb;"></span>
@@ -6873,6 +6880,16 @@ function _lmsUserExists(u){
   return false;
 }
 
+function lmsClearSessionCache(){
+  if(!confirm('This will clear your LMS session cache. You will need to sign in again. Continue?')) return;
+  var toRemove=[];
+  for(var i=0;i<localStorage.length;i++){
+    var k=localStorage.key(i);
+    if(k&&(k.indexOf('lms4_')===0||k.indexOf('biz_')===0)){toRemove.push(k);}
+  }
+  toRemove.forEach(function(k){try{localStorage.removeItem(k);}catch(e){}});
+  location.reload();
+}
 function lmsSignin(){
   var err=document.getElementById('lms-login-err');
   if(err) err.textContent='';
@@ -8418,7 +8435,7 @@ var LMS_TRACKS=[
     color:'#1b4d8a',
     icon:'<path d="M22 9V7h-2V5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2h2v-2h-2v-2h2v-2h-2V9h2zm-4 10H4V5h14v14z"/>',
     ebookTitle:'eBook P2-03: SANS 10142-1 Annex B',
-    syllabusScope:'SANS 10142-1 Annex B — as examined in Paper 2 (Code 11040432). Refer to the current DHET syllabus and SANS 10142-1 Ed. 3.3 for the full normative content of this annex.',
+    syllabusScope:'SANS 10142-1 Annex B — Earthing and bonding of electrical installations. Covers the requirements for protective earthing conductors (PE), main protective bonding conductors, supplementary bonding conductors, earthing electrodes, earth electrode resistance, and the connection arrangements for TN-C, TN-S, TN-C-S, TT, and IT earthing systems. This annex is examined in Paper 2 (T890 / 11040432) in the context of CoC earthing verification and continuity testing.',
     bundles:['Paper 2 Complete Bundle'],
     appearances:[],
     topics:[]
@@ -8442,7 +8459,7 @@ var LMS_TRACKS=[
     color:'#1b4d8a',
     icon:'<path d="M22 9V7h-2V5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2h2v-2h-2v-2h2v-2h-2V9h2zm-4 10H4V5h14v14z"/>',
     ebookTitle:'eBook P2-05: SANS 10142-1 Annex E',
-    syllabusScope:'SANS 10142-1 Annex E — as examined in Paper 2 (Code 11040432). Refer to the current DHET syllabus and SANS 10142-1 Ed. 3.3 for the full normative content of this annex.',
+    syllabusScope:'SANS 10142-1 Annex E — Inspection and testing of electrical installations. Covers the mandatory sequence of verification tests: continuity of protective conductors and main/supplementary bonding; insulation resistance testing (500 V DC, min 1 MΩ per circuit); polarity checks; earth electrode resistance; earth fault loop impedance (Zₛ); prospective short-circuit current (PSCC); and functional testing of protective devices. This annex underpins the Certificate of Compliance (CoC) issuance process and is a core Paper 2 (T890) examination topic.',
     bundles:['Paper 2 Complete Bundle'],
     appearances:[],
     topics:[]
@@ -8466,7 +8483,7 @@ var LMS_TRACKS=[
     color:'#1b4d8a',
     icon:'<path d="M22 9V7h-2V5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2h2v-2h-2v-2h2v-2h-2V9h2zm-4 10H4V5h14v14z"/>',
     ebookTitle:'eBook P2-07: SANS 10142-1 Annex K',
-    syllabusScope:'SANS 10142-1 Annex K — as examined in Paper 2 (Code 11040432). Refer to the current DHET syllabus and SANS 10142-1 Ed. 3.3 for the full normative content of this annex.',
+    syllabusScope:'SANS 10142-1 Annex K — Determination of the cross-sectional area of the protective conductor (PE/CPC). Covers the adiabatic equation method for calculating the minimum PE conductor size under fault conditions: S = √(I²t) / k, where I is the fault current (A), t is the disconnection time (s), and k is a material constant (k = 115 for copper/thermoplastic insulation). Examined in Paper 2 (T890) in both calculation and CoC verification contexts.',
     bundles:['Paper 2 Complete Bundle'],
     appearances:[],
     topics:[]
@@ -8478,7 +8495,7 @@ var LMS_TRACKS=[
     color:'#1b4d8a',
     icon:'<path d="M22 9V7h-2V5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2h2v-2h-2v-2h2v-2h-2V9h2zm-4 10H4V5h14v14z"/>',
     ebookTitle:'eBook P2-08: SANS 10142-1 Annex L',
-    syllabusScope:'SANS 10142-1 Annex L — as examined in Paper 2 (Code 11040432). Refer to the current DHET syllabus and SANS 10142-1 Ed. 3.3 for the full normative content of this annex.',
+    syllabusScope:'SANS 10142-1 Annex L — Maximum values of earth fault loop impedance (Zₛ) for automatic disconnection of supply. Contains tables of maximum permissible Zₛ (in Ω) for fuses (BS 3036, BS 88, SANS 60269) and MCBs (Types B, C, D) at nominal voltages 230 V and 400 V, referenced to 5 s, 0.4 s and 0.2 s disconnection times. Examined in Paper 2 (T890) for verification of fault protection in distribution and final circuits.',
     bundles:['Paper 2 Complete Bundle'],
     appearances:[],
     topics:[]
@@ -8490,7 +8507,7 @@ var LMS_TRACKS=[
     color:'#1b4d8a',
     icon:'<path d="M22 9V7h-2V5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2h2v-2h-2v-2h2v-2h-2V9h2zm-4 10H4V5h14v14z"/>',
     ebookTitle:'eBook P2-09: SANS 10142-1 Annex N',
-    syllabusScope:'SANS 10142-1 Annex N — as examined in Paper 2 (Code 11040432). Refer to the current DHET syllabus and SANS 10142-1 Ed. 3.3 for the full normative content of this annex.',
+    syllabusScope:'SANS 10142-1 Annex N — Guidance on special locations: bathrooms and shower rooms. Covers the zone classification system (Zone 0, 1, 2 and outside zones), permitted wiring systems and equipment IP ratings per zone, RCD requirements (30 mA for all circuits in zones), supplementary equipotential bonding requirements, and the prohibition on socket-outlets within 3 m of a bath or shower basin. Regularly examined in Paper 2 (T890) in special installation questions.',
     bundles:['Paper 2 Complete Bundle'],
     appearances:[],
     topics:[]
@@ -8502,7 +8519,7 @@ var LMS_TRACKS=[
     color:'#1b4d8a',
     icon:'<path d="M22 9V7h-2V5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2h2v-2h-2v-2h2v-2h-2V9h2zm-4 10H4V5h14v14z"/>',
     ebookTitle:'eBook P2-10: SANS 10142-1 Annex O',
-    syllabusScope:'SANS 10142-1 Annex O — as examined in Paper 2 (Code 11040432). Refer to the current DHET syllabus and SANS 10142-1 Ed. 3.3 for the full normative content of this annex.',
+    syllabusScope:'SANS 10142-1 Annex O — Guidance on the installation of socket-outlet circuits. Covers current rating and circuit protection requirements for 15 A, 16 A and 20 A socket-outlet circuits; maximum number of outlets per circuit; dedicated circuits for specific loads (geysers, stoves, air-conditioners); and the requirement for RCD protection on socket-outlet circuits that may be used outdoors or in wet locations. Examined in Paper 2 (T890) in both design and verification questions.',
     bundles:['Paper 2 Complete Bundle'],
     appearances:[],
     topics:[]
@@ -8641,7 +8658,7 @@ function computeTrackAnalytics(track, horizonYears){
   return {n:n,counts:counts,modeQ:'Q'+modeQ,modePct:modePct,expectedQ:'Q'+expectedQ,stdQ:stdQ,minQ:minQ,maxQ:maxQ,meanGap:meanGap.toFixed(1),repeatProb:repeatProb,sinceLast:sinceLast};
 }
 
-function tDisplayNum(t){return t&&t.exam_paper==='P2'?t.num-16:t?t.num:0;}
+function tDisplayNum(t){if(!t) return 0; if(t.exam_paper==='P2'){var _p1n=LMS_TRACKS.filter(function(x){return x.exam_paper==='P1';}).length; return t.num-_p1n;} return t.num;}
 function lmsOpenEbook(trackNum){
   var track = null;
   for(var i=0;i<LMS_TRACKS.length;i++){
