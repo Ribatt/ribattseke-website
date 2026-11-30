@@ -35,6 +35,21 @@
             </button>
           </div>
 
+          <!-- ECSA Category selector — shown only when ECSA route selected -->
+          <div id="lms-ecsa-cat-wrap" style="display:none;margin:0 0 10px;padding:12px 14px;background:rgba(255,255,255,.1);border-radius:9px;border:1px solid rgba(255,255,255,.22);">
+            <div style="font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.75);margin-bottom:7px;">&#128737; Your ECSA Registration Category</div>
+            <select id="lms-ecsa-cat-sel" style="width:100%;padding:9px 11px;border-radius:7px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-size:12.5px;font-weight:600;cursor:pointer;">
+              <option value="pr_techni" style="color:#000;">Pr Techni — Candidate Engineering Technician</option>
+              <option value="pr_tech" disabled style="color:#888;">Pr Tech — Candidate Technologist (Coming soon)</option>
+              <option value="pr_eng" disabled style="color:#888;">Pr Eng — Candidate Professional Engineer (Coming soon)</option>
+              <option value="cert_eng" disabled style="color:#888;">Certificated Engineer (Coming soon)</option>
+            </select>
+            <div style="font-size:10.5px;color:rgba(255,255,255,.65);margin-top:7px;line-height:1.5;display:flex;align-items:flex-start;gap:6px;">
+              <span style="flex-shrink:0;">&#9432;</span>
+              <span>We currently mentor <strong style="color:#fff;">Pr Techni candidates only</strong>. All other categories will open in a future phase.</span>
+            </div>
+          </div>
+
           <!-- Form card -->
           <div class="lms-card lms-login-card">
             <div style="text-align:center;margin-bottom:20px;">
@@ -1690,87 +1705,225 @@
 
         <!-- ══ eBook 5 — LEVEL 5 — MOCK EXAM & TRIMESTER PREDICTOR ══ -->
         <div id="lms-level5-panel" style="display:none;">
-          <div style="background:linear-gradient(135deg,rgba(42,91,168,.08),rgba(42,91,168,.03));border:1px solid rgba(42,91,168,.2);border-radius:12px;padding:16px 18px;margin-bottom:14px;">
-            <div style="font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#2a5ba8;margin-bottom:6px;">Book 05 · Level 5</div>
-            <div style="font-size:13.5px;font-weight:700;color:var(--fg);margin-bottom:6px;">Mock Exam &amp; Trimester Predictor</div>
-            <p style="font-size:12.5px;color:var(--fg2);line-height:1.65;margin:0;">Simulate the full DHET examination under timed conditions and get a data-driven prediction of your readiness for the upcoming trimester sitting. Available after completing at least 60% of Level 3 tracks.</p>
+
+          <!-- Level 5 header banner -->
+          <div style="background:linear-gradient(135deg,#1a6e3c,#0e4826);border-radius:14px;padding:16px 18px;margin-bottom:14px;color:#fff;position:relative;overflow:hidden;">
+            <div style="position:absolute;right:-20px;top:-20px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.06);"></div>
+            <div style="font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:4px;">Book 05 · Level 5 — Exam Readiness</div>
+            <div style="font-size:15px;font-weight:800;line-height:1.2;margin-bottom:5px;">Mock Exams, Rules Explained &amp; Predictor</div>
+            <div style="font-size:11.5px;color:rgba(255,255,255,.8);line-height:1.5;">Five independent tools — use each in any order. All tools are available immediately at this level.</div>
           </div>
 
-          <!-- Mock Exam card -->
-          <div style="border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:14px;">
-            <div style="background:#2a5ba8;padding:11px 16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-              <div>
-                <span style="font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.8);">Book 20 · Simulation</span>
-                <div style="font-size:13.5px;font-weight:700;color:#fff;margin-top:1px;">Full Mock Examination</div>
-              </div>
-              <span style="background:rgba(255,255,255,.18);border-radius:6px;padding:4px 9px;font-size:11.5px;font-weight:700;color:#fff;">Paper 1 + Paper 2</span>
-            </div>
-            <div style="padding:14px 16px;background:var(--bg);">
-              <p style="font-size:12.5px;color:var(--fg2);line-height:1.6;margin:0 0 12px;">A complete 3-hour simulation of each DHET paper under exam conditions. Questions are drawn from the full 20-track syllabus, weighted by your weakest areas. Full answer memoranda provided on completion.</p>
-              <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                <button onclick="lmsShowView('lms-predictor')" style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#2a5ba8,#1a3d78);color:#fff;border:none;padding:11px 18px;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;">
-                  &#127919; Open Exam Predictor &amp; Mock Papers
-                </button>
-              </div>
-            </div>
+          <!-- Level 5 TAB BAR -->
+          <div id="lv5-tab-bar" style="display:flex;gap:5px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px;">
+            <button onclick="lv5Tab('explained')" id="lv5t-explained" style="flex-shrink:0;padding:7px 12px;border-radius:9px;background:#1a6e3c;color:#fff;border:1.5px solid #145430;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;">&#128214; Rules Explained</button>
+            <button onclick="lv5Tab('mockp1')" id="lv5t-mockp1" style="flex-shrink:0;padding:7px 12px;border-radius:9px;background:var(--bg-alt);color:var(--fg2);border:1.5px solid var(--border);font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;">&#128203; Mock Paper 1</button>
+            <button onclick="lv5Tab('mockp2')" id="lv5t-mockp2" style="flex-shrink:0;padding:7px 12px;border-radius:9px;background:var(--bg-alt);color:var(--fg2);border:1.5px solid var(--border);font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;">&#128202; Mock Paper 2</button>
+            <button onclick="lv5Tab('fullmock')" id="lv5t-fullmock" style="flex-shrink:0;padding:7px 12px;border-radius:9px;background:var(--bg-alt);color:var(--fg2);border:1.5px solid var(--border);font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;">&#127919; Full Mock Exam</button>
+            <button onclick="lv5Tab('predictor')" id="lv5t-predictor" style="flex-shrink:0;padding:7px 12px;border-radius:9px;background:var(--bg-alt);color:var(--fg2);border:1.5px solid var(--border);font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;">&#128201; Predictor</button>
           </div>
 
-          <!-- Trimester Predictor card -->
-          <div style="border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:14px;">
-            <div style="background:linear-gradient(135deg,#1e8540,#167034);padding:11px 16px;">
-              <span style="font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.8);">Analytics</span>
-              <div style="font-size:13.5px;font-weight:700;color:#fff;margin-top:1px;">Trimester Readiness Predictor</div>
-            </div>
-            <div style="padding:14px 16px;background:var(--bg);">
-              <p style="font-size:12.5px;color:var(--fg2);line-height:1.6;margin:0 0 12px;">Based on your quiz performance across all 30 tracks, this tool predicts your likelihood of passing Paper 1 and Paper 2 at the upcoming DHET trimester sitting.</p>
-              <!-- Readiness scores -->
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
-                <div style="border:1px solid var(--border);border-radius:9px;padding:11px;text-align:center;background:var(--bg-alt);">
-                  <div style="font-size:22px;font-weight:800;color:var(--fg3);" id="lv4-p1-pred">—</div>
-                  <div style="font-size:11px;color:var(--fg3);font-weight:600;margin-top:2px;">Paper 1 Readiness</div>
+          <!-- ── TAB: RULES EXPLAINED ── -->
+          <div id="lv5-tab-explained" style="display:block;">
+            <div style="font-size:12px;color:var(--fg2);margin-bottom:12px;line-height:1.6;">Screenshots and analysis of <strong style="color:var(--fg);">actual past exam rules and question structures</strong> — with plain-language explanations of what the examiner is testing and which clause to quote in your answer.</div>
+
+            <!-- Rule card: OHS Act Q1 pattern -->
+            <div style="border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:12px;">
+              <div style="background:#8c3030;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+                <div>
+                  <div style="font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.8);">Paper 1 · Q1 · 13 of 17 sittings</div>
+                  <div style="font-size:13px;font-weight:700;color:#fff;margin-top:1px;">OHS Act 85/1993 — Legislation &amp; Regulations</div>
                 </div>
-                <div style="border:1px solid var(--border);border-radius:9px;padding:11px;text-align:center;background:var(--bg-alt);">
-                  <div style="font-size:22px;font-weight:800;color:var(--fg3);" id="lv4-p2-pred">—</div>
-                  <div style="font-size:11px;color:var(--fg3);font-weight:600;margin-top:2px;">Paper 2 Readiness</div>
+                <span style="background:rgba(255,255,255,.18);border-radius:6px;padding:3px 8px;font-size:10.5px;font-weight:700;color:#fff;">Most Tested Q1</span>
+              </div>
+              <div style="padding:13px 15px;background:var(--bg);">
+                <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--fg3);margin-bottom:7px;">What the examiner asks:</div>
+                <div style="background:var(--bg-alt);border-left:3px solid #8c3030;border-radius:0 7px 7px 0;padding:10px 12px;margin-bottom:11px;font-size:12px;color:var(--fg);line-height:1.6;">
+                  "Name <strong>SIX</strong> actions an employer must take to ensure a safe working environment for his employees."<br>
+                  — or — <br>
+                  "Name FOUR duties of an installation electrician working on an existing installation in terms of the EIR 2009."
+                </div>
+                <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--fg3);margin-bottom:7px;">Examiner's key: clause references to quote</div>
+                <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:11px;">
+                  <div style="display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:start;font-size:11.5px;">
+                    <span style="background:#8c3030;color:#fff;border-radius:4px;padding:1px 6px;font-size:10px;font-weight:700;white-space:nowrap;margin-top:1px;">OHS §8</span><span style="color:var(--fg2);">General duty of an employer — provide and maintain a safe system of work, plant and machinery; eliminate or mitigate hazard/risk.</span>
+                    <span style="background:#8c3030;color:#fff;border-radius:4px;padding:1px 6px;font-size:10px;font-weight:700;white-space:nowrap;margin-top:1px;">OHS §9</span><span style="color:var(--fg2);">Duty to persons other than employees (contractors/visitors) — same duty of care applies.</span>
+                    <span style="background:#8c3030;color:#fff;border-radius:4px;padding:1px 6px;font-size:10px;font-weight:700;white-space:nowrap;margin-top:1px;">OHS §10</span><span style="color:var(--fg2);">Duty not to interfere with, misuse or damage safety equipment, PPE or anything provided in the interests of health and safety.</span>
+                    <span style="background:#8c3030;color:#fff;border-radius:4px;padding:1px 6px;font-size:10px;font-weight:700;white-space:nowrap;margin-top:1px;">EIR Reg 7</span><span style="color:var(--fg2);">Owner/user duties before allowing work on an installation — must ensure machinery is de-energised and the system is in a safe state.</span>
+                    <span style="background:#8c3030;color:#fff;border-radius:4px;padding:1px 6px;font-size:10px;font-weight:700;white-space:nowrap;margin-top:1px;">EIR Reg 8</span><span style="color:var(--fg2);">Contractor (installation electrician) duties — must ascertain from the owner/user that the installation is safe before commencing work.</span>
+                    <span style="background:#8c3030;color:#fff;border-radius:4px;padding:1px 6px;font-size:10px;font-weight:700;white-space:nowrap;margin-top:1px;">EMR Reg 9</span><span style="color:var(--fg2);">Electrical machinery must not be used if it may cause harm — user must report and isolate faulty equipment immediately.</span>
+                  </div>
+                </div>
+                <div style="background:rgba(140,48,48,.07);border:1px solid rgba(140,48,48,.2);border-radius:7px;padding:9px 11px;font-size:11px;color:var(--fg2);line-height:1.5;">
+                  <strong style="color:#8c3030;">Examiner trap:</strong> Many students confuse Section 8 with Section 9. Section 8 is about your own employees; Section 9 extends the same duty to <em>non-employees</em> on your premises. Quote both when asked for general employer duties.
                 </div>
               </div>
-              <!-- Trimester recommendation block (shown when scores available) -->
-              <div id="lv4-trim-block" style="display:none;border:1px solid var(--border);border-radius:9px;padding:12px 14px;background:var(--bg-alt);margin-bottom:10px;">
-                <div style="font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--fg3);margin-bottom:4px;">Recommended Sitting</div>
-                <div id="lv4-trim-label" style="font-size:14px;font-weight:800;color:var(--fg);margin-bottom:6px;"></div>
-                <div id="lv4-trim-reason" style="font-size:11.5px;color:var(--fg2);line-height:1.55;margin-bottom:10px;"></div>
-                <div style="font-size:9.5px;font-weight:700;color:var(--fg3);margin-bottom:4px;">Pass Probability</div>
-                <div style="background:rgba(0,0,0,.08);border-radius:4px;height:8px;overflow:hidden;margin-bottom:4px;"><div id="lv4-prob-bar" style="height:100%;border-radius:4px;width:0%;transition:width .5s;background:#1e8540;"></div></div>
-                <div id="lv4-prob-pct" style="font-size:13px;font-weight:800;color:#1e8540;"></div>
+            </div>
+
+            <!-- Rule card: SANS 10142-1 Scope (Q2 pattern) -->
+            <div style="border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:12px;">
+              <div style="background:#1a5f8e;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+                <div>
+                  <div style="font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.8);">Paper 1 · Q2 · 9 of 17 sittings</div>
+                  <div style="font-size:13px;font-weight:700;color:#fff;margin-top:1px;">SANS 10142-1 — Scope of Application</div>
+                </div>
+                <span style="background:rgba(255,255,255,.18);border-radius:6px;padding:3px 8px;font-size:10.5px;font-weight:700;color:#fff;">High Frequency</span>
               </div>
-              <!-- Disclaimer -->
-              <div style="font-size:10.5px;color:var(--fg3);line-height:1.5;padding:8px 10px;background:rgba(0,0,0,.04);border-radius:7px;border-left:3px solid var(--border);">
-                <strong>Disclaimer:</strong> This is an AI-estimated readiness indicator based solely on quiz performance within this platform. It is not a guarantee of exam success and should not replace formal exam preparation. DHET exam sitting dates are set by the Department — confirm current trimester dates at <a href="https://www.dhet.gov.za" target="_blank" rel="noopener" style="color:var(--amb);">dhet.gov.za</a>.
+              <div style="padding:13px 15px;background:var(--bg);">
+                <div style="background:var(--bg-alt);border-left:3px solid #1a5f8e;border-radius:0 7px 7px 0;padding:10px 12px;margin-bottom:11px;font-size:12px;color:var(--fg);line-height:1.6;">
+                  "Name SIX types of electrical installation to which SANS 10142-1 applies."<br>
+                  — or —<br>
+                  "Name FOUR types of installation <strong>not</strong> covered by SANS 10142-1."
+                </div>
+                <div style="display:flex;flex-direction:column;gap:4px;margin-bottom:11px;font-size:11.5px;">
+                  <div style="font-weight:700;color:var(--fg);margin-bottom:3px;">Covered (§1.3):</div>
+                  <div style="color:var(--fg2);">&#10003; Residential premises &nbsp;&#10003; Commercial premises &nbsp;&#10003; Industrial premises &nbsp;&#10003; Agricultural premises &nbsp;&#10003; Special installations (hospitals, petrol stations, explosive areas, swimming pools, solar PV, EV charging) &nbsp;&#10003; Caravans and mobile homes</div>
+                  <div style="font-weight:700;color:var(--fg);margin-top:7px;margin-bottom:3px;">Not covered (§1.4):</div>
+                  <div style="color:var(--fg2);">&#10007; Luminous discharge tube signs &nbsp;&#10007; Aircraft &nbsp;&#10007; Ships/vessels &nbsp;&#10007; Motor vehicles &nbsp;&#10007; Mines &amp; works &nbsp;&#10007; Equipment connected to a traction supply</div>
+                </div>
+                <div style="background:rgba(26,95,142,.07);border:1px solid rgba(26,95,142,.2);border-radius:7px;padding:9px 11px;font-size:11px;color:var(--fg2);line-height:1.5;">
+                  <strong style="color:#1a5f8e;">Examiner tip (2026.08 edition):</strong> The 2026 edition paper tested the <em>2024 edition (Ed 3.3)</em> specifically. When asked to name aspects "in terms of SANS 10142-1:2024" always reference the latest edition clauses — the examiner accepts the clause number as the full answer.
+                </div>
+              </div>
+            </div>
+
+            <!-- Rule card: Definitions Q pattern -->
+            <div style="border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:12px;">
+              <div style="background:#b5620d;padding:10px 14px;">
+                <div style="font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.8);">Paper 1 · Q3–Q5 · ALL 17 sittings</div>
+                <div style="font-size:13px;font-weight:700;color:#fff;margin-top:1px;">SANS 10142-1 — Definitions (column-match, describe or T/F)</div>
+              </div>
+              <div style="padding:13px 15px;background:var(--bg);">
+                <div style="background:var(--bg-alt);border-left:3px solid #b5620d;border-radius:0 7px 7px 0;padding:10px 12px;margin-bottom:11px;font-size:12px;color:var(--fg);line-height:1.6;">
+                  "Match each term to its definition" — 5 terms × 2 marks = 10 marks, OR<br>
+                  "Define the following terms as used in SANS 10142-1."
+                </div>
+                <div style="display:grid;grid-template-columns:auto 1fr;gap:6px 10px;font-size:11.5px;margin-bottom:10px;">
+                  <strong style="color:var(--fg);white-space:nowrap;">SELV circuit</strong><span style="color:var(--fg2);">A secondary circuit designed and protected so that, under normal and single-fault conditions, the voltage cannot exceed a safe value (typically &lt;50 V ac or &lt;120 V dc).</span>
+                  <strong style="color:var(--fg);white-space:nowrap;">Appliance (Class I)</strong><span style="color:var(--fg2);">An appliance that relies on basic insulation for protection against electric shock and has a means of connecting exposed conductive parts to the earth conductor.</span>
+                  <strong style="color:var(--fg);white-space:nowrap;">Appliance (Class II)</strong><span style="color:var(--fg2);">An appliance in which protection against electric shock relies on double or reinforced insulation — no provision is made for earth connection.</span>
+                  <strong style="color:var(--fg);white-space:nowrap;">ECC</strong><span style="color:var(--fg2);">Earth continuity conductor — a conductor connecting exposed conductive parts of equipment to the main earthing terminal.</span>
+                  <strong style="color:var(--fg);white-space:nowrap;">Hazardous location</strong><span style="color:var(--fg2);">A location where explosive or flammable gas, vapour, dust, fibres or flyings may be present in quantities sufficient to present a risk of ignition.</span>
+                  <strong style="color:var(--fg);white-space:nowrap;">Touch voltage</strong><span style="color:var(--fg2);">The voltage that appears between simultaneously accessible conductive parts when those parts are touched by a person.</span>
+                </div>
+                <div style="background:rgba(181,98,13,.07);border:1px solid rgba(181,98,13,.2);border-radius:7px;padding:9px 11px;font-size:11px;color:var(--fg2);line-height:1.5;">
+                  <strong style="color:#b5620d;">Study tip:</strong> Learn definitions word-for-word from the standard — the examiner deducts marks for paraphrasing that changes the meaning. Definitions appear in EVERY sitting without exception.
+                </div>
+              </div>
+            </div>
+
+            <!-- Past Papers Repository -->
+            <div style="border:1.5px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:12px;">
+              <div onclick="(function(hdr){var b=hdr.nextElementSibling;b.hidden=!b.hidden;hdr.querySelector('.pp-arr').textContent=b.hidden?'▶':'▼';if(!b.hidden&&!b.dataset.loaded){b.dataset.loaded='1';lmsPastPapers_render('lms-pp-l5');}})(this)" style="padding:11px 16px;background:var(--bg-alt);display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none;">
+                <span style="font-size:12.5px;font-weight:700;color:var(--fg);">&#128218; Past Exam Papers Repository (read-only PDFs)</span>
+                <span class="pp-arr" style="font-size:11px;color:var(--fg3);">&#9654;</span>
+              </div>
+              <div hidden style="padding:12px 14px;background:var(--bg);">
+                <p style="font-size:12px;color:var(--fg3);margin:0 0 10px;">All past DHET exam papers (T880 Code 11040412 &amp; T890 Code 11040432) — read only. Tap a paper to view or download.</p>
+                <div id="lms-pp-l5"></div>
               </div>
             </div>
           </div>
 
-          <!-- eBook + Video slots for Level 5 -->
-          <div style="border:1.5px dashed rgba(42,91,168,.35);border-radius:12px;padding:14px 16px;margin-bottom:14px;background:rgba(42,91,168,.03);">
-            <div style="font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#2a5ba8;margin-bottom:9px;">&#128218; Level 5 — Exam Prep eBook</div>
-            <p style="font-size:12.5px;color:var(--fg2);margin:0 0 10px;line-height:1.6;">The Level 5 Exam Prep eBook includes full past-paper memos with clause-by-clause references, common examiner traps, and a trimester revision checklist. Available in the Study Packs section.</p>
-            <a href="https://pay.yoco.com/riba-t-tseke" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;background:#2a5ba8;color:#fff;text-decoration:none;padding:9px 15px;border-radius:8px;font-size:12.5px;font-weight:700;">
-              Get the Level 5 eBook
-            </a>
+          <!-- ── TAB: MOCK PAPER 1 ── -->
+          <div id="lv5-tab-mockp1" style="display:none;">
+            <div style="background:linear-gradient(135deg,rgba(140,48,48,.08),rgba(140,48,48,.03));border:1px solid rgba(140,48,48,.22);border-radius:12px;padding:14px 16px;margin-bottom:14px;">
+              <div style="font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#8c3030;margin-bottom:4px;">T880 — Code 11040412 — Simulation</div>
+              <div style="font-size:13.5px;font-weight:700;color:var(--fg);margin-bottom:5px;">Mock Paper 1 — Installation Rules</div>
+              <div style="font-size:11.5px;color:var(--fg2);line-height:1.55;">10 questions · 90 minutes · Covers OHS Act, EIR, EMR, SANS 10142-1 scope, definitions and fundamental requirements. Work through each question as you would in the actual exam.</div>
+            </div>
+            <div id="lv5-p1-quiz-area">
+              <div style="border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px;background:var(--bg-alt);">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+                  <div style="font-size:12px;font-weight:700;color:var(--fg);">Paper 1 Mock Exam</div>
+                  <div id="lv5-p1-timer" style="background:#8c3030;color:#fff;border-radius:7px;padding:4px 11px;font-size:12px;font-weight:800;letter-spacing:.04em;">90:00</div>
+                </div>
+                <div id="lv5-p1-status" style="font-size:11.5px;color:var(--fg3);margin-bottom:12px;">Not started — tap Start when ready.</div>
+                <button onclick="lv5StartMock('p1')" id="lv5-p1-start-btn" style="width:100%;padding:11px;border:none;border-radius:9px;background:linear-gradient(135deg,#8c3030,#6e2424);color:#fff;font-size:13.5px;font-weight:700;cursor:pointer;">&#9654; Start Paper 1 Mock</button>
+              </div>
+              <div id="lv5-p1-questions" style="display:none;"></div>
+              <div id="lv5-p1-results" style="display:none;"></div>
+            </div>
           </div>
 
-          <!-- Level 5 quiz card -->
-          <div style="border:1.5px solid var(--border);border-radius:12px;overflow:hidden;margin-top:4px;">
-            <div style="background:linear-gradient(135deg,#27ae60,#1e8540);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-              <div>
-                <div style="font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.8);">Assessment</div>
-                <div style="font-size:13.5px;font-weight:700;color:#fff;margin-top:1px;">Level 5 Quiz — Inspection, Testing &amp; CoC</div>
-              </div>
-              <span style="background:rgba(255,255,255,.18);border-radius:6px;padding:4px 9px;font-size:11.5px;font-weight:700;color:#fff;">20 Questions</span>
+          <!-- ── TAB: MOCK PAPER 2 ── -->
+          <div id="lv5-tab-mockp2" style="display:none;">
+            <div style="background:linear-gradient(135deg,rgba(181,98,13,.08),rgba(181,98,13,.03));border:1px solid rgba(181,98,13,.22);border-radius:12px;padding:14px 16px;margin-bottom:14px;">
+              <div style="font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#b5620d;margin-bottom:4px;">T890 — Code 11040432 — Simulation</div>
+              <div style="font-size:13.5px;font-weight:700;color:var(--fg);margin-bottom:5px;">Mock Paper 2 — Calculations &amp; Advanced Standards</div>
+              <div style="font-size:11.5px;color:var(--fg2);line-height:1.55;">10 questions · 90 minutes · Covers SANS 10142-1 §6/8/Annexes, voltage drop calculations, fault current, CoC, special installations and SANS 1507-1 cable rating.</div>
             </div>
-            <div style="padding:14px 16px;background:var(--bg);">
-              <p style="font-size:12.5px;color:var(--fg2);line-height:1.6;margin:0 0 12px;">Test your knowledge of continuity, insulation resistance, polarity, loop impedance, RCD tests, visual inspection, CoC issuing and periodic inspection requirements.</p>
-              <button onclick="lmsStartQuiz('eb04',0)" style="width:100%;padding:11px;border:none;border-radius:9px;background:linear-gradient(135deg,#27ae60,#1e8540);color:#fff;font-size:13.5px;font-weight:700;cursor:pointer;">&#9654; Start Level 5 Quiz</button>
+            <div id="lv5-p2-quiz-area">
+              <div style="border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px;background:var(--bg-alt);">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+                  <div style="font-size:12px;font-weight:700;color:var(--fg);">Paper 2 Mock Exam</div>
+                  <div id="lv5-p2-timer" style="background:#b5620d;color:#fff;border-radius:7px;padding:4px 11px;font-size:12px;font-weight:800;letter-spacing:.04em;">90:00</div>
+                </div>
+                <div id="lv5-p2-status" style="font-size:11.5px;color:var(--fg3);margin-bottom:12px;">Not started — tap Start when ready.</div>
+                <button onclick="lv5StartMock('p2')" id="lv5-p2-start-btn" style="width:100%;padding:11px;border:none;border-radius:9px;background:linear-gradient(135deg,#b5620d,#8e4d0a);color:#fff;font-size:13.5px;font-weight:700;cursor:pointer;">&#9654; Start Paper 2 Mock</button>
+              </div>
+              <div id="lv5-p2-questions" style="display:none;"></div>
+              <div id="lv5-p2-results" style="display:none;"></div>
+            </div>
+          </div>
+
+          <!-- ── TAB: FULL MOCK EXAM ── -->
+          <div id="lv5-tab-fullmock" style="display:none;">
+            <div style="background:linear-gradient(135deg,rgba(26,110,60,.08),rgba(26,110,60,.03));border:1px solid rgba(26,110,60,.22);border-radius:12px;padding:14px 16px;margin-bottom:14px;">
+              <div style="font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#1a6e3c;margin-bottom:4px;">Combined Simulation</div>
+              <div style="font-size:13.5px;font-weight:700;color:var(--fg);margin-bottom:5px;">Full Mock Examination — Paper 1 + Paper 2</div>
+              <div style="font-size:11.5px;color:var(--fg2);line-height:1.55;">20 questions · 180 minutes (3 hours) · Full DHET examination simulation. Complete under exam conditions — no notes, no pausing. Full memo provided at the end.</div>
+            </div>
+            <div style="border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px;background:var(--bg-alt);">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+                <div style="font-size:12px;font-weight:700;color:var(--fg);">Full Mock Exam</div>
+                <div id="lv5-full-timer" style="background:#1a6e3c;color:#fff;border-radius:7px;padding:4px 11px;font-size:12px;font-weight:800;letter-spacing:.04em;">180:00</div>
+              </div>
+              <div id="lv5-full-status" style="font-size:11.5px;color:var(--fg3);margin-bottom:12px;">Not started — tap Start when ready. The timer starts the moment you tap.</div>
+              <button onclick="lv5StartMock('full')" id="lv5-full-start-btn" style="width:100%;padding:11px;border:none;border-radius:9px;background:linear-gradient(135deg,#1a6e3c,#145430);color:#fff;font-size:13.5px;font-weight:700;cursor:pointer;">&#9654; Start Full Mock Examination (3 Hours)</button>
+            </div>
+            <div id="lv5-full-questions" style="display:none;"></div>
+            <div id="lv5-full-results" style="display:none;"></div>
+          </div>
+
+          <!-- ── TAB: PREDICTOR ── -->
+          <div id="lv5-tab-predictor" style="display:none;">
+            <!-- Trimester Predictor card -->
+            <div style="border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:14px;">
+              <div style="background:linear-gradient(135deg,#1e8540,#167034);padding:11px 16px;">
+                <span style="font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.8);">Analytics</span>
+                <div style="font-size:13.5px;font-weight:700;color:#fff;margin-top:1px;">Trimester Readiness Predictor</div>
+              </div>
+              <div style="padding:14px 16px;background:var(--bg);">
+                <p style="font-size:12.5px;color:var(--fg2);line-height:1.6;margin:0 0 12px;">Based on your quiz performance across all tracks, this tool predicts your likelihood of passing Paper 1 (Code 11040412) and Paper 2 (Code 11040432) at the upcoming DHET trimester sitting.</p>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+                  <div style="border:1px solid var(--border);border-radius:9px;padding:11px;text-align:center;background:var(--bg-alt);">
+                    <div style="font-size:22px;font-weight:800;color:var(--fg3);" id="lv4-p1-pred">—</div>
+                    <div style="font-size:11px;color:var(--fg3);font-weight:600;margin-top:2px;">Paper 1 Readiness</div>
+                  </div>
+                  <div style="border:1px solid var(--border);border-radius:9px;padding:11px;text-align:center;background:var(--bg-alt);">
+                    <div style="font-size:22px;font-weight:800;color:var(--fg3);" id="lv4-p2-pred">—</div>
+                    <div style="font-size:11px;color:var(--fg3);font-weight:600;margin-top:2px;">Paper 2 Readiness</div>
+                  </div>
+                </div>
+                <div id="lv4-trim-block" style="display:none;border:1px solid var(--border);border-radius:9px;padding:12px 14px;background:var(--bg-alt);margin-bottom:10px;">
+                  <div style="font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--fg3);margin-bottom:4px;">Recommended Sitting</div>
+                  <div id="lv4-trim-label" style="font-size:14px;font-weight:800;color:var(--fg);margin-bottom:6px;"></div>
+                  <div id="lv4-trim-reason" style="font-size:11.5px;color:var(--fg2);line-height:1.55;margin-bottom:10px;"></div>
+                  <div style="font-size:9.5px;font-weight:700;color:var(--fg3);margin-bottom:4px;">Pass Probability</div>
+                  <div style="background:rgba(0,0,0,.08);border-radius:4px;height:8px;overflow:hidden;margin-bottom:4px;"><div id="lv4-prob-bar" style="height:100%;border-radius:4px;width:0%;transition:width .5s;background:#1e8540;"></div></div>
+                  <div id="lv4-prob-pct" style="font-size:13px;font-weight:800;color:#1e8540;"></div>
+                </div>
+                <div style="font-size:10.5px;color:var(--fg3);line-height:1.5;padding:8px 10px;background:rgba(0,0,0,.04);border-radius:7px;border-left:3px solid var(--border);">
+                  <strong>Disclaimer:</strong> AI-estimated readiness based on quiz performance only. Not a guarantee of exam success. Confirm DHET trimester dates at <a href="https://www.dhet.gov.za" target="_blank" rel="noopener" style="color:var(--amb);">dhet.gov.za</a>.
+                </div>
+              </div>
+            </div>
+            <!-- Exam Prep eBook -->
+            <div style="border:1.5px dashed rgba(26,110,60,.35);border-radius:12px;padding:14px 16px;margin-bottom:14px;background:rgba(26,110,60,.03);">
+              <div style="font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#1a6e3c;margin-bottom:9px;">&#128218; Level 5 — Exam Prep eBook</div>
+              <p style="font-size:12.5px;color:var(--fg2);margin:0 0 10px;line-height:1.6;">Full past-paper memos with clause-by-clause references, common examiner traps, and a trimester revision checklist. Available in the Study Packs section.</p>
+              <a href="https://pay.yoco.com/riba-t-tseke" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;background:#1a6e3c;color:#fff;text-decoration:none;padding:9px 15px;border-radius:8px;font-size:12.5px;font-weight:700;">&#128218; Get the Level 5 eBook</a>
             </div>
           </div>
 
@@ -1784,17 +1937,129 @@
               <button onclick="lmsCertView('eb04')" style="background:linear-gradient(135deg,#b8860b,#d4a017);color:#fff;border:none;padding:10px 20px;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;">&#127942; View Completion Certificate</button>
             </div>
           </div>
-          <!-- ── LEVEL 5 PAST PAPERS ── -->
-          <div style="margin-top:16px;border:1.5px solid var(--border);border-radius:12px;overflow:hidden;">
-            <div onclick="(function(hdr){var b=hdr.nextElementSibling;b.hidden=!b.hidden;hdr.querySelector('.pp-arr').textContent=b.hidden?'&#9654;':'&#9660;';if(!b.hidden&&!b.dataset.loaded){b.dataset.loaded='1';lmsPastPapers_render('lms-pp-l5');}})(this)" style="padding:11px 16px;background:var(--bg-alt);display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none;">
-              <span style="font-size:12.5px;font-weight:700;color:var(--fg);">&#128218; Past Exam Papers Repository</span>
-              <span class="pp-arr" style="font-size:11px;color:var(--fg3);">&#9654;</span>
-            </div>
-            <div hidden style="padding:12px 14px;background:var(--bg);">
-              <p style="font-size:12px;color:var(--fg3);margin:0 0 10px;">All past DHET exam papers (T880 &amp; T890) — read only. Tap a paper to view or download.</p>
-              <div id="lms-pp-l5"></div>
-            </div>
-          </div>
+
+          <script>
+          /* ── Level 5 tab switcher ── */
+          function lv5Tab(name){
+            ['explained','mockp1','mockp2','fullmock','predictor'].forEach(function(t){
+              var tab=document.getElementById('lv5-tab-'+t);
+              var btn=document.getElementById('lv5t-'+t);
+              if(tab) tab.style.display = (t===name)?'block':'none';
+              if(btn){
+                if(t===name){btn.style.background='#1a6e3c';btn.style.color='#fff';btn.style.borderColor='#145430';}
+                else{btn.style.background='var(--bg-alt)';btn.style.color='var(--fg2)';btn.style.borderColor='var(--border)';}
+              }
+            });
+          }
+
+          /* ── Mock exam engine ── */
+          var _lv5Q = {
+            p1:[
+              {q:'In terms of the OHS Act Section 8, name THREE general duties of an employer towards his employees.',a:'1) Provide and maintain as far as reasonably practicable a working environment that is safe and without risk to the health of employees. 2) Provide information, instruction, training and supervision necessary for safe work. 3) Take steps to eliminate or mitigate any hazard or potential hazard to the safety or health of employees before resorting to PPE.',ref:'OHS Act §8'},
+              {q:'Name FOUR types of electrical installation to which SANS 10142-1:2024 does NOT apply.',a:'1) Aircraft 2) Ships and vessels 3) Mines and works as defined in the Mines Health and Safety Act 4) Equipment directly connected to a traction supply (railways)',ref:'SANS 10142-1:2024 §1.4'},
+              {q:'Define the term "SELV circuit" as used in SANS 10142-1.',a:'A secondary circuit designed and protected so that, under normal and single-fault conditions, the voltage cannot exceed a safe value (typically not exceeding 50 V a.c. r.m.s. or 120 V d.c. ripple-free).',ref:'SANS 10142-1:2024 §3 Definitions'},
+              {q:'State TWO conditions under which a Class II appliance provides protection against electric shock.',a:'1) Double insulation — basic insulation plus supplementary insulation, each capable of withstanding fault voltage independently. 2) Reinforced insulation — a single insulation system providing protection equivalent to double insulation.',ref:'SANS 10142-1:2024 §3 & IEC 60335'},
+              {q:'Name FOUR duties of an installation electrician in terms of the Electrical Installation Regulations (EIR) 2009 before commencing work on an existing installation.',a:'1) Ascertain from the owner/user that the installation is in a safe state to work on. 2) Isolate the supply and test for absence of voltage. 3) Apply a lock-out / tag-out device. 4) Satisfy himself that the system cannot be re-energised without his knowledge.',ref:'EIR 2009 Reg 8'},
+              {q:'What is meant by the term "point of supply" as defined in SANS 10142-1?',a:'The point at which the electrical installation begins — i.e., the point at which the supply authority\'s network terminates and the user\'s installation commences, normally the terminals of the main protective device of the supply authority.',ref:'SANS 10142-1:2024 §3 Definitions'},
+              {q:'In terms of SANS 10142-1, name THREE types of special installation that ARE covered by the standard.',a:'Any three of: installations in hospitals/medical locations; petrol filling stations; locations with risk of explosion; swimming pools; agricultural and horticultural premises; solar photovoltaic (PV) systems; electric vehicle charging installations; marinas.',ref:'SANS 10142-1:2024 §1.3'},
+              {q:'State the purpose of an earth continuity conductor (ECC) in an electrical installation.',a:'To connect the exposed conductive parts of electrical equipment (such as metallic enclosures, frames and conduit) to the main earthing terminal, so that in the event of a fault the fault current is safely conducted to earth and the protective device can operate.',ref:'SANS 10142-1:2024 §3 & §5'},
+              {q:'Name the THREE categories of luminaire mounting height defined in SANS 10142-1 for socket outlets.',a:'Socket outlets must be installed at the following heights: (a) Not less than 300 mm above finished floor level for general purposes; (b) Not less than 1 200 mm above the work surface for kitchen socket outlets installed above a counter; (c) Not less than 150 mm above a bath or shower tray rim for shaver sockets in bathroom zones.',ref:'SANS 10142-1:2024 §6 (Note: this is a Paper 2 topic — ensure you study both papers)'},
+              {q:'Define the term "hazardous location" in the context of SANS 10142-1.',a:'A location in which explosive or flammable gas, vapour, mist, dust, fibres or flyings may be present in the atmosphere in quantities sufficient to present a risk of ignition, and which therefore requires special precautions for the construction, installation and use of electrical apparatus.',ref:'SANS 10142-1:2024 §3 Definitions'}
+            ],
+            p2:[
+              {q:'State the formula used to calculate the voltage drop in a single-phase circuit and name each variable.',a:'V_drop = (2 × L × I × R) / 1000 where: V_drop = voltage drop (V); L = length of one conductor (m); I = current carried (A); R = resistance of conductor per km (Ω/km from SANS 1507-1 Table). Factor 2 accounts for the phase and neutral conductors.',ref:'SANS 10142-1:2024 §5.4 & SANS 1507-1'},
+              {q:'In terms of SANS 10142-1 Section 6, name THREE requirements for a socket outlet installed in a bathroom.',a:'1) Socket outlets are generally NOT permitted in a bathroom or shower room zone (Zone 0, 1 or 2). 2) Only shaver supply units conforming to IEC 61558-2-5 may be installed outside Zone 2. 3) Any socket outlet installed must be at least 3 m from the edge of the bath or shower tray.',ref:'SANS 10142-1:2024 §6.4'},
+              {q:'What is the maximum permitted voltage drop for a final sub-circuit in a residential installation in terms of SANS 10142-1?',a:'The voltage drop in any final sub-circuit shall not exceed 5% of the nominal supply voltage (i.e., 11.5 V for a 230 V supply). The total voltage drop from the point of supply to any point of utilisation shall not exceed 5%.',ref:'SANS 10142-1:2024 §5.4.5'},
+              {q:'Name FOUR tests that must be performed on a new electrical installation before a Certificate of Compliance (CoC) is issued.',a:'1) Continuity of protective conductors and ring final circuit conductors. 2) Insulation resistance (between live conductors and between each live conductor and earth). 3) Polarity (correct connection of phase, neutral and earth). 4) Earth fault loop impedance. Additional: RCD operating time and current.',ref:'SANS 10142-1:2024 §8 (Inspection and Testing)'},
+              {q:'Define the term "fault current" and state how it differs from an overload current.',a:'Fault current is an excessive current flowing as a result of a fault of negligible impedance between live conductors, or between a live conductor and earth. It is unintentional and can be of very high magnitude. An overload current is an overcurrent that occurs in an otherwise healthy circuit, caused by excessive load — it flows through the normal circuit path without a fault.',ref:'SANS 10142-1:2024 §3'},
+              {q:'In terms of SANS 10142-1 Annex B, what is the purpose of Protective Multiple Earthing (PME) and name TWO conditions where PME may NOT be used.',a:'PME bonds the neutral and earth of an installation together at the point of supply to reduce touch voltage under fault conditions. PME may NOT be used: 1) In caravan parks or marina installations unless special precautions are taken. 2) In TT earthing systems where the earth electrode resistance is too high to clear faults safely.',ref:'SANS 10142-1:2024 Annex B'},
+              {q:'Calculate the minimum cable rating (Iz) for a 2.5 mm² PVC/PVC cable clipped directly to a surface, carrying a load current of 18 A with a correction factor of 0.87 for ambient temperature.',a:'Tabulated current-carrying capacity from SANS 1507-1 for 2.5 mm² clipped direct = 24 A. Derated Iz = 24 × 0.87 = 20.88 A. Since 20.88 A > 18 A (design current), the cable is acceptable. Always check that Iz ≥ Ib (design current).',ref:'SANS 1507-1 & SANS 10142-1:2024 §5'},
+              {q:'In terms of SANS 10142-1, what THREE conditions must be met before a Certificate of Compliance (CoC) may be issued for an electrical installation?',a:'1) The installation must comply with all requirements of SANS 10142-1 (and all applicable regulations). 2) All inspection and testing described in §8 must have been successfully completed. 3) The registered person (installation electrician) must have personally carried out or supervised the work and be satisfied that the installation is safe.',ref:'EIR 2009 Reg 7 & SANS 10142-1:2024 §8.1'},
+              {q:'Name the THREE earthing systems defined in SANS 10142-1 (using the IEC designations) and briefly describe each.',a:'1) TN system — one point of the supply is solidly earthed; exposed conductive parts are connected to that earthed point via protective conductors (variants: TN-S, TN-C, TN-C-S). 2) TT system — one point of the supply is solidly earthed; exposed conductive parts of the installation are connected to earth electrodes electrically independent of the supply earth. 3) IT system — the supply is either isolated from earth or one point is connected through a high impedance; exposed conductive parts are earthed independently or collectively.',ref:'SANS 10142-1:2024 §3 & §5.2'},
+              {q:'In terms of SANS 10142-1 Section 8, what is the minimum insulation resistance acceptable for a final sub-circuit at 500 V d.c. test voltage?',a:'The minimum insulation resistance between any live conductor and earth (and between conductors) shall be not less than 1 MΩ. Where the circuit includes surge protective devices or other components that may not withstand the test voltage, those items must be disconnected before testing.',ref:'SANS 10142-1:2024 §8.3.2'}
+            ]
+          };
+          _lv5Q.full = _lv5Q.p1.concat(_lv5Q.p2);
+
+          var _lv5State = {p1:{started:0,timerEl:null,interval:null,answers:{}},p2:{started:0,timerEl:null,interval:null,answers:{}},full:{started:0,timerEl:null,interval:null,answers:{}}};
+
+          function lv5StartMock(paper){
+            var mins = paper==='full'?180:90;
+            var prefix = 'lv5-'+paper;
+            var qs = _lv5Q[paper];
+            var startBtn = document.getElementById(prefix+'-start-btn');
+            var qArea = document.getElementById(prefix+'-questions');
+            var status = document.getElementById(prefix+'-status');
+            if(startBtn) startBtn.style.display='none';
+            if(status) status.textContent='Exam in progress — answer all questions then tap Submit.';
+            var secs = mins*60;
+            var timerEl = document.getElementById(prefix+'-timer');
+            _lv5State[paper].interval = setInterval(function(){
+              secs--;
+              if(secs<=0){clearInterval(_lv5State[paper].interval);lv5SubmitMock(paper);}
+              var m=Math.floor(secs/60), s=secs%60;
+              if(timerEl) timerEl.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+            },1000);
+            var html='<form id="lv5-form-'+paper+'" onsubmit="event.preventDefault();lv5SubmitMock(\''+paper+'\');">';
+            qs.forEach(function(q,i){
+              html+='<div style="border:1px solid var(--border);border-radius:11px;padding:13px 15px;margin-bottom:11px;background:var(--bg);">';
+              html+='<div style="font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--fg3);margin-bottom:5px;">Question '+(i+1)+' of '+qs.length+' &nbsp;·&nbsp; <span style="color:var(--amb);">'+q.ref+'</span></div>';
+              html+='<div style="font-size:13px;font-weight:600;color:var(--fg);line-height:1.55;margin-bottom:10px;">'+q.q+'</div>';
+              html+='<textarea id="lv5-ans-'+paper+'-'+i+'" rows="4" style="width:100%;border:1px solid var(--border);border-radius:7px;padding:9px;font-size:12px;background:var(--bg-alt);color:var(--fg);resize:vertical;box-sizing:border-box;" placeholder="Type your answer here..."></textarea>';
+              html+='</div>';
+            });
+            html+='<button type="submit" style="width:100%;padding:12px;border:none;border-radius:9px;background:linear-gradient(135deg,#1a6e3c,#145430);color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-top:4px;">&#10003; Submit &amp; View Answers</button>';
+            html+='</form>';
+            if(qArea){qArea.innerHTML=html;qArea.style.display='block';}
+          }
+
+          function lv5SubmitMock(paper){
+            var state=_lv5State[paper];
+            if(state.interval){clearInterval(state.interval);state.interval=null;}
+            var qs=_lv5Q[paper];
+            var timerEl=document.getElementById('lv5-'+paper+'-timer');
+            if(timerEl) timerEl.style.background='#555';
+            var qArea=document.getElementById('lv5-'+paper+'-questions');
+            var resArea=document.getElementById('lv5-'+paper+'-results');
+            if(qArea) qArea.style.display='none';
+            var html='<div style="border:2px solid var(--amb);border-radius:14px;padding:16px;margin-bottom:12px;background:linear-gradient(135deg,rgba(30,133,64,.06),rgba(30,133,64,.02));text-align:center;">';
+            html+='<div style="font-size:28px;margin-bottom:4px;">&#128203;</div>';
+            html+='<div style="font-size:14px;font-weight:800;color:var(--fg);">Mock Complete — Review Your Answers</div>';
+            html+='<div style="font-size:11.5px;color:var(--fg3);margin-top:4px;">Compare each answer to the model answer below. Use clause references in the real exam.</div>';
+            html+='</div>';
+            qs.forEach(function(q,i){
+              var userAns=document.getElementById('lv5-ans-'+paper+'-'+i);
+              var ua=(userAns&&userAns.value.trim())||'(no answer entered)';
+              html+='<div style="border:1px solid var(--border);border-radius:11px;padding:13px 15px;margin-bottom:11px;background:var(--bg);">';
+              html+='<div style="font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--fg3);margin-bottom:5px;">Question '+(i+1)+' &nbsp;·&nbsp; <span style="color:var(--amb);">'+q.ref+'</span></div>';
+              html+='<div style="font-size:12.5px;font-weight:700;color:var(--fg);margin-bottom:8px;">'+q.q+'</div>';
+              html+='<div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--fg3);margin-bottom:4px;">Your answer:</div>';
+              html+='<div style="background:var(--bg-alt);border-radius:7px;padding:9px 11px;font-size:12px;color:var(--fg2);margin-bottom:9px;white-space:pre-wrap;">'+ua+'</div>';
+              html+='<div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#1a6e3c;margin-bottom:4px;">&#10003; Model answer (clause: '+q.ref+'):</div>';
+              html+='<div style="background:rgba(26,110,60,.07);border-left:3px solid #1a6e3c;border-radius:0 7px 7px 0;padding:9px 11px;font-size:12px;color:var(--fg);line-height:1.6;">'+q.a+'</div>';
+              html+='</div>';
+            });
+            html+='<button onclick="lv5ResetMock(\''+paper+'\')" style="width:100%;padding:11px;border:none;border-radius:9px;background:var(--bg-alt);border:1px solid var(--border);color:var(--fg2);font-size:13px;font-weight:700;cursor:pointer;margin-top:4px;">&#8635; Retry This Mock</button>';
+            if(resArea){resArea.innerHTML=html;resArea.style.display='block';}
+          }
+
+          function lv5ResetMock(paper){
+            var mins=paper==='full'?180:90;
+            var prefix='lv5-'+paper;
+            var timerEl=document.getElementById(prefix+'-timer');
+            var colStr=paper==='p1'?'#8c3030':paper==='p2'?'#b5620d':'#1a6e3c';
+            if(timerEl){timerEl.textContent=(mins<100?'0':'')+Math.floor(mins/60)+':00';timerEl.style.background=colStr;}
+            var startBtn=document.getElementById(prefix+'-start-btn');
+            if(startBtn) startBtn.style.display='block';
+            var qArea=document.getElementById(prefix+'-questions');
+            if(qArea){qArea.innerHTML='';qArea.style.display='none';}
+            var resArea=document.getElementById(prefix+'-results');
+            if(resArea){resArea.innerHTML='';resArea.style.display='none';}
+            var status=document.getElementById(prefix+'-status');
+            if(status) status.textContent='Not started — tap Start when ready.';
+          }
+          </script>
+
         </div>
 
         <!-- ══ eBOOK READER PANEL ══ -->
@@ -5844,9 +6109,11 @@ function lmsSetLoginRoute(route){
   var irBtn = document.getElementById('lms-route-ir');
   var ecsaBtn = document.getElementById('lms-route-ecsa');
   var lbl = document.getElementById('lms-login-route-label');
+  var catWrap = document.getElementById('lms-ecsa-cat-wrap');
   if(irBtn) irBtn.className = 'lms-route-pill' + (route === 'ir' ? ' lms-route-active' : '');
   if(ecsaBtn) ecsaBtn.className = 'lms-route-pill' + (route === 'ecsa' ? ' lms-route-active' : '');
-  if(lbl) lbl.textContent = route === 'ecsa' ? 'ECSA Companion — Professional Registration' : 'Installation Rules Companion';
+  if(lbl) lbl.textContent = route === 'ecsa' ? 'ECSA Companion — Pr Techni (Candidate Engineering Technician)' : 'Installation Rules Companion';
+  if(catWrap) catWrap.style.display = (route === 'ecsa') ? 'block' : 'none';
 }
 
 function lmsSetCompanion(type){
