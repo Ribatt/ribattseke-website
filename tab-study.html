@@ -7317,8 +7317,8 @@ function lmsAdminSignin(){
     if(home){home.style.display='block';home.classList.add('active');}
     try{localStorage.removeItem('biz_hub_active');}catch(e){}
   }
-  setTimeout(_hubResetToHome,50);
-  setTimeout(_hubResetToHome,500); /* second pass after lmsOpenAdmin() finishes */
+  setTimeout(_hubResetToHome,1);
+  setTimeout(_hubResetToHome,200); /* second pass after lmsOpenAdmin() finishes */
   /* Populate admin identity in header */
   var emailLabel=document.getElementById('lms-admin-email-label');
   if(emailLabel) emailLabel.textContent='Signed in as '+_adminEmail;

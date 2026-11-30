@@ -287,7 +287,7 @@ function lmsOpenAdmin(){
       else if(hid==='hub-grp'&&typeof grpKeyRender==='function')grpKeyRender();
       else if(hid==='hub-ppapers'&&typeof ppRender==='function')ppRender();
     }
-  }, 80);
+  }, 1);
   /* Render group keys + past papers only if their panels are currently active */
   setTimeout(function(){
     var active=document.querySelector('#lms-admin .hub-section.active');
@@ -295,7 +295,7 @@ function lmsOpenAdmin(){
     var hid=active.id;
     if(hid==='hub-grp'&&typeof grpKeyRender==='function') grpKeyRender();
     if(hid==='hub-ppapers'&&typeof ppRender==='function') ppRender();
-  }, 300);
+  }, 50);
 
   // Collect issued keys from localStorage (new Tseke- format)
   var el=function(id){return document.getElementById(id);};
