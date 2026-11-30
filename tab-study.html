@@ -9064,7 +9064,7 @@ function _buildTrackDash(prog){
         var row=document.createElement('div');
         row.className='lms-mod-row'+(rec.passed?' done':'');
         row.innerHTML='<div>'
-          +'<div class="lms-mod-title" style="color:'+track.color+';">Track '+track.num+' · Topic '+(ti+1)+rlHtml+'</div>'
+          +'<div class="lms-mod-title" style="color:'+track.color+';">Track '+tDisplayNum(track)+' · Topic '+(ti+1)+rlHtml+'</div>'
           +'<div class="lms-mod-sub">'+esc(title)+'</div>'
           +ytHtml
           +'</div>'
@@ -9276,7 +9276,7 @@ function _buildP2TrackDash(){
       var row=document.createElement('div');
       row.className='lms-mod-row'+(rec.passed?' done':'');
       row.innerHTML='<div>'
-        +'<div class="lms-mod-title" style="color:'+color+';">Track '+track.num+' · Topic '+(ti+1)+rlHtml+'</div>'
+        +'<div class="lms-mod-title" style="color:'+color+';">Track '+tDisplayNum(track)+' · Topic '+(ti+1)+rlHtml+'</div>'
         +'<div class="lms-mod-sub">'+esc(title)+'</div>'
         +ytHtml
         +'</div>'
@@ -9693,7 +9693,8 @@ function _lmsUpdateTimer(){
 
 var _lmsQuizTrackLabel=null;
 function lmsStartQuizTrack(paper,sessIdx,trackNum,topicNum){
-  _lmsQuizTrackLabel='Book '+(trackNum>16?trackNum-16:trackNum)+' · Topic '+topicNum;
+  var _qt=LMS_TRACKS.find(function(x){return x.num===trackNum;})||{num:trackNum,exam_paper:'P1'};
+  _lmsQuizTrackLabel='Book '+tDisplayNum(_qt)+' · Topic '+topicNum;
   window.scrollTo({top:0,behavior:'smooth'});
   lmsStartQuiz(paper,sessIdx);
 }
