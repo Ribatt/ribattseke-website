@@ -1,0 +1,22 @@
+{
+  "_schema": "ribattseke-dev-queue-v1",
+  "_description": "Plain-language admin dev checklist. Add items here; Claude reads pending items and applies targeted edits to the codebase, then marks them applied.",
+  "_fields": {
+    "id": "Unique string ID, e.g. DQ-001",
+    "target": "Exact Track number, SANS/OHS standard reference, or file section (e.g. 'Track 7 P1', 'SANS 10142-1 Section 3', 'tab-study.html appearances[]')",
+    "plainInstruction": "What you want changed, in plain language. No code required.",
+    "sourceRef": "Exam paper, trimester, memo reference, or Drive file name, if applicable (e.g. 'EIR Nov 2015 P1 Q4 MEMO')",
+    "status": "pending | applied | needs_review",
+    "notes": "What was updated, or why flagged needs_review. Claude fills this in after applying."
+  },
+  "queue": [
+    {
+      "id": "DQ-EXAMPLE",
+      "target": "Track 7 P1 (SANS 10142-1 Section 3 — Definitions)",
+      "plainInstruction": "EXAMPLE ONLY — delete this entry before adding real items. Add a second appearances[] entry from the 2015 November Paper 1, Question 4 on the definition of 'earth leakage protection'.",
+      "sourceRef": "EIR Nov 2015 P1 Q4 MEMO",
+      "status": "needs_review",
+      "notes": "Example entry — no source data attached. Replace with a real item."
+    }
+  ]
+}

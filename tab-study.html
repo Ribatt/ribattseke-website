@@ -2290,6 +2290,7 @@
             <button class="hub-acc-hdr" onclick="hubAccToggle('hnacc-design')"><span>&#128296; DESIGN &amp; IT</span><span class="hub-acc-arrow">&#9660;</span></button>
             <div class="hub-acc-body">
               <button class="hub-nav-btn" onclick="hubShow('hub-ithub',this)">&#128295; IT Dev Hub</button>
+              <button class="hub-nav-btn" onclick="hubShow('hub-devqueue',this);devQueueInit()">&#128221; Dev Queue</button>
             </div>
           </div>
           <!-- COMPLIANCE -->
@@ -3071,6 +3072,41 @@
         </div>
 
         <!-- ===== HUB: IT DEVELOPER HUB ===== -->
+        <!-- ═══ DEV QUEUE PANEL ═══════════════════════════════════════════ -->
+        <div id="hub-devqueue" class="hub-section" style="display:none;">
+          <button class="hub-sec-back" onclick="hubClose()">&#8592; Back to Admin Menu</button>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+            <span style="font-size:22px;">&#128221;</span>
+            <div>
+              <h3 style="font-size:15px;font-weight:800;margin:0;">Admin Dev Queue</h3>
+              <p style="font-size:11.5px;color:var(--fg3);margin:0;">Plain-language change requests &rarr; Claude reads and applies. Source: <code>admin/dev-queue.json</code></p>
+            </div>
+          </div>
+          <!-- Status summary chips -->
+          <div id="dq-summary" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;"></div>
+          <!-- Items list -->
+          <div id="dq-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+          <!-- Empty state -->
+          <div id="dq-empty" style="display:none;text-align:center;padding:32px 16px;color:var(--fg3);font-size:13px;">No items in the queue yet. Add entries to <code>admin/dev-queue.json</code> and push.</div>
+          <!-- How-to -->
+          <details style="margin-top:18px;border:1px solid var(--border);border-radius:8px;padding:0;">
+            <summary style="padding:10px 14px;font-size:12px;font-weight:700;cursor:pointer;color:var(--fg2);">How to add a plain-language item</summary>
+            <div style="padding:4px 14px 14px;font-size:12px;color:var(--fg3);line-height:1.7;">
+              <p style="margin:8px 0 4px;">Open <strong>admin/dev-queue.json</strong> in the repo and add an object to the <code>queue</code> array:</p>
+              <pre style="background:var(--bg-alt);border-radius:6px;padding:10px;font-size:11px;overflow-x:auto;">{
+  "id": "DQ-002",
+  "target": "Track 7 P1 appearances[]",
+  "plainInstruction": "Add the 2015 Nov P1 Q4 entry about the definition of earth leakage protection.",
+  "sourceRef": "EIR Nov 2015 P1 Q4 MEMO",
+  "status": "pending",
+  "notes": ""
+}</pre>
+              <p style="margin:8px 0 0;">Then tell Claude: <em>"Run pending items from the Dev Queue."</em></p>
+            </div>
+          </details>
+        </div>
+        <!-- ════════════════════════════════════════════════════════════════ -->
+
         <div id="hub-ithub" class="hub-section">
         <button class="hub-sec-back" onclick="hubClose()">&#8592; Back to Admin Menu</button>
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px;">
@@ -6330,6 +6366,7 @@ if(typeof hubShow==='undefined'){
         else if(id==='hub-certs')certsRefresh();
         else if(id==='hub-tickets')ticketsRefresh();
         else if(id==='hub-facilitator'&&typeof _facilRenderSessionList==='function')_facilRenderSessionList();
+        else if(id==='hub-devqueue'&&typeof devQueueInit==='function')devQueueInit();
       }catch(err){}
     },30);
   };
@@ -6968,6 +7005,60 @@ function lmsSignin(){
   }
 }
 
+
+/* ── Dev Queue Panel ─────────────────────────────────────────────────────── */
+window.devQueueInit = function(){
+  var listEl  = document.getElementById('dq-list');
+  var summEl  = document.getElementById('dq-summary');
+  var emptyEl = document.getElementById('dq-empty');
+  if(!listEl) return;
+  listEl.innerHTML = '';
+  summEl.innerHTML = '';
+
+  fetch('/admin/dev-queue.json?v='+Date.now())
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      var items = data.queue || [];
+      if(!items.length){ emptyEl.style.display='block'; return; }
+      emptyEl.style.display='none';
+
+      var counts = {pending:0, applied:0, needs_review:0};
+      items.forEach(function(it){ if(counts[it.status]!==undefined) counts[it.status]++; });
+
+      var chipCfg = [
+        {key:'pending',    label:'Pending',      bg:'#1E8540', fg:'#fff'},
+        {key:'applied',    label:'Applied',      bg:'#2a5ba8', fg:'#fff'},
+        {key:'needs_review',label:'Needs Review',bg:'#b45309', fg:'#fff'}
+      ];
+      chipCfg.forEach(function(c){
+        if(!counts[c.key]) return;
+        var chip=document.createElement('span');
+        chip.style.cssText='display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;background:'+c.bg+';color:'+c.fg+';';
+        chip.textContent=counts[c.key]+' '+c.label;
+        summEl.appendChild(chip);
+      });
+
+      var statusColor={pending:'#1E8540', applied:'#2a5ba8', needs_review:'#b45309'};
+      items.forEach(function(item){
+        var card=document.createElement('div');
+        card.style.cssText='border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;background:var(--bg-alt);';
+        var sc=statusColor[item.status]||'#888';
+        card.innerHTML=
+          '<div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:6px;">'
+            +'<span style="font-family:monospace;font-size:11px;font-weight:700;color:var(--fg3);min-width:62px;">'+esc(item.id||'—')+'</span>'
+            +'<span style="flex:1;font-size:13px;font-weight:700;color:var(--fg);">'+esc(item.target||'')+'</span>'
+            +'<span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:12px;background:'+sc+'22;color:'+sc+';border:1px solid '+sc+'55;white-space:nowrap;">'+esc(item.status||'')+'</span>'
+          +'</div>'
+          +'<div style="font-size:12.5px;color:var(--fg2);margin-bottom:6px;line-height:1.5;">'+esc(item.plainInstruction||'')+'</div>'
+          +(item.sourceRef?'<div style="font-size:11px;color:var(--fg3);">&#128214; Source: '+esc(item.sourceRef)+'</div>':'')
+          +(item.notes?'<div style="font-size:11px;color:var(--fg3);margin-top:4px;border-top:1px solid var(--border);padding-top:4px;">&#128221; '+esc(item.notes)+'</div>':'');
+        listEl.appendChild(card);
+      });
+    })
+    .catch(function(){
+      listEl.innerHTML='<div style="color:#b45309;font-size:13px;padding:16px;">Could not load admin/dev-queue.json. Check the file exists and is valid JSON.</div>';
+    });
+};
 
 /* ── Business Hub / Admin Gate ── */
 /* Exposed so index.html navOpenAdmin() -> lmsAdminEntry() chain works via logo click */
