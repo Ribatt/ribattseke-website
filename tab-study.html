@@ -13,84 +13,88 @@
       <div id="lms-login" class="lms-view active">
         <div class="lms-login-shell">
 
-          <!-- Logo + name -->
-          <div style="text-align:center;padding:22px 0 18px;">
-            <div style="width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;">
-              <svg width="28" height="28" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><circle cx="30" cy="30" r="30" fill="none"/><text x="30" y="23" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#fff" letter-spacing="1">RT</text><line x1="14" y1="28" x2="46" y2="28" stroke="rgba(255,255,255,0.6)" stroke-width="1.2"/><text x="30" y="40" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="400" fill="rgba(255,255,255,0.85)" letter-spacing="2">TSEKE</text></svg>
+          <!-- Portal header band -->
+          <div class="lms-portal-band">
+            <div class="lms-portal-logo">
+              <svg width="30" height="30" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><text x="30" y="23" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#fff" letter-spacing="1">RT</text><line x1="14" y1="28" x2="46" y2="28" stroke="rgba(255,255,255,0.6)" stroke-width="1.2"/><text x="30" y="40" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="400" fill="rgba(255,255,255,0.85)" letter-spacing="2">TSEKE</text></svg>
             </div>
-            <div style="font-size:17px;font-weight:800;color:#fff;letter-spacing:-.01em;">Riba T Tseke</div>
-            <div style="font-size:11px;color:rgba(255,255,255,.65);letter-spacing:.05em;text-transform:uppercase;margin-top:2px;">Learning Companion</div>
+            <div class="lms-portal-name">Riba T Tseke</div>
+            <div class="lms-portal-sub">Learning Companion Portal</div>
           </div>
 
-          <!-- Form card -->
-          <div class="lms-card lms-login-card">
+          <!-- White card body -->
+          <div class="lms-portal-card">
 
-            <!-- Companion tab switcher (inside the card) -->
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;border:1.5px solid var(--border);border-radius:9px;overflow:hidden;margin-bottom:18px;">
+            <!-- Companion selector -->
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;border:1.5px solid #d1d5db;border-radius:8px;overflow:hidden;margin-bottom:20px;">
               <button id="lms-route-ir" onclick="lmsSetLoginRoute('ir')"
-                style="padding:9px 6px;border:none;cursor:pointer;font-size:11.5px;font-weight:700;background:var(--amb);color:#fff;transition:background .15s;">
+                style="padding:10px 6px;border:none;cursor:pointer;font-size:12px;font-weight:700;background:#1E8540;color:#fff;transition:background .15s,color .15s;">
                 Installation Rules
               </button>
               <button id="lms-route-ecsa" onclick="lmsSetLoginRoute('ecsa')"
-                style="padding:9px 6px;border:none;cursor:pointer;font-size:11.5px;font-weight:600;background:var(--bg-alt);color:var(--fg2);transition:background .15s;border-left:1px solid var(--border);">
+                style="padding:10px 6px;border:none;cursor:pointer;font-size:12px;font-weight:600;background:#f3f4f6;color:#6b7280;transition:background .15s,color .15s;border-left:1.5px solid #d1d5db;">
                 ECSA Companion
               </button>
             </div>
 
             <!-- ECSA category — hidden unless ECSA selected -->
-            <div id="lms-ecsa-cat-wrap" style="display:none;margin-bottom:14px;">
+            <div id="lms-ecsa-cat-wrap" style="display:none;margin-bottom:16px;">
               <label class="lms-label">Your ECSA Registration Category</label>
-              <select id="lms-ecsa-cat-sel" class="lms-input" style="color:var(--fg);">
+              <select id="lms-ecsa-cat-sel" class="lms-input">
                 <option value="pr_techni">Pr Techni — Candidate Engineering Technician</option>
                 <option value="pr_tech" disabled>Pr Tech — Candidate Technologist (Coming soon)</option>
                 <option value="pr_eng" disabled>Pr Eng — Candidate Professional Engineer (Coming soon)</option>
                 <option value="cert_eng" disabled>Certificated Engineer (Coming soon)</option>
               </select>
-              <div style="font-size:11px;color:var(--fg3);margin-top:5px;">We currently mentor Pr Techni candidates only. Other categories open in a future phase.</div>
+              <div style="font-size:11.5px;color:#6b7280;margin-top:6px;">We currently mentor Pr Techni candidates. Other categories open in a future phase.</div>
             </div>
 
             <label class="lms-label">Student number, email or username</label>
             <input class="lms-input" id="lms-login-email" type="text" placeholder="e.g. john123 or your@email.com" autocomplete="username" autocapitalize="none">
 
-            <label class="lms-label" style="margin-top:12px;">Password / PIN</label>
+            <label class="lms-label">Password / PIN</label>
             <div style="position:relative;">
-              <input class="lms-input" id="lms-login-pw" type="password" placeholder="Your PIN or password" autocomplete="current-password" style="padding-right:42px;">
-              <button type="button" onclick="(function(btn){var i=document.getElementById('lms-login-pw');i.type=i.type==='password'?'text':'password';btn.textContent=i.type==='password'?'👁':'🙈';}).call(this)" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:16px;padding:4px;line-height:1;">👁</button>
+              <input class="lms-input" id="lms-login-pw" type="password" placeholder="Your PIN or password" autocomplete="current-password" style="padding-right:46px;">
+              <button type="button" onclick="(function(btn){var i=document.getElementById('lms-login-pw');i.type=i.type==='password'?'text':'password';btn.textContent=i.type==='password'?'👁':'🙈';}).call(this)" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:17px;padding:4px;line-height:1;color:#6b7280;">👁</button>
             </div>
 
-            <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--fg3);margin:10px 0 4px;cursor:pointer;">
-              <input type="checkbox" id="lms-login-remember" style="width:14px;height:14px;cursor:pointer;accent-color:var(--amb);" onchange="(function(c){try{localStorage.setItem('lms4__remember_email',c.checked?'1':'0');}catch(e){}})(this)">
-              Keep me signed in
+            <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#6b7280;margin:12px 0 4px;cursor:pointer;">
+              <input type="checkbox" id="lms-login-remember" style="width:15px;height:15px;cursor:pointer;accent-color:#1E8540;" onchange="(function(c){try{localStorage.setItem('lms4__remember_email',c.checked?'1':'0');}catch(e){}})(this)">
+              Keep me signed in on this device
             </label>
 
             <div class="lms-err" id="lms-login-main-err"></div>
-            <button type="button" class="lms-btn" style="margin-top:14px;" onclick="lmsDoEmailLogin()">Sign In</button>
+            <button type="button" class="lms-btn" onclick="lmsDoEmailLogin()">Sign In</button>
 
-            <div style="margin:14px 0 10px;display:flex;align-items:center;gap:8px;">
-              <span style="flex:1;border-top:1px solid var(--border);"></span>
-              <span style="font-size:10.5px;color:var(--fg3);white-space:nowrap;">new here?</span>
-              <span style="flex:1;border-top:1px solid var(--border);"></span>
+            <div style="margin:18px 0 14px;display:flex;align-items:center;gap:10px;">
+              <span style="flex:1;height:1px;background:#e5e7eb;"></span>
+              <span style="font-size:12px;color:#9ca3af;white-space:nowrap;">New to the portal?</span>
+              <span style="flex:1;height:1px;background:#e5e7eb;"></span>
             </div>
             <button class="lms-btn-sec" onclick="lmsShowView('lms-signup')">Create account</button>
-            <div style="display:flex;justify-content:space-between;margin-top:10px;">
-              <button onclick="lmsShowView('lms-signin')" style="background:none;border:none;font-size:11.5px;color:var(--fg3);cursor:pointer;text-decoration:underline;padding:0;">Sign in with access key</button>
-              <button onclick="lmsShowView('lms-paywall')" style="background:none;border:none;font-size:11.5px;color:var(--amb);cursor:pointer;text-decoration:underline;padding:0;">Get an access key</button>
+            <div style="display:flex;justify-content:space-between;margin-top:14px;">
+              <button onclick="lmsShowView('lms-signin')" style="background:none;border:none;font-size:12px;color:#6b7280;cursor:pointer;text-decoration:underline;padding:0;">Sign in with access key</button>
+              <button onclick="lmsShowView('lms-paywall')" style="background:none;border:none;font-size:12px;color:#1E8540;cursor:pointer;font-weight:600;padding:0;">Get an access key</button>
             </div>
           </div>
 
           <!-- Footer -->
-          <div style="text-align:center;padding:14px 0 4px;font-size:10.5px;color:rgba(255,255,255,.45);">ribattseke.co.za &nbsp;·&nbsp; <span onclick="lmsShowView('lms-admin-login')" style="cursor:pointer;">&#128274;</span></div>
+          <div style="text-align:center;padding:14px 0 4px;font-size:10.5px;color:rgba(255,255,255,.4);">ribattseke.co.za &nbsp;·&nbsp; <span onclick="lmsShowView('lms-admin-login')" style="cursor:pointer;">&#128274;</span></div>
         </div>
       </div>
 
       <!-- SIGN UP VIEW — simplified, essential fields only -->
       <div id="lms-signup" class="lms-view">
         <div class="lms-login-shell">
-          <div style="text-align:center;padding:20px 0 14px;">
-            <div style="font-size:16px;font-weight:800;color:#fff;">Create your account</div>
-            <div style="font-size:11.5px;color:rgba(255,255,255,.65);margin-top:3px;">Tseke sends your access key via WhatsApp once confirmed</div>
+          <!-- Portal header band -->
+          <div class="lms-portal-band">
+            <div class="lms-portal-logo">
+              <svg width="30" height="30" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><text x="30" y="23" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#fff" letter-spacing="1">RT</text><line x1="14" y1="28" x2="46" y2="28" stroke="rgba(255,255,255,0.6)" stroke-width="1.2"/><text x="30" y="40" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="400" fill="rgba(255,255,255,0.85)" letter-spacing="2">TSEKE</text></svg>
+            </div>
+            <div class="lms-portal-name">Create Your Account</div>
+            <div class="lms-portal-sub">Tseke sends your access key via WhatsApp once confirmed</div>
           </div>
-          <div class="lms-card">
+          <div class="lms-portal-card">
 
             <!-- Name row -->
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
@@ -154,32 +158,47 @@
         </div>
       </div>
 
-      <!-- SIGN IN VIEW -->
+      <!-- SIGN IN VIEW (access key route) -->
       <div id="lms-signin" class="lms-view">
-        <div class="lms-card">
-          <h3>Sign in</h3>
-          <label class="lms-label">Email / Username</label>
-          <input class="lms-input" id="lms-u" type="text" placeholder="Your email or username" autocomplete="username" autocapitalize="none">
-          <label class="lms-label" style="margin-top:10px;">PIN <span style="font-size:11px;color:var(--muted,#888);font-weight:normal;">(numeric — not your RTT key)</span></label>
-          <div style="position:relative;">
-            <input class="lms-input" id="lms-p" type="password" placeholder="Numeric PIN you chose at sign-up" autocomplete="current-password" style="padding-right:42px;">
-            <button type="button" onclick="(function(btn){var i=document.getElementById('lms-p');if(!i)return;i.type=i.type==='password'?'text':'password';btn.textContent=i.type==='password'?'👁':'🙈';}).call(this)" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:16px;padding:4px;line-height:1;">👁</button>
+        <div class="lms-login-shell">
+          <div class="lms-portal-band">
+            <div class="lms-portal-logo">
+              <svg width="30" height="30" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><text x="30" y="23" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#fff" letter-spacing="1">RT</text><line x1="14" y1="28" x2="46" y2="28" stroke="rgba(255,255,255,0.6)" stroke-width="1.2"/><text x="30" y="40" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="400" fill="rgba(255,255,255,0.85)" letter-spacing="2">TSEKE</text></svg>
+            </div>
+            <div class="lms-portal-name">Sign In</div>
+            <div class="lms-portal-sub">Username / PIN or Access Key</div>
           </div>
-          <div class="lms-err" id="lms-login-err"></div>
-          <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--fg2);margin:8px 0 10px;cursor:pointer;">
-            <input type="checkbox" id="lms-remember" style="width:15px;height:15px;cursor:pointer;" onchange="(function(c){try{localStorage.setItem('lms4__remember',c.checked?'1':'0');}catch(e){}})(this)">
-            Remember me on this device
-          </label>
-          <button type="button" class="lms-btn" onclick="lmsSignin()">Sign In</button>
-          <button type="button" class="lms-btn-sec" onclick="lmsShowView('lms-forgot')">Forgot PIN / Reset account</button>
-          <div style="margin:14px 0 10px;display:flex;align-items:center;gap:8px;"><span style="flex:1;border-top:1px solid var(--border);"></span><span style="font-size:11px;color:var(--fg3);white-space:nowrap;">or sign in with your Access Key</span><span style="flex:1;border-top:1px solid var(--border);"></span></div>
-          <label class="lms-label">Your first name</label>
-          <input class="lms-input" id="lms-key-name" type="text" placeholder="e.g. Khanyisile" autocomplete="given-name" autocapitalize="words" style="margin-bottom:8px;">
-          <label class="lms-label" style="margin-top:0;">Access Key</label>
-          <input class="lms-input" id="lms-key-input" type="text" placeholder="Enter your Access Key" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.04em;" oninput="this.value=this.value.toUpperCase()">
-          <div class="lms-err" id="lms-key-err"></div>
-          <button type="button" class="lms-btn-sec" onclick="lmsSigninByKey()" style="font-weight:700;">Sign in with Access Key</button>
-          <button type="button" class="lms-btn-sec" onclick="lmsShowView('lms-login')">Back</button>
+          <div class="lms-portal-card">
+            <label class="lms-label">Email / Username</label>
+            <input class="lms-input" id="lms-u" type="text" placeholder="Your email or username" autocomplete="username" autocapitalize="none">
+            <label class="lms-label">PIN <span style="font-size:12px;color:#9ca3af;font-weight:400;">(numeric — not your RTT key)</span></label>
+            <div style="position:relative;">
+              <input class="lms-input" id="lms-p" type="password" placeholder="Numeric PIN you chose at sign-up" autocomplete="current-password" style="padding-right:46px;">
+              <button type="button" onclick="(function(btn){var i=document.getElementById('lms-p');if(!i)return;i.type=i.type==='password'?'text':'password';btn.textContent=i.type==='password'?'👁':'🙈';}).call(this)" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:17px;padding:4px;line-height:1;color:#6b7280;">👁</button>
+            </div>
+            <div class="lms-err" id="lms-login-err"></div>
+            <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#6b7280;margin:10px 0 4px;cursor:pointer;">
+              <input type="checkbox" id="lms-remember" style="width:15px;height:15px;cursor:pointer;accent-color:#1E8540;" onchange="(function(c){try{localStorage.setItem('lms4__remember',c.checked?'1':'0');}catch(e){}})(this)">
+              Remember me on this device
+            </label>
+            <button type="button" class="lms-btn" onclick="lmsSignin()">Sign In</button>
+            <button type="button" class="lms-btn-sec" onclick="lmsShowView('lms-forgot')">Forgot PIN / Reset account</button>
+
+            <div style="margin:18px 0 14px;display:flex;align-items:center;gap:10px;">
+              <span style="flex:1;height:1px;background:#e5e7eb;"></span>
+              <span style="font-size:12px;color:#9ca3af;white-space:nowrap;">or use your Access Key</span>
+              <span style="flex:1;height:1px;background:#e5e7eb;"></span>
+            </div>
+
+            <label class="lms-label">Your first name</label>
+            <input class="lms-input" id="lms-key-name" type="text" placeholder="e.g. Khanyisile" autocomplete="given-name" autocapitalize="words">
+            <label class="lms-label">Access Key</label>
+            <input class="lms-input" id="lms-key-input" type="text" placeholder="Enter your Access Key" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.04em;" oninput="this.value=this.value.toUpperCase()">
+            <div class="lms-err" id="lms-key-err"></div>
+            <button type="button" class="lms-btn-sec" onclick="lmsSigninByKey()" style="font-weight:700;border-color:#1E8540;color:#1E8540;">Sign in with Access Key</button>
+            <button type="button" class="lms-btn-sec" onclick="lmsShowView('lms-login')">&#8592; Back to main sign in</button>
+          </div>
+          <div style="text-align:center;padding:14px 0 4px;font-size:10.5px;color:rgba(255,255,255,.4);">ribattseke.co.za</div>
         </div>
       </div>
 
@@ -6073,13 +6092,13 @@ function lmsSetLoginRoute(route){
   var catWrap = document.getElementById('lms-ecsa-cat-wrap');
   // Style the in-card tab buttons
   if(irBtn){
-    irBtn.style.background = (route === 'ir') ? 'var(--amb)' : 'var(--bg-alt)';
-    irBtn.style.color = (route === 'ir') ? '#fff' : 'var(--fg2)';
+    irBtn.style.background = (route === 'ir') ? '#1E8540' : '#f3f4f6';
+    irBtn.style.color = (route === 'ir') ? '#fff' : '#6b7280';
     irBtn.style.fontWeight = (route === 'ir') ? '700' : '600';
   }
   if(ecsaBtn){
-    ecsaBtn.style.background = (route === 'ecsa') ? 'var(--amb)' : 'var(--bg-alt)';
-    ecsaBtn.style.color = (route === 'ecsa') ? '#fff' : 'var(--fg2)';
+    ecsaBtn.style.background = (route === 'ecsa') ? '#1E8540' : '#f3f4f6';
+    ecsaBtn.style.color = (route === 'ecsa') ? '#fff' : '#6b7280';
     ecsaBtn.style.fontWeight = (route === 'ecsa') ? '700' : '600';
   }
   if(catWrap) catWrap.style.display = (route === 'ecsa') ? 'block' : 'none';
