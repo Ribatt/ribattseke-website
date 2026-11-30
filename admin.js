@@ -1008,12 +1008,18 @@ function hubAccOpenForSection(sectionId){
   if(acc&&!acc.classList.contains('hub-acc-open')) acc.classList.add('hub-acc-open');
 }
 function hubShow(id,btn){
-  document.querySelectorAll('.hub-section').forEach(function(s){ s.classList.remove('active'); s.style.display=''; });
+  /* Hide all hub sections */
+  document.querySelectorAll('.hub-section').forEach(function(s){ s.classList.remove('active'); s.style.display='none'; });
   document.querySelectorAll('.hub-nav-btn').forEach(function(b){ b.classList.remove('active'); });
+  /* Hide the sidebar nav and hub-home — full-width panel view */
+  var _nav=document.getElementById('hub-nav-v');
+  if(_nav) _nav.style.display='none';
+  var _home=document.getElementById('hub-home');
+  if(_home){ _home.style.display='none'; _home.classList.remove('active'); }
+  /* Show the target section */
   var sec=document.getElementById(id);
   if(sec){ sec.classList.add('active'); sec.style.display='block'; }
   if(btn) btn.classList.add('active');
-  hubAccOpenForSection(id);
   if(id==='hub-clients') clRender();
   if(id==='hub-quotes') qtRender();
   if(id==='hub-loi') loiRender();
@@ -1022,6 +1028,30 @@ function hubShow(id,btn){
   if(id==='hub-grp'&&typeof grpKeyRender==='function') grpKeyRender();
   if(id==='hub-ppapers'&&typeof ppRender==='function') ppRender();
 }
+/* hubClose: hide current panel, return to hub-home main menu */
+window.hubClose=function(){
+  document.querySelectorAll('.hub-section').forEach(function(s){ s.style.display='none'; s.classList.remove('active'); });
+  document.querySelectorAll('.hub-nav-btn').forEach(function(b){ b.classList.remove('active'); });
+  var _nav=document.getElementById('hub-nav-v');
+  if(_nav) _nav.style.display='none';
+  var _home=document.getElementById('hub-home');
+  if(_home){ _home.style.display='block'; _home.classList.add('active'); }
+  try{ localStorage.removeItem('biz_hub_active'); }catch(e){}
+};
+/* hubHomeOpen: open sidebar for one category then show first section */
+window.hubHomeOpen=function(accId,sectionIds){
+  var _nav=document.getElementById('hub-nav-v');
+  if(_nav) _nav.style.display='block';
+  var _home=document.getElementById('hub-home');
+  if(_home){ _home.style.display='none'; _home.classList.remove('active'); }
+  document.querySelectorAll('.hub-acc').forEach(function(a){ a.classList.remove('hub-acc-open'); });
+  var target=document.getElementById(accId);
+  if(target) target.classList.add('hub-acc-open');
+  if(sectionIds&&sectionIds.length>0){
+    var firstBtn=document.querySelector('#'+accId+' .hub-nav-btn');
+    hubShow(sectionIds[0],firstBtn);
+  }
+};
 
 /* ===========================================
    CLIENTS

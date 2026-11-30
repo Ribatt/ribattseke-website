@@ -2317,6 +2317,8 @@
             <button class="hub-acc-hdr" onclick="hubAccToggle('hnacc-training')"><span>&#127891; TRAINING</span><span class="hub-acc-arrow">&#9660;</span></button>
             <div class="hub-acc-body">
               <button class="hub-nav-btn" onclick="hubShow('hub-lms',this)">&#128273; LMS Keys</button>
+              <button class="hub-nav-btn" onclick="hubShow('hub-ppapers',this);ppRender()">&#128196; Exam Papers</button>
+              <button class="hub-nav-btn" onclick="hubShow('hub-grp',this);grpKeyRender()">&#128273; Group Keys</button>
               <button class="hub-nav-btn" onclick="hubShow('hub-testlab',this)">&#128300; Student Lab</button>
               <button class="hub-nav-btn" onclick="hubShow('hub-enquiries',this)">&#128172; Companion Logs</button>
               <button class="hub-nav-btn" onclick="hubShow('hub-poe',this)">&#128218; Portfolio</button>
@@ -2624,66 +2626,14 @@
             <div id="adm-new-key-out" style="margin-top:10px;font-size:13px;"></div>
           </div>
 
-          <!-- ── Group Key — Cohort Access ── -->
-          <div class="admin-tier-block" style="border-top:2px solid #2a7a4a;padding-top:16px;margin-top:8px;" id="adm-grp-block">
-            <div class="admin-tier-title" style="color:#2a7a4a;">&#128273; Group Key &mdash; Teaching Cohort</div>
-            <p style="font-size:12px;color:var(--fg3);margin:0 0 10px;">A single <strong>GRP-{code}</strong> key shared with the whole cohort. Grants full IR + ECSA access. Deactivate when the cohort period ends — existing students keep their access, only new activations are blocked.</p>
-            <div id="adm-grp-panel" style="margin-bottom:10px;"></div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;">
-              <div>
-                <label style="font-size:11px;font-weight:700;display:block;margin-bottom:3px;">Code (4-12 chars) *</label>
-                <input id="adm-grp-code" type="text" placeholder="e.g. NOV2611" class="biz-input" style="font-size:13px;width:130px;text-transform:uppercase;" maxlength="12">
-              </div>
-              <div>
-                <label style="font-size:11px;font-weight:700;display:block;margin-bottom:3px;">Label (optional)</label>
-                <input id="adm-grp-label" type="text" placeholder="e.g. Nov 2026 IR cohort" class="biz-input" style="font-size:13px;width:180px;">
-              </div>
-              <button class="lms-btn" style="font-size:12px;padding:8px 14px;" onclick="grpKeyCreate()">&#10133; Create Key</button>
+          <!-- ── Group Key & Past Papers — moved to dedicated panels; shortcuts here ── -->
+          <div class="admin-tier-block" style="border-top:2px solid #2a7a4a;padding-top:16px;margin-top:8px;">
+            <div class="admin-tier-title" style="color:#2a7a4a;">&#128273; Group Keys &amp; &#128196; Exam Papers</div>
+            <p style="font-size:12px;color:var(--fg3);margin:0 0 10px;">These sections now have dedicated panels in the sidebar under Training.</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="lms-btn" style="font-size:12px;padding:8px 14px;background:#2a7a4a;" onclick="hubShow('hub-grp',null);grpKeyRender()">&#128273; Manage Group Keys</button>
+              <button class="lms-btn" style="font-size:12px;padding:8px 14px;background:var(--amb);" onclick="hubShow('hub-ppapers',null);ppRender()">&#128196; Manage Exam Papers</button>
             </div>
-            <div id="adm-grp-out" style="margin-top:8px;font-size:13px;"></div>
-          </div>
-
-          <!-- ── Past Papers Admin ── -->
-          <div class="admin-tier-block" style="border-top:2px solid var(--amb);padding-top:16px;margin-top:8px;">
-            <div class="admin-tier-title">&#128218; Past Exam Papers</div>
-            <p style="font-size:12px;color:var(--fg3);margin:0 0 10px;">Add past DHET papers (T880 / T890) so students can view them under each level. Provide a direct PDF URL (Firebase Storage, Google Drive share link, etc.).</p>
-            <div id="adm-pp-list" style="margin-bottom:12px;"></div>
-            <div style="display:grid;gap:8px;max-width:460px;">
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                <div>
-                  <label style="font-size:11px;font-weight:700;display:block;margin-bottom:3px;">Paper *</label>
-                  <select id="adm-pp-paper" class="biz-input" style="font-size:13px;">
-                    <option value="p1">P1 &mdash; Code 11040412 (Installation Rules)</option>
-                    <option value="p2">P2 &mdash; Code 11040432 (Advanced)</option>
-                  </select>
-                </div>
-                <div>
-                  <label style="font-size:11px;font-weight:700;display:block;margin-bottom:3px;">Year *</label>
-                  <input id="adm-pp-year" type="number" value="2024" min="2015" max="2030" class="biz-input" style="font-size:13px;">
-                </div>
-              </div>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                <div>
-                  <label style="font-size:11px;font-weight:700;display:block;margin-bottom:3px;">Month *</label>
-                  <select id="adm-pp-month" class="biz-input" style="font-size:13px;">
-                    <option value="1">January</option><option value="2">February</option><option value="3">March</option>
-                    <option value="4">April</option><option value="5">May</option><option value="6">June</option>
-                    <option value="7">July</option><option value="8">August</option><option value="9">September</option>
-                    <option value="10">October</option><option value="11" selected>November</option><option value="12">December</option>
-                  </select>
-                </div>
-                <div>
-                  <label style="font-size:11px;font-weight:700;display:block;margin-bottom:3px;">Title (optional)</label>
-                  <input id="adm-pp-title" type="text" placeholder="e.g. T880 Nov 2024" class="biz-input" style="font-size:13px;">
-                </div>
-              </div>
-              <label style="font-size:11px;font-weight:700;">PDF URL (direct link) *</label>
-              <input id="adm-pp-url" type="url" placeholder="https://..." class="biz-input" style="font-size:13px;">
-              <label style="font-size:11px;font-weight:700;">Description (optional)</label>
-              <input id="adm-pp-desc" type="text" placeholder="e.g. Includes memo. Covers sections 1-7." class="biz-input" style="font-size:13px;">
-              <button class="lms-btn" style="font-size:13px;" onclick="ppAdd()">&#128229; Add Paper</button>
-            </div>
-            <div id="adm-pp-out" style="margin-top:8px;font-size:13px;"></div>
           </div>
 
           <!-- Legacy key pool section -->
@@ -3118,16 +3068,163 @@
           <div id="hub-tickets-body"></div>
         </div>
 
+        <!-- ===== HUB: EXAM PAPERS (standalone) ===== -->
+        <div id="hub-ppapers" class="hub-section" style="display:none;">
+          <button class="hub-sec-back" onclick="hubClose()">&#8592; Back to Admin Menu</button>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+            <span style="font-size:22px;">&#128196;</span>
+            <div>
+              <h3 style="font-size:15px;font-weight:800;margin:0;">Past Exam Papers</h3>
+              <p style="font-size:11.5px;color:var(--fg3);margin:0;">Add DHET past papers (T880 / T890) so students can access them under each level.</p>
+            </div>
+          </div>
+          <div id="adm-pp-list" style="margin-bottom:12px;"></div>
+          <div style="display:grid;gap:8px;max-width:460px;">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div>
+                <label style="font-size:11px;font-weight:700;display:block;margin-bottom:3px;">Paper *</label>
+                <select id="adm-pp-paper" class="biz-input" style="font-size:13px;">
+                  <option value="p1">P1 &mdash; Code 11040412 (Installation Rules)</option>
+                  <option value="p2">P2 &mdash; Code 11040432 (Advanced)</option>
+                </select>
+              </div>
+              <div>
+                <label style="font-size:11px;font-weight:700;display:block;margin-bottom:3px;">Year *</label>
+                <input id="adm-pp-year" type="number" value="2024" min="2015" max="2030" class="biz-input" style="font-size:13px;">
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div>
+                <label style="font-size:11px;font-weight:700;display:block;margin-bottom:3px;">Month *</label>
+                <select id="adm-pp-month" class="biz-input" style="font-size:13px;">
+                  <option value="1">January</option><option value="2">February</option><option value="3">March</option>
+                  <option value="4">April</option><option value="5">May</option><option value="6">June</option>
+                  <option value="7">July</option><option value="8">August</option><option value="9">September</option>
+                  <option value="10">October</option><option value="11" selected>November</option><option value="12">December</option>
+                </select>
+              </div>
+              <div>
+                <label style="font-size:11px;font-weight:700;display:block;margin-bottom:3px;">Title (optional)</label>
+                <input id="adm-pp-title" type="text" placeholder="e.g. T880 Nov 2024" class="biz-input" style="font-size:13px;">
+              </div>
+            </div>
+            <label style="font-size:11px;font-weight:700;">PDF URL (direct link) *</label>
+            <input id="adm-pp-url" type="url" placeholder="https://..." class="biz-input" style="font-size:13px;">
+            <label style="font-size:11px;font-weight:700;">Description (optional)</label>
+            <input id="adm-pp-desc" type="text" placeholder="e.g. Includes memo. Covers sections 1-7." class="biz-input" style="font-size:13px;">
+            <button class="lms-btn" style="font-size:13px;" onclick="ppAdd()">&#128229; Add Paper</button>
+          </div>
+          <div id="adm-pp-out" style="margin-top:8px;font-size:13px;"></div>
+        </div>
+        <!-- ===== END EXAM PAPERS ===== -->
+
+        <!-- ===== HUB: GROUP KEYS (standalone) ===== -->
+        <div id="hub-grp" class="hub-section" style="display:none;">
+          <button class="hub-sec-back" onclick="hubClose()">&#8592; Back to Admin Menu</button>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+            <span style="font-size:22px;">&#128273;</span>
+            <div>
+              <h3 style="font-size:15px;font-weight:800;margin:0;">Group Keys — Teaching Cohort</h3>
+              <p style="font-size:11.5px;color:var(--fg3);margin:0;">A single <strong>GRP-{code}</strong> key shared with the whole cohort. Grants full IR + ECSA access. Deactivate when cohort period ends.</p>
+            </div>
+          </div>
+          <div id="adm-grp-panel" style="margin-bottom:10px;"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px;">
+            <div>
+              <label style="font-size:11px;font-weight:700;display:block;margin-bottom:3px;">Code (4-12 chars) *</label>
+              <input id="adm-grp-code" type="text" placeholder="e.g. NOV2611" class="biz-input" style="font-size:13px;width:130px;text-transform:uppercase;" maxlength="12">
+            </div>
+            <div>
+              <label style="font-size:11px;font-weight:700;display:block;margin-bottom:3px;">Label (optional)</label>
+              <input id="adm-grp-label" type="text" placeholder="e.g. Nov 2026 IR cohort" class="biz-input" style="font-size:13px;width:180px;">
+            </div>
+            <button class="lms-btn" style="font-size:12px;padding:8px 14px;" onclick="grpKeyCreate()">&#10133; Create Key</button>
+          </div>
+          <div id="adm-grp-out" style="margin-top:8px;font-size:13px;"></div>
+        </div>
+        <!-- ===== END GROUP KEYS ===== -->
+
         <!-- ===== HUB: STUDENT TEST LAB ===== -->
         <div id="hub-testlab" class="hub-section">
         <button class="hub-sec-back" onclick="hubClose()">&#8592; Back to Admin Menu</button>
-          <h3 style="font-size:14px;font-weight:700;margin:0 0 6px;">&#128300; Student LMS Test Lab</h3>
-          <p style="font-size:12px;color:var(--fg3);margin:0 0 14px;">Enter a student email to inspect their exact LMS state from localStorage. Use this to verify what the system actually shows for them before saying it is working.</p>
-          <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;">
-            <input id="lab-email" type="email" placeholder="student@example.com" style="flex:1;min-width:200px;padding:8px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;background:var(--bg);color:var(--fg);">
-            <button class="lms-btn" style="font-size:12px;padding:8px 16px;background:var(--amb);" onclick="labInspect()">&#128269; Inspect</button>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+            <span style="font-size:22px;">&#128300;</span>
+            <div>
+              <h3 style="font-size:15px;font-weight:800;margin:0;">Student LMS Test Lab &amp; Site Map</h3>
+              <p style="font-size:11.5px;color:var(--fg3);margin:0;">Inspect student state · simulate sessions · map the full site structure</p>
+            </div>
           </div>
-          <div id="lab-result"></div>
+
+          <!-- STUDENT INSPECTOR -->
+          <div style="border:1.5px solid var(--border);border-radius:12px;padding:16px;margin-bottom:14px;">
+            <div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--amb);margin-bottom:10px;">&#128269; Student State Inspector</div>
+            <p style="font-size:12px;color:var(--fg3);margin:0 0 10px;">Enter a student email to inspect their exact LMS state from localStorage. Use this to verify what the system actually shows for them before saying it is working.</p>
+            <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+              <input id="lab-email" type="email" placeholder="student@example.com" style="flex:1;min-width:200px;padding:8px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;background:var(--bg);color:var(--fg);">
+              <button class="lms-btn" style="font-size:12px;padding:8px 16px;background:var(--amb);" onclick="labInspect()">&#128269; Inspect</button>
+            </div>
+            <div id="lab-result"></div>
+          </div>
+
+          <!-- SITE STRUCTURE MAP -->
+          <div style="border:1.5px solid var(--border);border-radius:12px;padding:16px;margin-bottom:14px;">
+            <div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:#2a5ba8;margin-bottom:12px;">&#127760; Website Structure &amp; Testing Map</div>
+            <div style="font-size:12px;line-height:1.9;color:var(--fg2);">
+              <div style="font-weight:700;color:var(--fg);margin-bottom:4px;">&#128196; Core Pages (Cloudflare Pages)</div>
+              <div style="padding-left:14px;">
+                <div>&#9679; <code>index.html</code> — Main SPA shell · loads tab-study.html + admin.js lazily</div>
+                <div>&#9679; <code>tab-study.html</code> — Full LMS SPA (injected via innerHTML) · 3 300+ lines</div>
+                <div>&#9679; <code>admin.js</code> — Admin-only JS · 7 300+ lines · loaded only after PIN auth</div>
+                <div>&#9679; <code>index.html</code> hub CSS — All `.hub-*` styles live in index.html head</div>
+              </div>
+              <div style="font-weight:700;color:var(--fg);margin:10px 0 4px;">&#127891; LMS Views (inside tab-study.html)</div>
+              <div style="padding-left:14px;">
+                <div>&#9679; <strong>Level 1</strong> (eb00) — IR Companion · Section 1–7 + quiz · Tracks 1–N per section</div>
+                <div>&#9679; <strong>Level 2</strong> (eb01) — ECSA Companion · Advanced topics · Tracks 1–N</div>
+                <div>&#9679; <strong>Level 3 P1</strong> (eb02) — DHET Code 11040412 · Tracks start at 1 per section</div>
+                <div>&#9679; <strong>Level 4 P2</strong> (eb03) — DHET Code 11040432 · Tracks start at 1 per section</div>
+                <div>&#9679; <strong>Level 5</strong> (eb04) — Advanced professional · COC / Fault-finding</div>
+                <div>&#9679; <strong>Quiz Engine</strong> — Per-level quizzes with Firestore attempt sync</div>
+                <div>&#9679; <strong>Exam Predictor</strong> — P1/P2 section-weight model</div>
+                <div>&#9679; <strong>Past Papers</strong> — DHET T880/T890 PDF viewer per level</div>
+              </div>
+              <div style="font-weight:700;color:var(--fg);margin:10px 0 4px;">&#127968; Admin Hub Panels</div>
+              <div style="padding-left:14px;">
+                <div>&#9679; LMS Keys (hub-lms) · Exam Papers (hub-ppapers) · Group Keys (hub-grp)</div>
+                <div>&#9679; Question Bank (hub-qbank) · Attempt History (hub-attempts)</div>
+                <div>&#9679; Exam Predictor (hub-predictor) · Content Editor (hub-content)</div>
+                <div>&#9679; Student Lab (hub-testlab) · IT Dev Hub (hub-ithub) · Dev Queue (hub-devqueue)</div>
+                <div>&#9679; Clients · Quotes · LOI · Agreements · Invoices · Sales (CRM)</div>
+                <div>&#9679; HR/Payroll · Mentoring · Support Tickets · Portfolio · SOPs</div>
+                <div>&#9679; Job Cards · Projects · H&amp;S · Test Records · CoC Register</div>
+              </div>
+              <div style="font-weight:700;color:var(--fg);margin:10px 0 4px;">&#9729;&#65039; Cloud / Backend</div>
+              <div style="padding-left:14px;">
+                <div>&#9679; <strong>Firestore</strong> — Group keys · Past papers · Quiz attempts · Question bank</div>
+                <div>&#9679; <strong>localStorage</strong> — Student progress (lms4_ prefix) · Biz data (biz_ prefix)</div>
+                <div>&#9679; <strong>Cloudflare Pages</strong> — Static hosting from github.com/Ribatt/ribattseke-website</div>
+                <div>&#9679; <strong>Google Drive</strong> — Admin data backups / data hygiene exports</div>
+              </div>
+              <div style="font-weight:700;color:var(--fg);margin:10px 0 4px;">&#128273; Access Control</div>
+              <div style="padding-left:14px;">
+                <div>&#9679; LMS access: RTT-{I1}{I2}-{P}{YY}-IR / -EC keys</div>
+                <div>&#9679; Group access: GRP-{code} cohort keys (Firestore-backed)</div>
+                <div>&#9679; Admin: PIN 20171125 · Emails: ribattseke@gmail.com / ribatt3@gmail.com</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- QUICK TEST ACTIONS -->
+          <div style="border:1.5px solid var(--border);border-radius:12px;padding:16px;">
+            <div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:#c8360c;margin-bottom:12px;">&#9881;&#65039; Quick Test Actions</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button class="lms-btn" style="font-size:12px;padding:8px 14px;background:var(--amb);" onclick="hubShow('hub-ithub',null)">&#128295; Open IT Dev Hub</button>
+              <button class="lms-btn" style="font-size:12px;padding:8px 14px;background:#2a5ba8;" onclick="hubShow('hub-qbank',null);qbankInit()">&#128218; Open Question Bank</button>
+              <button class="lms-btn" style="font-size:12px;padding:8px 14px;background:#2a7a4a;" onclick="hubShow('hub-ppapers',null);ppRender()">&#128196; Open Exam Papers</button>
+              <button class="lms-btn" style="font-size:12px;padding:8px 14px;background:#555;" onclick="hubShow('hub-attempts',null)">&#128202; Open Attempt History</button>
+              <button class="lms-btn" style="font-size:12px;padding:8px 14px;background:#7b3fa5;" onclick="hubShow('hub-devqueue',null);devQueueInit()">&#128221; Open Dev Queue</button>
+            </div>
+          </div>
         </div>
 
         <!-- ===== HUB: IT DEVELOPER HUB ===== -->
