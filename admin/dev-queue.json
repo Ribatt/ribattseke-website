@@ -1,22 +1,46 @@
 {
-  "_schema": "ribattseke-dev-queue-v1",
-  "_description": "Plain-language admin dev checklist. Add items here; Claude reads pending items and applies targeted edits to the codebase, then marks them applied.",
-  "_fields": {
-    "id": "Unique string ID, e.g. DQ-001",
-    "target": "Exact Track number, SANS/OHS standard reference, or file section (e.g. 'Track 7 P1', 'SANS 10142-1 Section 3', 'tab-study.html appearances[]')",
-    "plainInstruction": "What you want changed, in plain language. No code required.",
-    "sourceRef": "Exam paper, trimester, memo reference, or Drive file name, if applicable (e.g. 'EIR Nov 2015 P1 Q4 MEMO')",
-    "status": "pending | applied | needs_review",
-    "notes": "What was updated, or why flagged needs_review. Claude fills this in after applying."
-  },
-  "queue": [
+  "version": "1.0",
+  "strictNamingRule": "Always preserve exact SANS 10142-1, SANS 10198, SANS 10292, SANS 1507-1, SANS 1973-3, OHS Act, and DHET (11040412 / 11040432) designations and existing track IDs. Never invent generic AI labels or rewrite content not requested.",
+  "items": [
     {
-      "id": "DQ-EXAMPLE",
-      "target": "Track 7 P1 (SANS 10142-1 Section 3 — Definitions)",
-      "plainInstruction": "EXAMPLE ONLY — delete this entry before adding real items. Add a second appearances[] entry from the 2015 November Paper 1, Question 4 on the definition of 'earth leakage protection'.",
-      "sourceRef": "EIR Nov 2015 P1 Q4 MEMO",
-      "status": "needs_review",
-      "notes": "Example entry — no source data attached. Replace with a real item."
+      "id": "DQ-001",
+      "target": "eb02 (11040412) & eb03 (11040432) track numbering & structure documentation",
+      "plainInstruction": "Reconcile the numbering note so it does not contradict the 30-track LMS structure (appearances[] across tracks 1-30) while preserving existing track IDs and all existing appearances[] entries untouched.",
+      "sourceRef": "LMS Track Mapping (11040412 / 11040432) & Site Structure Doc",
+      "status": "pending",
+      "notes": ""
+    },
+    {
+      "id": "DQ-002",
+      "target": "LMS view descriptions for eb00, eb01, eb02, eb03, and eb04",
+      "plainInstruction": "Replace generic wording such as 'Advanced professional topics', 'Advanced electrical paper', and 'COC & Fault-finding advanced' with exact SANS 10142-1, OHS Act, and DHET (11040412 / 11040432) standard/section/exam titles. Do not invent generic AI labels.",
+      "sourceRef": "SANS 10142-1, OHS Act, DHET 11040412 & 11040432",
+      "status": "pending",
+      "notes": ""
+    },
+    {
+      "id": "DQ-003",
+      "target": "admin/dev-queue.json, admin/validate-queue.js, and hub-devqueue panel text",
+      "plainInstruction": "Enforce strict SANS/OHS/DHET naming across labels and panel text, and flag any queue entry that relies on vague or generic AI wording instead of an exact standard, section, annex, or exam question reference.",
+      "sourceRef": "Admin Dev Queue & Validator",
+      "status": "pending",
+      "notes": ""
+    },
+    {
+      "id": "DQ-004",
+      "target": "Paper 2 (11040432) — SANS 10142-1 Section 6, Section 8, Annex D, and Annex E tracks",
+      "plainInstruction": "Align track titles, syllabusScope text, and past paper appearance references strictly with SANS 10142-1 Section 6 (Installation requirements), Section 8 (Verification and certification), Annex D (Estimated and connected load), and Annex E (Calculation of voltage drop) without altering existing appearances[] records unless verifying references.",
+      "sourceRef": "SANS 10142-1 & Paper 2 (11040432) Past Papers",
+      "status": "pending",
+      "notes": ""
+    },
+    {
+      "id": "DQ-005",
+      "target": "Paper 2 (11040432) — SANS 1973-3 switchgear assembly tracks",
+      "plainInstruction": "Ensure SANS 1973-3 references (rated prospective short-circuit current up to and including 10 kA, series-connected systems, warning labels, thermal rating factors, and routine/dielectric tests) use exact standard terminology and code references without generic paraphrasing.",
+      "sourceRef": "SANS 1973-3 & Paper 2 (11040432) Past Papers",
+      "status": "pending",
+      "notes": ""
     }
   ]
 }

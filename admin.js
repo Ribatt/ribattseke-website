@@ -288,10 +288,13 @@ function lmsOpenAdmin(){
       else if(hid==='hub-ppapers'&&typeof ppRender==='function')ppRender();
     }
   }, 80);
-  /* Always render group keys + past papers panels when admin opens */
+  /* Render group keys + past papers only if their panels are currently active */
   setTimeout(function(){
-    if(typeof grpKeyRender==='function') grpKeyRender();
-    if(typeof ppRender==='function') ppRender();
+    var active=document.querySelector('#lms-admin .hub-section.active');
+    if(!active) return;
+    var hid=active.id;
+    if(hid==='hub-grp'&&typeof grpKeyRender==='function') grpKeyRender();
+    if(hid==='hub-ppapers'&&typeof ppRender==='function') ppRender();
   }, 300);
 
   // Collect issued keys from localStorage (new Tseke- format)
@@ -5283,6 +5286,9 @@ function mentorSendMotivation(){
 function hubRenderers(){
   var hub=localStorage.getItem('biz_hub_active');
   if(!hub) return;
+  /* Skip restore if hub-home is currently active (fresh admin open — do not override the main menu) */
+  var home=document.getElementById('hub-home');
+  if(home&&home.style.display!=='none'&&home.classList.contains('active')) return;
   /* activate the section and its nav button, then render */
   hubShow(hub);
 }
