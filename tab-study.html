@@ -1867,62 +1867,37 @@
           <!-- ── TAB: MOCK PAPER 1 ── -->
           <div id="lv5-tab-mockp1" style="display:none;">
             <div style="background:linear-gradient(135deg,rgba(140,48,48,.08),rgba(140,48,48,.03));border:1px solid rgba(140,48,48,.22);border-radius:12px;padding:14px 16px;margin-bottom:14px;">
-              <div style="font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#8c3030;margin-bottom:4px;">T880 — Code 11040412 — Simulation</div>
+              <div style="font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#8c3030;margin-bottom:4px;">T880 — Code 11040412 — Past Papers</div>
               <div style="font-size:13.5px;font-weight:700;color:var(--fg);margin-bottom:5px;">Mock Paper 1 — Installation Rules</div>
-              <div style="font-size:11.5px;color:var(--fg2);line-height:1.55;">10 questions · 90 minutes · Covers OHS Act, EIR, EMR, SANS 10142-1 scope, definitions and fundamental requirements. Work through each question as you would in the actual exam.</div>
+              <div style="font-size:11.5px;color:var(--fg2);line-height:1.55;">5 past DHET question papers — tap any to open and work through the actual exam pages. Use SANS 10142-1 as your reference.</div>
             </div>
-            <div id="lv5-p1-quiz-area">
-              <div style="border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px;background:var(--bg-alt);">
-                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
-                  <div style="font-size:12px;font-weight:700;color:var(--fg);">Paper 1 Mock Exam</div>
-                  <div id="lv5-p1-timer" style="background:#8c3030;color:#fff;border-radius:7px;padding:4px 11px;font-size:12px;font-weight:800;letter-spacing:.04em;">90:00</div>
-                </div>
-                <div id="lv5-p1-status" style="font-size:11.5px;color:var(--fg3);margin-bottom:12px;">Not started — tap Start when ready.</div>
-                <button onclick="lv5StartMock('p1')" id="lv5-p1-start-btn" style="width:100%;padding:11px;border:none;border-radius:9px;background:linear-gradient(135deg,#8c3030,#6e2424);color:#fff;font-size:13.5px;font-weight:700;cursor:pointer;">&#9654; Start Paper 1 Mock</button>
-              </div>
-              <div id="lv5-p1-questions" style="display:none;"></div>
-              <div id="lv5-p1-results" style="display:none;"></div>
-            </div>
+            <div id="lv5-p1-list"></div>
+            <div id="lv5-p1-viewer" style="display:none;"></div>
           </div>
 
           <!-- ── TAB: MOCK PAPER 2 ── -->
           <div id="lv5-tab-mockp2" style="display:none;">
             <div style="background:linear-gradient(135deg,rgba(181,98,13,.08),rgba(181,98,13,.03));border:1px solid rgba(181,98,13,.22);border-radius:12px;padding:14px 16px;margin-bottom:14px;">
-              <div style="font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#b5620d;margin-bottom:4px;">T890 — Code 11040432 — Simulation</div>
+              <div style="font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#b5620d;margin-bottom:4px;">T890 — Code 11040432 — Past Papers</div>
               <div style="font-size:13.5px;font-weight:700;color:var(--fg);margin-bottom:5px;">Mock Paper 2 — Calculations &amp; Advanced Standards</div>
-              <div style="font-size:11.5px;color:var(--fg2);line-height:1.55;">10 questions · 90 minutes · Covers SANS 10142-1 §6/8/Annexes, voltage drop calculations, fault current, CoC, special installations and SANS 1507-1 cable rating.</div>
+              <div style="font-size:11.5px;color:var(--fg2);line-height:1.55;">5 past DHET question papers — tap any to open and work through the actual exam pages. Covers §6/8/Annexes, calculations and CoC.</div>
             </div>
-            <div id="lv5-p2-quiz-area">
-              <div style="border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px;background:var(--bg-alt);">
-                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
-                  <div style="font-size:12px;font-weight:700;color:var(--fg);">Paper 2 Mock Exam</div>
-                  <div id="lv5-p2-timer" style="background:#b5620d;color:#fff;border-radius:7px;padding:4px 11px;font-size:12px;font-weight:800;letter-spacing:.04em;">90:00</div>
-                </div>
-                <div id="lv5-p2-status" style="font-size:11.5px;color:var(--fg3);margin-bottom:12px;">Not started — tap Start when ready.</div>
-                <button onclick="lv5StartMock('p2')" id="lv5-p2-start-btn" style="width:100%;padding:11px;border:none;border-radius:9px;background:linear-gradient(135deg,#b5620d,#8e4d0a);color:#fff;font-size:13.5px;font-weight:700;cursor:pointer;">&#9654; Start Paper 2 Mock</button>
-              </div>
-              <div id="lv5-p2-questions" style="display:none;"></div>
-              <div id="lv5-p2-results" style="display:none;"></div>
-            </div>
+            <div id="lv5-p2-list"></div>
+            <div id="lv5-p2-viewer" style="display:none;"></div>
           </div>
 
           <!-- ── TAB: FULL MOCK EXAM ── -->
           <div id="lv5-tab-fullmock" style="display:none;">
             <div style="background:linear-gradient(135deg,rgba(26,110,60,.08),rgba(26,110,60,.03));border:1px solid rgba(26,110,60,.22);border-radius:12px;padding:14px 16px;margin-bottom:14px;">
-              <div style="font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#1a6e3c;margin-bottom:4px;">Combined Simulation</div>
+              <div style="font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#1a6e3c;margin-bottom:4px;">Combined — All Past Papers</div>
               <div style="font-size:13.5px;font-weight:700;color:var(--fg);margin-bottom:5px;">Full Mock Examination — Paper 1 + Paper 2</div>
-              <div style="font-size:11.5px;color:var(--fg2);line-height:1.55;">20 questions · 180 minutes (3 hours) · Full DHET examination simulation. Complete under exam conditions — no notes, no pausing. Full memo provided at the end.</div>
+              <div style="font-size:11.5px;color:var(--fg2);line-height:1.55;">10 past DHET question papers — 5 for Paper 1 and 5 for Paper 2. Work through each paper under timed exam conditions using the actual question pages.</div>
             </div>
-            <div style="border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px;background:var(--bg-alt);">
-              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
-                <div style="font-size:12px;font-weight:700;color:var(--fg);">Full Mock Exam</div>
-                <div id="lv5-full-timer" style="background:#1a6e3c;color:#fff;border-radius:7px;padding:4px 11px;font-size:12px;font-weight:800;letter-spacing:.04em;">180:00</div>
-              </div>
-              <div id="lv5-full-status" style="font-size:11.5px;color:var(--fg3);margin-bottom:12px;">Not started — tap Start when ready. The timer starts the moment you tap.</div>
-              <button onclick="lv5StartMock('full')" id="lv5-full-start-btn" style="width:100%;padding:11px;border:none;border-radius:9px;background:linear-gradient(135deg,#1a6e3c,#145430);color:#fff;font-size:13.5px;font-weight:700;cursor:pointer;">&#9654; Start Full Mock Examination (3 Hours)</button>
-            </div>
-            <div id="lv5-full-questions" style="display:none;"></div>
-            <div id="lv5-full-results" style="display:none;"></div>
+            <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#8c3030;margin-bottom:8px;">Paper 1 — Code 11040412</div>
+            <div id="lv5-full-p1-list"></div>
+            <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#b5620d;margin:14px 0 8px;">Paper 2 — Code 11040432</div>
+            <div id="lv5-full-p2-list"></div>
+            <div id="lv5-full-viewer" style="display:none;"></div>
           </div>
 
           <!-- ── TAB: PREDICTOR ── -->
@@ -1989,6 +1964,10 @@
                 else{btn.style.background='var(--bg-alt)';btn.style.color='var(--fg2)';btn.style.borderColor='var(--border)';}
               }
             });
+            /* Render paper lists when any mock tab opens */
+            if(name==='mockp1'||name==='mockp2'||name==='fullmock'){
+              setTimeout(lv5InitPaperLists, 50);
+            }
           }
 
           /* ── Mock exam engine ── */
@@ -2020,82 +1999,143 @@
           };
           _lv5Q.full = _lv5Q.p1.concat(_lv5Q.p2);
 
-          var _lv5State = {p1:{started:0,timerEl:null,interval:null,answers:{}},p2:{started:0,timerEl:null,interval:null,answers:{}},full:{started:0,timerEl:null,interval:null,answers:{}}};
+          /* ── PAST PAPER IMAGE VIEWER ── */
+          var _lv5Papers = {
+            p1:[
+              {slug:'eir-2017-11-p1', title:'November 2017', code:'T880 / 11040412', pages:6},
+              {slug:'eir-2017-08-p1', title:'August 2017',   code:'T880 / 11040412', pages:8},
+              {slug:'eir-2017-04-p1', title:'April 2017',    code:'T880 / 11040412', pages:11},
+              {slug:'eir-2016-11-p1', title:'November 2016', code:'T880 / 11040412', pages:12},
+              {slug:'eir-2012-08-p1', title:'August 2012',   code:'T880 / 11040412', pages:7}
+            ],
+            p2:[
+              {slug:'eir-2017-11-p2', title:'November 2017', code:'T890 / 11040432', pages:7},
+              {slug:'eir-2017-08-p2', title:'August 2017',   code:'T890 / 11040432', pages:8},
+              {slug:'eir-2017-04-p2', title:'April 2017',    code:'T890 / 11040432', pages:16},
+              {slug:'eir-2016-11-p2', title:'November 2016', code:'T890 / 11040432', pages:13},
+              {slug:'eir-2016-08-p2', title:'August 2016',   code:'T890 / 11040432', pages:16}
+            ]
+          };
+          var _lv5Viewer = {slug:null, pages:0, page:1, listId:null, viewId:null};
 
-          function lv5StartMock(paper){
-            var mins = paper==='full'?180:90;
-            var prefix = 'lv5-'+paper;
-            var qs = _lv5Q[paper];
-            var startBtn = document.getElementById(prefix+'-start-btn');
-            var qArea = document.getElementById(prefix+'-questions');
-            var status = document.getElementById(prefix+'-status');
-            if(startBtn) startBtn.style.display='none';
-            if(status) status.textContent='Exam in progress — answer all questions then tap Submit.';
-            var secs = mins*60;
-            var timerEl = document.getElementById(prefix+'-timer');
-            _lv5State[paper].interval = setInterval(function(){
-              secs--;
-              if(secs<=0){clearInterval(_lv5State[paper].interval);lv5SubmitMock(paper);}
-              var m=Math.floor(secs/60), s=secs%60;
-              if(timerEl) timerEl.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
-            },1000);
-            var html='<form id="lv5-form-'+paper+'" onsubmit="event.preventDefault();lv5SubmitMock(\''+paper+'\');">';
-            qs.forEach(function(q,i){
-              html+='<div style="border:1px solid var(--border);border-radius:11px;padding:13px 15px;margin-bottom:11px;background:var(--bg);">';
-              html+='<div style="font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--fg3);margin-bottom:5px;">Question '+(i+1)+' of '+qs.length+' &nbsp;·&nbsp; <span style="color:var(--amb);">'+q.ref+'</span></div>';
-              html+='<div style="font-size:13px;font-weight:600;color:var(--fg);line-height:1.55;margin-bottom:10px;">'+q.q+'</div>';
-              html+='<textarea id="lv5-ans-'+paper+'-'+i+'" rows="4" style="width:100%;border:1px solid var(--border);border-radius:7px;padding:9px;font-size:12px;background:var(--bg-alt);color:var(--fg);resize:vertical;box-sizing:border-box;" placeholder="Type your answer here..."></textarea>';
-              html+='</div>';
+          function lv5RenderList(containerId, papers, accentColor){
+            var el = document.getElementById(containerId);
+            if(!el) return;
+            var html = '';
+            papers.forEach(function(p){
+              var yearIcon = p.title.split(' ')[1];
+              html += '<div onclick="lv5OpenPaper(\''+p.slug+'\','+p.pages+',\''+containerId+'\',\''+accentColor+'\')" style="display:flex;align-items:center;gap:12px;border:1px solid var(--border);border-radius:11px;padding:13px 15px;margin-bottom:10px;background:var(--bg-alt);cursor:pointer;transition:border-color .15s;" onmouseenter="this.style.borderColor=\''+accentColor+'\'" onmouseleave="this.style.borderColor=\'var(--border)\'">';
+              html += '<div style="width:40px;height:40px;border-radius:9px;background:'+accentColor+'18;display:flex;align-items:center;justify-content:center;flex-shrink:0;">';
+              html += '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="'+accentColor+'" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>';
+              html += '</div>';
+              html += '<div style="flex:1;min-width:0;">';
+              html += '<div style="font-size:13px;font-weight:700;color:var(--fg);margin-bottom:2px;">'+p.title+' — Paper '+(p.code.indexOf('11040412')>-1?'1':'2')+'</div>';
+              html += '<div style="font-size:11px;color:var(--fg3);">'+p.code+' &nbsp;·&nbsp; '+p.pages+' pages</div>';
+              html += '</div>';
+              html += '<div style="color:'+accentColor+';font-size:18px;">&#8250;</div>';
+              html += '</div>';
             });
-            html+='<button type="submit" style="width:100%;padding:12px;border:none;border-radius:9px;background:linear-gradient(135deg,#1a6e3c,#145430);color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-top:4px;">&#10003; Submit &amp; View Answers</button>';
-            html+='</form>';
-            if(qArea){qArea.innerHTML=html;qArea.style.display='block';}
+            el.innerHTML = html;
           }
 
-          function lv5SubmitMock(paper){
-            var state=_lv5State[paper];
-            if(state.interval){clearInterval(state.interval);state.interval=null;}
-            var qs=_lv5Q[paper];
-            var timerEl=document.getElementById('lv5-'+paper+'-timer');
-            if(timerEl) timerEl.style.background='#555';
-            var qArea=document.getElementById('lv5-'+paper+'-questions');
-            var resArea=document.getElementById('lv5-'+paper+'-results');
-            if(qArea) qArea.style.display='none';
-            var html='<div style="border:2px solid var(--amb);border-radius:14px;padding:16px;margin-bottom:12px;background:linear-gradient(135deg,rgba(30,133,64,.06),rgba(30,133,64,.02));text-align:center;">';
-            html+='<div style="font-size:28px;margin-bottom:4px;">&#128203;</div>';
-            html+='<div style="font-size:14px;font-weight:800;color:var(--fg);">Mock Complete — Review Your Answers</div>';
-            html+='<div style="font-size:11.5px;color:var(--fg3);margin-top:4px;">Compare each answer to the model answer below. Use clause references in the real exam.</div>';
-            html+='</div>';
-            qs.forEach(function(q,i){
-              var userAns=document.getElementById('lv5-ans-'+paper+'-'+i);
-              var ua=(userAns&&userAns.value.trim())||'(no answer entered)';
-              html+='<div style="border:1px solid var(--border);border-radius:11px;padding:13px 15px;margin-bottom:11px;background:var(--bg);">';
-              html+='<div style="font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--fg3);margin-bottom:5px;">Question '+(i+1)+' &nbsp;·&nbsp; <span style="color:var(--amb);">'+q.ref+'</span></div>';
-              html+='<div style="font-size:12.5px;font-weight:700;color:var(--fg);margin-bottom:8px;">'+q.q+'</div>';
-              html+='<div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--fg3);margin-bottom:4px;">Your answer:</div>';
-              html+='<div style="background:var(--bg-alt);border-radius:7px;padding:9px 11px;font-size:12px;color:var(--fg2);margin-bottom:9px;white-space:pre-wrap;">'+ua+'</div>';
-              html+='<div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#1a6e3c;margin-bottom:4px;">&#10003; Model answer (clause: '+q.ref+'):</div>';
-              html+='<div style="background:rgba(26,110,60,.07);border-left:3px solid #1a6e3c;border-radius:0 7px 7px 0;padding:9px 11px;font-size:12px;color:var(--fg);line-height:1.6;">'+q.a+'</div>';
-              html+='</div>';
-            });
-            html+='<button onclick="lv5ResetMock(\''+paper+'\')" style="width:100%;padding:11px;border:none;border-radius:9px;background:var(--bg-alt);border:1px solid var(--border);color:var(--fg2);font-size:13px;font-weight:700;cursor:pointer;margin-top:4px;">&#8635; Retry This Mock</button>';
-            if(resArea){resArea.innerHTML=html;resArea.style.display='block';}
+          function lv5OpenPaper(slug, pages, listContainerId, accentColor){
+            /* Derive viewer id and list id from listContainerId */
+            var viewId = listContainerId.replace('-list','-viewer').replace('-p1-list','-p1-viewer').replace('-p2-list','-p2-viewer');
+            /* For fullmock lists, viewer id is lv5-full-viewer */
+            if(listContainerId==='lv5-full-p1-list'||listContainerId==='lv5-full-p2-list') viewId='lv5-full-viewer';
+            _lv5Viewer = {slug:slug, pages:pages, page:1, listId:listContainerId, viewId:viewId, accent:accentColor};
+            lv5RenderViewer();
+            /* hide all lists in this tab so viewer takes over */
+            var listEl = document.getElementById(listContainerId);
+            if(listEl) listEl.style.display='none';
+            /* for fullmock, hide both lists */
+            if(listContainerId==='lv5-full-p1-list'||listContainerId==='lv5-full-p2-list'){
+              var fl1=document.getElementById('lv5-full-p1-list');
+              var fl2=document.getElementById('lv5-full-p2-list');
+              var fh1=document.querySelector('#lv5-tab-fullmock .fh-p1');
+              var fh2=document.querySelector('#lv5-tab-fullmock .fh-p2');
+              if(fl1) fl1.style.display='none';
+              if(fl2) fl2.style.display='none';
+              if(fh1) fh1.style.display='none';
+              if(fh2) fh2.style.display='none';
+            }
+            var viewEl = document.getElementById(viewId);
+            if(viewEl) viewEl.style.display='block';
           }
 
-          function lv5ResetMock(paper){
-            var mins=paper==='full'?180:90;
-            var prefix='lv5-'+paper;
-            var timerEl=document.getElementById(prefix+'-timer');
-            var colStr=paper==='p1'?'#8c3030':paper==='p2'?'#b5620d':'#1a6e3c';
-            if(timerEl){timerEl.textContent=(mins<100?'0':'')+Math.floor(mins/60)+':00';timerEl.style.background=colStr;}
-            var startBtn=document.getElementById(prefix+'-start-btn');
-            if(startBtn) startBtn.style.display='block';
-            var qArea=document.getElementById(prefix+'-questions');
-            if(qArea){qArea.innerHTML='';qArea.style.display='none';}
-            var resArea=document.getElementById(prefix+'-results');
-            if(resArea){resArea.innerHTML='';resArea.style.display='none';}
-            var status=document.getElementById(prefix+'-status');
-            if(status) status.textContent='Not started — tap Start when ready.';
+          function lv5RenderViewer(){
+            var v = _lv5Viewer;
+            var n = String(v.page).padStart(2,'0');
+            var imgSrc = 'mock-papers/imgs/'+v.slug+'/pg-'+n+'.jpg';
+            var pct = Math.round((v.page/v.pages)*100);
+            var html = '<div style="border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--bg-alt);">';
+            /* header bar */
+            html += '<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:'+v.accent+';color:#fff;gap:10px;flex-wrap:wrap;">';
+            html += '<button onclick="lv5ClosePaper()" style="background:rgba(255,255,255,.18);border:none;color:#fff;border-radius:7px;padding:5px 11px;font-size:12px;font-weight:700;cursor:pointer;">&#8592; Papers</button>';
+            html += '<div style="font-size:12px;font-weight:800;flex:1;text-align:center;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">'+v.slug.replace(/-/g,' ').toUpperCase()+'</div>';
+            html += '<div style="font-size:12px;font-weight:700;white-space:nowrap;">Page '+v.page+' / '+v.pages+'</div>';
+            html += '</div>';
+            /* progress bar */
+            html += '<div style="height:3px;background:rgba(0,0,0,.08);"><div style="height:3px;background:'+v.accent+';width:'+pct+'%;transition:width .2s;"></div></div>';
+            /* image */
+            html += '<div style="text-align:center;padding:12px;background:#1a1a1a;">';
+            html += '<img src="'+imgSrc+'" alt="Page '+v.page+' of '+v.pages+'" style="max-width:100%;height:auto;border-radius:4px;box-shadow:0 2px 16px rgba(0,0,0,.5);" onerror="this.style.display=\'none\';this.nextSibling.style.display=\'flex\'" />';
+            html += '<div style="display:none;align-items:center;justify-content:center;height:200px;color:#888;font-size:13px;">Page image not found: '+imgSrc+'</div>';
+            html += '</div>';
+            /* nav */
+            html += '<div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;gap:10px;">';
+            html += '<button onclick="lv5PaperNav(-1)" '+(v.page<=1?'disabled style="opacity:.35;cursor:default;"':'')+' style="flex:1;padding:11px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--fg);font-size:13px;font-weight:700;cursor:pointer;">&#8249; Prev</button>';
+            html += '<div style="font-size:11px;color:var(--fg3);text-align:center;white-space:nowrap;">'+pct+'% complete</div>';
+            html += '<button onclick="lv5PaperNav(1)" '+(v.page>=v.pages?'disabled style="opacity:.35;cursor:default;"':'')+' style="flex:1;padding:11px;border:none;border-radius:9px;background:'+v.accent+';color:#fff;font-size:13px;font-weight:700;cursor:pointer;">Next &#8250;</button>';
+            html += '</div>';
+            html += '</div>';
+            var viewEl = document.getElementById(v.viewId);
+            if(viewEl) viewEl.innerHTML = html;
+          }
+
+          function lv5PaperNav(dir){
+            var v = _lv5Viewer;
+            var newPage = v.page + dir;
+            if(newPage < 1 || newPage > v.pages) return;
+            _lv5Viewer.page = newPage;
+            lv5RenderViewer();
+          }
+
+          function lv5ClosePaper(){
+            var v = _lv5Viewer;
+            var viewEl = document.getElementById(v.viewId);
+            if(viewEl){viewEl.style.display='none';viewEl.innerHTML='';}
+            /* restore list(s) */
+            if(v.viewId==='lv5-full-viewer'){
+              var fl1=document.getElementById('lv5-full-p1-list');
+              var fl2=document.getElementById('lv5-full-p2-list');
+              if(fl1) fl1.style.display='block';
+              if(fl2) fl2.style.display='block';
+              /* restore section headings */
+              var heads=document.querySelectorAll('#lv5-tab-fullmock [data-fh]');
+              heads.forEach(function(h){h.style.display='block';});
+            } else {
+              var listEl=document.getElementById(v.listId);
+              if(listEl) listEl.style.display='block';
+            }
+            _lv5Viewer = {slug:null,pages:0,page:1,listId:null,viewId:null};
+          }
+
+          /* Render all paper lists on first use of Level 5 */
+          function lv5InitPaperLists(){
+            if(document.getElementById('lv5-p1-list') && !document.getElementById('lv5-p1-list').dataset.init){
+              lv5RenderList('lv5-p1-list', _lv5Papers.p1, '#8c3030');
+              document.getElementById('lv5-p1-list').dataset.init='1';
+            }
+            if(document.getElementById('lv5-p2-list') && !document.getElementById('lv5-p2-list').dataset.init){
+              lv5RenderList('lv5-p2-list', _lv5Papers.p2, '#b5620d');
+              document.getElementById('lv5-p2-list').dataset.init='1';
+            }
+            if(document.getElementById('lv5-full-p1-list') && !document.getElementById('lv5-full-p1-list').dataset.init){
+              lv5RenderList('lv5-full-p1-list', _lv5Papers.p1, '#8c3030');
+              lv5RenderList('lv5-full-p2-list', _lv5Papers.p2, '#b5620d');
+              document.getElementById('lv5-full-p1-list').dataset.init='1';
+            }
           }
           </script>
 
