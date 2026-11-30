@@ -9,60 +9,52 @@
 
     <div class="lms-wrap">
 
-      <!-- LOGIN VIEW (direct login form, shown first) -->
+      <!-- LOGIN VIEW -->
       <div id="lms-login" class="lms-view active">
         <div class="lms-login-shell">
-          <!-- Brand strip -->
-          <div class="lms-login-brand">
-            <div class="lms-login-logo">
-              <svg width="34" height="34" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><circle cx="30" cy="30" r="30" fill="rgba(255,255,255,0.18)"/><text x="30" y="22" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#fff" letter-spacing="1">RIBA</text><line x1="12" y1="27" x2="48" y2="27" stroke="rgba(255,255,255,0.5)" stroke-width="1"/><text x="30" y="40" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-weight="400" fill="rgba(255,255,255,0.9)" letter-spacing="2">T·TSEKE</text></svg>
-            </div>
-            <div>
-              <div style="font-size:15px;font-weight:800;color:#fff;letter-spacing:-.01em;line-height:1.1;">Riba T Tseke</div>
-              <div style="font-size:10.5px;color:rgba(255,255,255,.75);letter-spacing:.04em;text-transform:uppercase;margin-top:1px;">Learning Companion</div>
-            </div>
-          </div>
 
-          <!-- Route pill selector -->
-          <div class="lms-login-route-row">
-            <button class="lms-route-pill lms-route-active" id="lms-route-ir" onclick="lmsSetLoginRoute('ir')">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/></svg>
-              Installation Rules
-            </button>
-            <button class="lms-route-pill" id="lms-route-ecsa" onclick="lmsSetLoginRoute('ecsa')">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
-              ECSA Companion
-            </button>
-          </div>
-
-          <!-- ECSA Category selector — shown only when ECSA route selected -->
-          <div id="lms-ecsa-cat-wrap" style="display:none;margin:0 0 10px;padding:12px 14px;background:rgba(255,255,255,.1);border-radius:9px;border:1px solid rgba(255,255,255,.22);">
-            <div style="font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.75);margin-bottom:7px;">&#128737; Your ECSA Registration Category</div>
-            <select id="lms-ecsa-cat-sel" style="width:100%;padding:9px 11px;border-radius:7px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-size:12.5px;font-weight:600;cursor:pointer;">
-              <option value="pr_techni" style="color:#000;">Pr Techni — Candidate Engineering Technician</option>
-              <option value="pr_tech" disabled style="color:#888;">Pr Tech — Candidate Technologist (Coming soon)</option>
-              <option value="pr_eng" disabled style="color:#888;">Pr Eng — Candidate Professional Engineer (Coming soon)</option>
-              <option value="cert_eng" disabled style="color:#888;">Certificated Engineer (Coming soon)</option>
-            </select>
-            <div style="font-size:10.5px;color:rgba(255,255,255,.65);margin-top:7px;line-height:1.5;display:flex;align-items:flex-start;gap:6px;">
-              <span style="flex-shrink:0;">&#9432;</span>
-              <span>We currently mentor <strong style="color:#fff;">Pr Techni candidates only</strong>. All other categories will open in a future phase.</span>
+          <!-- Logo + name -->
+          <div style="text-align:center;padding:22px 0 18px;">
+            <div style="width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;">
+              <svg width="28" height="28" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><circle cx="30" cy="30" r="30" fill="none"/><text x="30" y="23" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#fff" letter-spacing="1">RT</text><line x1="14" y1="28" x2="46" y2="28" stroke="rgba(255,255,255,0.6)" stroke-width="1.2"/><text x="30" y="40" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="400" fill="rgba(255,255,255,0.85)" letter-spacing="2">TSEKE</text></svg>
             </div>
+            <div style="font-size:17px;font-weight:800;color:#fff;letter-spacing:-.01em;">Riba T Tseke</div>
+            <div style="font-size:11px;color:rgba(255,255,255,.65);letter-spacing:.05em;text-transform:uppercase;margin-top:2px;">Learning Companion</div>
           </div>
 
           <!-- Form card -->
           <div class="lms-card lms-login-card">
-            <div style="text-align:center;margin-bottom:20px;">
-              <div style="font-size:17px;font-weight:800;color:var(--fg);letter-spacing:-.01em;">Sign in</div>
-              <div style="font-size:12px;color:var(--fg3);margin-top:3px;" id="lms-login-route-label">Installation Rules Companion</div>
+
+            <!-- Companion tab switcher (inside the card) -->
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;border:1.5px solid var(--border);border-radius:9px;overflow:hidden;margin-bottom:18px;">
+              <button id="lms-route-ir" onclick="lmsSetLoginRoute('ir')"
+                style="padding:9px 6px;border:none;cursor:pointer;font-size:11.5px;font-weight:700;background:var(--amb);color:#fff;transition:background .15s;">
+                Installation Rules
+              </button>
+              <button id="lms-route-ecsa" onclick="lmsSetLoginRoute('ecsa')"
+                style="padding:9px 6px;border:none;cursor:pointer;font-size:11.5px;font-weight:600;background:var(--bg-alt);color:var(--fg2);transition:background .15s;border-left:1px solid var(--border);">
+                ECSA Companion
+              </button>
             </div>
 
-            <label class="lms-label">Email address or username</label>
-            <input class="lms-input" id="lms-login-email" type="text" placeholder="your@email.com or username" autocomplete="username" autocapitalize="none">
+            <!-- ECSA category — hidden unless ECSA selected -->
+            <div id="lms-ecsa-cat-wrap" style="display:none;margin-bottom:14px;">
+              <label class="lms-label">Your ECSA Registration Category</label>
+              <select id="lms-ecsa-cat-sel" class="lms-input" style="color:var(--fg);">
+                <option value="pr_techni">Pr Techni — Candidate Engineering Technician</option>
+                <option value="pr_tech" disabled>Pr Tech — Candidate Technologist (Coming soon)</option>
+                <option value="pr_eng" disabled>Pr Eng — Candidate Professional Engineer (Coming soon)</option>
+                <option value="cert_eng" disabled>Certificated Engineer (Coming soon)</option>
+              </select>
+              <div style="font-size:11px;color:var(--fg3);margin-top:5px;">We currently mentor Pr Techni candidates only. Other categories open in a future phase.</div>
+            </div>
 
-            <label class="lms-label" style="margin-top:10px;">Password / PIN</label>
+            <label class="lms-label">Student number, email or username</label>
+            <input class="lms-input" id="lms-login-email" type="text" placeholder="e.g. john123 or your@email.com" autocomplete="username" autocapitalize="none">
+
+            <label class="lms-label" style="margin-top:12px;">Password / PIN</label>
             <div style="position:relative;">
-              <input class="lms-input" id="lms-login-pw" type="password" placeholder="Your password or PIN" autocomplete="current-password" style="padding-right:42px;">
+              <input class="lms-input" id="lms-login-pw" type="password" placeholder="Your PIN or password" autocomplete="current-password" style="padding-right:42px;">
               <button type="button" onclick="(function(btn){var i=document.getElementById('lms-login-pw');i.type=i.type==='password'?'text':'password';btn.textContent=i.type==='password'?'👁':'🙈';}).call(this)" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:16px;padding:4px;line-height:1;">👁</button>
             </div>
 
@@ -74,121 +66,91 @@
             <div class="lms-err" id="lms-login-main-err"></div>
             <button type="button" class="lms-btn" style="margin-top:14px;" onclick="lmsDoEmailLogin()">Sign In</button>
 
-            <div style="margin:16px 0 10px;display:flex;align-items:center;gap:8px;">
+            <div style="margin:14px 0 10px;display:flex;align-items:center;gap:8px;">
               <span style="flex:1;border-top:1px solid var(--border);"></span>
-              <span style="font-size:10.5px;color:var(--fg3);white-space:nowrap;">new learner?</span>
+              <span style="font-size:10.5px;color:var(--fg3);white-space:nowrap;">new here?</span>
               <span style="flex:1;border-top:1px solid var(--border);"></span>
             </div>
             <button class="lms-btn-sec" onclick="lmsShowView('lms-signup')">Create account</button>
-            <button class="lms-btn-sec" onclick="lmsShowView('lms-paywall')" style="margin-top:4px;">Get an access key</button>
-            <div style="text-align:center;margin-top:12px;">
-              <button onclick="lmsShowView('lms-signin')" style="background:none;border:none;font-size:11.5px;color:var(--fg3);cursor:pointer;text-decoration:underline;">Forgot password / sign in with access key</button>
+            <div style="display:flex;justify-content:space-between;margin-top:10px;">
+              <button onclick="lmsShowView('lms-signin')" style="background:none;border:none;font-size:11.5px;color:var(--fg3);cursor:pointer;text-decoration:underline;padding:0;">Sign in with access key</button>
+              <button onclick="lmsShowView('lms-paywall')" style="background:none;border:none;font-size:11.5px;color:var(--amb);cursor:pointer;text-decoration:underline;padding:0;">Get an access key</button>
             </div>
           </div>
 
           <!-- Footer -->
-          <div style="text-align:center;padding:14px 0 4px;font-size:10.5px;color:rgba(255,255,255,.55);">ribattseke.co.za &nbsp;·&nbsp; <span onclick="lmsShowView('lms-admin-login')" style="cursor:pointer;">&#128274;</span></div>
+          <div style="text-align:center;padding:14px 0 4px;font-size:10.5px;color:rgba(255,255,255,.45);">ribattseke.co.za &nbsp;·&nbsp; <span onclick="lmsShowView('lms-admin-login')" style="cursor:pointer;">&#128274;</span></div>
         </div>
       </div>
 
-      <!-- SIGN UP VIEW — Expanded KYC (no SA ID, POPIA compliant) -->
+      <!-- SIGN UP VIEW — simplified, essential fields only -->
       <div id="lms-signup" class="lms-view">
-        <div class="lms-card">
-          <h3>Create your account</h3>
-          <p style="font-size:12.5px;color:var(--fg2);margin-bottom:14px;">Register now. Tseke will send your access key via WhatsApp once your account is confirmed. Already have a key? You will activate it after signing in.</p>
+        <div class="lms-login-shell">
+          <div style="text-align:center;padding:20px 0 14px;">
+            <div style="font-size:16px;font-weight:800;color:#fff;">Create your account</div>
+            <div style="font-size:11.5px;color:rgba(255,255,255,.65);margin-top:3px;">Tseke sends your access key via WhatsApp once confirmed</div>
+          </div>
+          <div class="lms-card">
 
-          <!-- Name group -->
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:0;">
-            <div>
-              <label class="lms-label">First name *</label>
-              <input class="lms-input" id="lms-su-fname" type="text" placeholder="e.g. John" autocapitalize="words">
+            <!-- Name row -->
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div>
+                <label class="lms-label">First name *</label>
+                <input class="lms-input" id="lms-su-fname" type="text" placeholder="e.g. John" autocapitalize="words">
+              </div>
+              <div>
+                <label class="lms-label">Surname *</label>
+                <input class="lms-input" id="lms-su-surname" type="text" placeholder="e.g. Smith" autocapitalize="words">
+              </div>
             </div>
-            <div>
-              <label class="lms-label">Second name <span style="font-weight:400;color:var(--fg3);font-size:11px;">(optional)</span></label>
-              <input class="lms-input" id="lms-su-sname" type="text" placeholder="e.g. Peter" autocapitalize="words">
+
+            <label class="lms-label" style="margin-top:12px;">Cell number * <span style="font-weight:400;color:var(--fg3);font-size:11px;">(WhatsApp — your key arrives here)</span></label>
+            <input class="lms-input" id="lms-su-cell" type="tel" placeholder="e.g. 082 456 7890" autocomplete="tel">
+
+            <label class="lms-label" style="margin-top:12px;">Email address *</label>
+            <input class="lms-input" id="lms-su-email" type="email" placeholder="e.g. student@gmail.com" autocomplete="email">
+
+            <!-- Learning path -->
+            <label class="lms-label" style="margin-top:14px;">I am studying for</label>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;border:1.5px solid var(--border);border-radius:9px;overflow:hidden;margin-top:4px;">
+              <label style="display:flex;align-items:center;gap:7px;padding:9px 12px;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--fg);">
+                <input type="radio" name="lms-su-track" value="ir" checked style="accent-color:var(--amb);width:15px;height:15px;">Installation Rules
+              </label>
+              <label style="display:flex;align-items:center;gap:7px;padding:9px 12px;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--fg);border-left:1px solid var(--border);">
+                <input type="radio" name="lms-su-track" value="ecsa" style="accent-color:var(--amb);width:15px;height:15px;">ECSA Companion
+              </label>
             </div>
+
+            <!-- TVET College -->
+            <label class="lms-label" style="margin-top:12px;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:400;">
+              <input type="checkbox" id="lms-su-is-atvet" onchange="lmsToggleAtvetField(this.checked)" style="width:15px;height:15px;accent-color:var(--amb);flex-shrink:0;">
+              <span style="font-size:12.5px;">I am enrolled at Africa TVET College</span>
+            </label>
+            <div id="lms-su-atvet-wrap" style="display:none;margin-top:6px;">
+              <label class="lms-label">Africa TVET College student number</label>
+              <input class="lms-input" id="lms-su-college-id" type="text" placeholder="e.g. 20231234" autocapitalize="none">
+            </div>
+
+            <div style="border-top:1px solid var(--border);margin:16px 0 14px;"></div>
+
+            <label class="lms-label">Choose a username *</label>
+            <input class="lms-input" id="lms-su-u" type="text" placeholder="e.g. john123" autocomplete="username" autocapitalize="none">
+
+            <label class="lms-label" style="margin-top:12px;">Choose a PIN / password *</label>
+            <input class="lms-input" id="lms-su-p" type="password" placeholder="e.g. Riba2026 or a 4-digit PIN" autocomplete="new-password">
+
+            <!-- Hidden legacy fields (kept for lmsDoSignup compatibility) -->
+            <input type="hidden" id="lms-su-sname" value="">
+            <input type="hidden" id="lms-su-dob" value="">
+            <input type="hidden" id="lms-su-edu" value="">
+            <input type="hidden" id="lms-su-exp" value="">
+            <input type="hidden" id="lms-su-role" value="">
+
+            <div class="lms-err" id="lms-signup-err" style="margin-top:8px;"></div>
+            <button class="lms-btn" onclick="lmsDoSignup()" style="margin-top:14px;">Create account</button>
+            <button class="lms-btn-sec" onclick="lmsShowView('lms-login')" style="margin-top:6px;">Back to sign in</button>
           </div>
-          <label class="lms-label" style="margin-top:8px;">Surname *</label>
-          <input class="lms-input" id="lms-su-surname" type="text" placeholder="e.g. Smith" autocapitalize="words">
-
-          <!-- Contact -->
-          <label class="lms-label" style="margin-top:10px;">Cell number * <span style="font-weight:400;color:var(--fg3);font-size:11px;">(Tseke WhatsApps your key here)</span></label>
-          <input class="lms-input" id="lms-su-cell" type="tel" placeholder="e.g. 0824567890" autocomplete="tel">
-          <label class="lms-label" style="margin-top:10px;">Email address *</label>
-          <input class="lms-input" id="lms-su-email" type="email" placeholder="e.g. student@gmail.com" autocomplete="email">
-
-          <!-- DOB (not SA ID — POPIA) -->
-          <label class="lms-label" style="margin-top:10px;">Date of birth <span style="font-weight:400;color:var(--fg3);font-size:11px;">(POPIA compliant — no ID number)</span></label>
-          <input class="lms-input" id="lms-su-dob" type="date" style="color:var(--fg);">
-
-          <!-- Education & experience -->
-          <label class="lms-label" style="margin-top:10px;">Highest level of education</label>
-          <select class="lms-input" id="lms-su-edu" style="color:var(--fg);">
-            <option value="">— Select —</option>
-            <option value="Grade 10 or below">Grade 10 or below</option>
-            <option value="Grade 11">Grade 11</option>
-            <option value="Grade 12 / Matric">Grade 12 / Matric</option>
-            <option value="N2">N2 (Electrical)</option>
-            <option value="N3">N3 (Electrical)</option>
-            <option value="N4 / N5 / N6">N4 / N5 / N6</option>
-            <option value="Certificate / Diploma">Certificate / Diploma</option>
-            <option value="Degree or higher">Degree or higher</option>
-          </select>
-          <label class="lms-label" style="margin-top:10px;">Years of electrical experience</label>
-          <select class="lms-input" id="lms-su-exp" style="color:var(--fg);">
-            <option value="">— Select —</option>
-            <option value="None">None — just starting</option>
-            <option value="Less than 1 year">Less than 1 year</option>
-            <option value="1–2 years">1–2 years</option>
-            <option value="3–5 years">3–5 years</option>
-            <option value="6–10 years">6–10 years</option>
-            <option value="More than 10 years">More than 10 years</option>
-          </select>
-
-          <!-- Employment status -->
-          <label class="lms-label" style="margin-top:10px;">Current employment status</label>
-          <div style="display:flex;gap:16px;margin-top:4px;margin-bottom:2px;">
-            <label style="font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px;">
-              <input type="radio" name="lms-su-emp" value="Employed" style="accent-color:var(--amb);">Employed
-            </label>
-            <label style="font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px;">
-              <input type="radio" name="lms-su-emp" value="Unemployed" style="accent-color:var(--amb);">Unemployed
-            </label>
-            <label style="font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px;">
-              <input type="radio" name="lms-su-emp" value="Student" style="accent-color:var(--amb);">Full-time student
-            </label>
-          </div>
-          <input class="lms-input" id="lms-su-role" type="text" placeholder="Current role / occupation (e.g. Apprentice Electrician)" style="margin-top:6px;">
-
-          <!-- Learning path selection -->
-          <label class="lms-label" style="margin-top:10px;">Learning track / companion</label>
-          <div style="display:flex;gap:12px;margin-top:4px;margin-bottom:2px;">
-            <label style="font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px;">
-              <input type="radio" name="lms-su-track" value="ir" checked style="accent-color:var(--amb);">Installation Rules Companion <span style="font-size:11px;color:var(--fg3);">(Paper 1 &amp; 2)</span>
-            </label>
-            <label style="font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px;">
-              <input type="radio" name="lms-su-track" value="ecsa" style="accent-color:var(--amb);">ECSA Companion <span style="font-size:11px;color:var(--fg3);">(Professional Registration)</span>
-            </label>
-          </div>
-
-          <!-- Username + PIN -->
-          <label class="lms-label" style="margin-top:12px;">Choose a username *</label>
-          <input class="lms-input" id="lms-su-u" type="text" placeholder="e.g. john123" autocomplete="username" autocapitalize="none">
-          <label class="lms-label" style="margin-top:10px;">Choose a PIN *</label>
-          <input class="lms-input" id="lms-su-p" type="text" placeholder="e.g. Riba2026 or 7749" autocomplete="new-password">
-
-          <!-- TVET College -->
-          <label class="lms-label" style="margin-top:14px;display:flex;align-items:center;gap:8px;cursor:pointer;">
-            <input type="checkbox" id="lms-su-is-atvet" onchange="lmsToggleAtvetField(this.checked)" style="width:16px;height:16px;accent-color:var(--amb);flex-shrink:0;">
-            <span>I am enrolled at Africa TVET College</span>
-          </label>
-          <div id="lms-su-atvet-wrap" style="display:none;margin-top:8px;">
-            <label class="lms-label">Africa TVET College student number</label>
-            <input class="lms-input" id="lms-su-college-id" type="text" placeholder="e.g. 20231234" autocapitalize="none">
-          </div>
-          <div class="lms-err" id="lms-signup-err"></div>
-          <button class="lms-btn" onclick="lmsDoSignup()">Register</button>
-          <button class="lms-btn-sec" onclick="lmsShowView('lms-login')">Back</button>
+          <div style="text-align:center;padding:12px 0 4px;font-size:10.5px;color:rgba(255,255,255,.45);">ribattseke.co.za</div>
         </div>
       </div>
 
@@ -6108,11 +6070,18 @@ function lmsSetLoginRoute(route){
   _lmsLoginRoute = route || 'ir';
   var irBtn = document.getElementById('lms-route-ir');
   var ecsaBtn = document.getElementById('lms-route-ecsa');
-  var lbl = document.getElementById('lms-login-route-label');
   var catWrap = document.getElementById('lms-ecsa-cat-wrap');
-  if(irBtn) irBtn.className = 'lms-route-pill' + (route === 'ir' ? ' lms-route-active' : '');
-  if(ecsaBtn) ecsaBtn.className = 'lms-route-pill' + (route === 'ecsa' ? ' lms-route-active' : '');
-  if(lbl) lbl.textContent = route === 'ecsa' ? 'ECSA Companion — Pr Techni (Candidate Engineering Technician)' : 'Installation Rules Companion';
+  // Style the in-card tab buttons
+  if(irBtn){
+    irBtn.style.background = (route === 'ir') ? 'var(--amb)' : 'var(--bg-alt)';
+    irBtn.style.color = (route === 'ir') ? '#fff' : 'var(--fg2)';
+    irBtn.style.fontWeight = (route === 'ir') ? '700' : '600';
+  }
+  if(ecsaBtn){
+    ecsaBtn.style.background = (route === 'ecsa') ? 'var(--amb)' : 'var(--bg-alt)';
+    ecsaBtn.style.color = (route === 'ecsa') ? '#fff' : 'var(--fg2)';
+    ecsaBtn.style.fontWeight = (route === 'ecsa') ? '700' : '600';
+  }
   if(catWrap) catWrap.style.display = (route === 'ecsa') ? 'block' : 'none';
 }
 
@@ -7918,8 +7887,17 @@ function lmsShowDash(){lmsDashGoHome();lmsDashUpdateCards();
   if(togEC) togEC.style.display = hasECSAKey ? '' : 'none';
   // Hide the whole toggle bar if user only has one companion type
   if(togBar) togBar.style.display = (hasIRKey && hasECSAKey) ? 'flex' : 'none';
-  // Initialise companion toggle to match the user's key tier
-  _lmsCompanionType = hasECSAKey && !hasIRKey ? 'ecsa' : 'ir';
+  // Initialise companion: respect the route the user selected on login,
+  // then fall back to their key tier if they don't have that companion.
+  if (_lmsLoginRoute === 'ecsa' && hasECSAKey) {
+    _lmsCompanionType = 'ecsa';
+  } else if (hasIRKey) {
+    _lmsCompanionType = 'ir';
+  } else if (hasECSAKey) {
+    _lmsCompanionType = 'ecsa';
+  } else {
+    _lmsCompanionType = 'ir';
+  }
   setTimeout(function(){ lmsSetCompanion(_lmsCompanionType); }, 50);
   // Build volume progress overview and render volume blocks
   try{ _buildTrackDash(prog); }catch(e){}
