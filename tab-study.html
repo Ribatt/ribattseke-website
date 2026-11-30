@@ -2313,10 +2313,10 @@
             </div>
           </div>
           <!-- TRAINING -->
-          <div class="hub-acc hub-acc-open" id="hnacc-training">
+          <div class="hub-acc" id="hnacc-training">
             <button class="hub-acc-hdr" onclick="hubAccToggle('hnacc-training')"><span>&#127891; TRAINING</span><span class="hub-acc-arrow">&#9660;</span></button>
             <div class="hub-acc-body">
-              <button class="hub-nav-btn active" onclick="hubShow('hub-lms',this)">&#128273; LMS Keys</button>
+              <button class="hub-nav-btn" onclick="hubShow('hub-lms',this)">&#128273; LMS Keys</button>
               <button class="hub-nav-btn" onclick="hubShow('hub-testlab',this)">&#128300; Student Lab</button>
               <button class="hub-nav-btn" onclick="hubShow('hub-enquiries',this)">&#128172; Companion Logs</button>
               <button class="hub-nav-btn" onclick="hubShow('hub-poe',this)">&#128218; Portfolio</button>
@@ -2569,7 +2569,7 @@
         <!-- END LEADS -->
 
         <!-- LMS Keys hub section -->
-        <div id="hub-lms" class="hub-section active">
+        <div id="hub-lms" class="hub-section">
         <button class="hub-sec-back" onclick="hubClose()">&#8592; Back to Admin Menu</button>
           <div class="admin-stats">
             <div class="admin-stat" id="adm-pend-stat" style="color:#c05000;"><strong id="adm-pend-ct">0</strong>Pending</div>
@@ -7212,14 +7212,16 @@ function lmsAdminSignin(){
   document.getElementById('lms-adm-p').value='';
   lmsShowView('lms-admin');
   /* Reset hub to home main menu: hide sidebar + all hub sections, show hub-home */
-  setTimeout(function(){
+  function _hubResetToHome(){
     var nav=document.getElementById('hub-nav-v');
     if(nav)nav.style.display='none';
     document.querySelectorAll('.hub-section').forEach(function(s){s.style.display='none';s.classList.remove('active');});
     var home=document.getElementById('hub-home');
     if(home){home.style.display='block';home.classList.add('active');}
     try{localStorage.removeItem('biz_hub_active');}catch(e){}
-  },50);
+  }
+  setTimeout(_hubResetToHome,50);
+  setTimeout(_hubResetToHome,500); /* second pass after lmsOpenAdmin() finishes */
   /* Populate admin identity in header */
   var emailLabel=document.getElementById('lms-admin-email-label');
   if(emailLabel) emailLabel.textContent='Signed in as '+_adminEmail;
