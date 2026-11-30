@@ -7150,6 +7150,8 @@ function lmsSignin(){
     }
     if(existing){
       _lmsUser=u; _lmsKey=p; _lmsProgress=existing;
+      /* Persist session so a page refresh does not force re-login */
+      try{localStorage.setItem(LMS_NS+'_session',JSON.stringify({u:u,p:p,ts:Date.now()}));}catch(e){}
       if(existing.tier==='pending'||!existing.tier){
         _lmsPhone=existing.phone||'';
         _lmsEmail=existing.email||'';
@@ -7177,6 +7179,7 @@ function lmsSignin(){
         var newProg={tier:'both',email:u,phone:'',created:Date.now()};
         try{localStorage.setItem(LMS_NS+u+'_'+p,JSON.stringify(newProg));}catch(e){}
         _lmsUser=u; _lmsKey=p; _lmsProgress=newProg;
+        try{localStorage.setItem(LMS_NS+'_session',JSON.stringify({u:u,p:p,ts:Date.now()}));}catch(e){}
         lmsShowDash();
         return;
       }
@@ -7909,15 +7912,43 @@ function lmsLogout(){
   var pEl=document.getElementById('lms-p'); if(pEl) pEl.value='';
   var eEl=document.getElementById('lms-login-email'); if(eEl) eEl.value='';
   var pwEl=document.getElementById('lms-login-pw'); if(pwEl) pwEl.value='';
-  /* If not remembering, clear saved creds */
+  /* Always require re-login after explicit logout — clear session flag and saved creds */
   try{
-    var rem=localStorage.getItem('lms4__remember_email');
-    if(rem!=='1'){localStorage.removeItem('lms4__saved_email');localStorage.removeItem('lms4__saved_pw');}
-    /* Always require re-login after logout — clear session flag */
     localStorage.removeItem(LMS_NS+'_session');
+    localStorage.removeItem('lms4__saved_email');
+    localStorage.removeItem('lms4__saved_pw');
+    localStorage.removeItem('lms4__saved_u');
+    localStorage.removeItem('lms4__saved_p');
+    localStorage.setItem('lms4__remember','0');
+    localStorage.setItem('lms4__remember_email','0');
   }catch(e){}
   window.scrollTo({top:0,behavior:'smooth'});
   lmsShowView('lms-login');
+}
+
+/* Auto-restore a learner session on page refresh — no visible login flash */
+function lmsAutoRestore(){
+  try{
+    var sess=JSON.parse(localStorage.getItem(LMS_NS+'_session')||'null');
+    if(!sess||!sess.u||!sess.p) return;
+    /* Expire sessions older than 30 days */
+    if(sess.ts&&(Date.now()-sess.ts)>30*24*60*60*1000){
+      localStorage.removeItem(LMS_NS+'_session'); return;
+    }
+    var existing=null;
+    try{existing=_lmsLoad(sess.u,sess.p);}catch(e){}
+    if(!existing){localStorage.removeItem(LMS_NS+'_session'); return;}
+    if(existing.tier==='pending'||!existing.tier) return; /* activation pending — stay on login */
+    _lmsUser=sess.u; _lmsKey=sess.p; _lmsProgress=existing;
+    /* Refresh the session timestamp */
+    try{localStorage.setItem(LMS_NS+'_session',JSON.stringify({u:sess.u,p:sess.p,ts:Date.now()}));}catch(e){}
+    if(typeof lmsSync_pull==='function'){
+      lmsSync_pull(sess.u,function(){
+        if(typeof lmsSync_pullAttempts==='function') lmsSync_pullAttempts(sess.u,function(){lmsShowDash();});
+        else lmsShowDash();
+      });
+    } else { lmsShowDash(); }
+  }catch(e){}
 }
 
 function lmsToggleBlock(id){

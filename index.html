@@ -1732,6 +1732,7 @@ function showTab(name,skipPush){
         _tabLoaded[name]=true;
         _tabLoading[name]=false;
         if(name==='study'&&typeof _loadFirebase==='function')_loadFirebase();
+        if(name==='study') setTimeout(function(){if(typeof lmsAutoRestore==='function')lmsAutoRestore();},10);
       })
       .catch(function(){_tabLoaded[name]=true;_tabLoading[name]=false;});
     return;
