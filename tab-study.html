@@ -2999,6 +2999,7 @@
             <button id="ecsa-sub-outcomes" onclick="ecsaSubTab('outcomes')" style="flex:1;padding:8px;border:none;cursor:pointer;font-weight:400;background:var(--bg-alt);color:var(--fg2);">11 Outcomes</button>
             <button id="ecsa-sub-milestones" onclick="ecsaSubTab('milestones')" style="flex:1;padding:8px;border:none;cursor:pointer;font-weight:400;background:var(--bg-alt);color:var(--fg2);">Milestones</button>
             <button id="ecsa-sub-evidence" onclick="ecsaSubTab('evidence')" style="flex:1;padding:8px;border:none;cursor:pointer;font-weight:400;background:var(--bg-alt);color:var(--fg2);">Draft Check</button>
+            <button id="ecsa-sub-guide" onclick="ecsaSubTab('guide')" style="flex:1;padding:8px;border:none;cursor:pointer;font-weight:400;background:var(--bg-alt);color:var(--fg2);">Facilitator Guide</button>
           </div>
 
           <!-- TER Ledger -->
@@ -3033,6 +3034,39 @@
             <textarea id="ecsa-draft-txt" style="width:100%;box-sizing:border-box;min-height:100px;border:1px solid var(--border);border-radius:8px;padding:10px;font-size:12.5px;background:var(--bg-alt);color:var(--fg);resize:vertical;" placeholder="e.g. Conducted earth continuity testing per SANS 10142-1 Section 6.4 on 24 circuits, recording readings between 0.4 Ω and 1.1 Ω …"></textarea>
             <button class="biz-btn biz-btn-primary" onclick="ecsaRunEvidence()" style="margin-top:8px;font-size:12px;">Run Evidence Check</button>
             <div id="ecsa-evidence-result" style="margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--bg-alt);border:1px solid var(--border);font-size:12.5px;display:none;"></div>
+          </div>
+
+          <!-- FACILITATOR GUIDE PANE -->
+          <div id="ecsa-pane-guide" style="display:none;">
+            <div style="font-size:12px;font-weight:700;color:var(--fg2);margin-bottom:4px;">ECSA Alternative Route — Pr.EngTech Facilitator Guide</div>
+            <div style="font-size:11.5px;color:var(--fg3);margin-bottom:14px;">12 sessions across 4 phases. Click a session header to expand it. Use this alongside the candidate's official ECSA Logbook and the ECSA Engineering Competencies documentation.</div>
+
+            <!-- Route quick-facts -->
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-bottom:16px;">
+              <div style="background:var(--bg-alt);border:1px solid var(--border);border-radius:8px;padding:10px 12px;">
+                <div style="font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--fg3);margin-bottom:3px;">Target Registration</div>
+                <div style="font-size:12px;font-weight:600;color:var(--fg);">Pr.EngTech (Electrical Engineering)</div>
+              </div>
+              <div style="background:var(--bg-alt);border:1px solid var(--border);border-radius:8px;padding:10px 12px;">
+                <div style="font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--fg3);margin-bottom:3px;">Min. Qualification</div>
+                <div style="font-size:12px;font-weight:600;color:var(--fg);">NQF 6 (National Diploma or equiv.)</div>
+              </div>
+              <div style="background:var(--bg-alt);border:1px solid var(--border);border-radius:8px;padding:10px 12px;">
+                <div style="font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--fg3);margin-bottom:3px;">Min. Experience</div>
+                <div style="font-size:12px;font-weight:600;color:var(--fg);">3 years post-qualification</div>
+              </div>
+              <div style="background:var(--bg-alt);border:1px solid var(--border);border-radius:8px;padding:10px 12px;">
+                <div style="font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--fg3);margin-bottom:3px;">CPD Required</div>
+                <div style="font-size:12px;font-weight:600;color:var(--fg);">Min. 1 year recorded before submission</div>
+              </div>
+              <div style="background:var(--bg-alt);border:1px solid var(--border);border-radius:8px;padding:10px 12px;">
+                <div style="font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--fg3);margin-bottom:3px;">ECSA Portal</div>
+                <div style="font-size:12px;font-weight:600;color:var(--fg);">ecsa.co.za — Online Application System</div>
+              </div>
+            </div>
+
+            <!-- Sessions accordion -->
+            <div id="ecsa-guide-sessions"></div>
           </div>
 
           <!-- CPD legacy section -->
@@ -7226,6 +7260,24 @@ function lmsShowView(id){
       }
     }catch(e){}
   }
+  // Remember me: restore credentials on the main login screen
+  if(id==='lms-login'){
+    try{
+      var remEmailOn=localStorage.getItem('lms4__remember_email')==='1';
+      var savedEmail=localStorage.getItem('lms4__saved_email')||'';
+      var savedPw=localStorage.getItem('lms4__saved_pw')||'';
+      var eInp=document.getElementById('lms-login-email');
+      var pwInp=document.getElementById('lms-login-pw');
+      var remEmailCb=document.getElementById('lms-login-remember');
+      if(remEmailCb) remEmailCb.checked=remEmailOn;
+      if(remEmailOn&&savedEmail&&savedPw){
+        if(eInp&&!eInp.value) eInp.value=savedEmail;
+        if(pwInp&&!pwInp.value) pwInp.value=savedPw;
+        /* auto-login silently — same as the lms-signin path */
+        setTimeout(function(){lmsDoEmailLogin();},120);
+      }
+    }catch(e){}
+  }
   // Admin remember-me: pre-fill email+checkbox whenever the admin login view is shown
   if(id==='lms-admin-login'){
     setTimeout(function(){lmsAdminLoginPrefill();if(!localStorage.getItem('biz_adm_remember')){var el=document.getElementById('lms-adm-u');if(el)el.focus();}},80);
@@ -7935,6 +7987,8 @@ function lmsSigninByKey(){
   if(tier==='grp') tier='both'; // group keys grant full access
   var u=key.toLowerCase();
   var existing=_lmsLoad(u,'0');
+  /* Persist session so lmsAutoRestore() can skip the login form on return visits */
+  try{localStorage.setItem(LMS_NS+'_session',JSON.stringify({u:u,p:'0',ts:Date.now()}));}catch(e){}
   if(existing){
     _lmsUser=u;_lmsKey='0';_lmsProgress=existing;
     // Update name if provided and not yet stored
@@ -8059,6 +8113,17 @@ function lmsDoEmailLogin(){
         }
       }
     }catch(e){}
+  }
+  /* Key-based fallback: returning customers who activated via an access key
+     have no email field in their record, so the scan above finds nothing.
+     Their record is stored under key.toLowerCase() with PIN '0'.
+     If the standard lookup will fail, try treating input as a key. */
+  if(uEl && pEl){
+    var preCheck=_lmsLoad(uEl.value,pEl.value);
+    if(!preCheck){
+      var keyFallback=_lmsLoad(input,'0');
+      if(keyFallback){uEl.value=input;pEl.value='0';}
+    }
   }
   /* Wrap lmsSignin so we can reset the button on any early-return error path.
      lmsSignin sets the hidden lms-login-err; mirror it to lms-login-main-err
@@ -10854,7 +10919,7 @@ function _ecsa_saveMs(arr){
 }
 
 function ecsaSubTab(name){
-  ['ter','outcomes','milestones','evidence'].forEach(function(t){
+  ['ter','outcomes','milestones','evidence','guide'].forEach(function(t){
     var pane = document.getElementById('ecsa-pane-'+t);
     var btn  = document.getElementById('ecsa-sub-'+t);
     if(!pane||!btn) return;
@@ -10867,6 +10932,224 @@ function ecsaSubTab(name){
   if(name==='ter') ecsaRenderTer();
   if(name==='outcomes') ecsaRenderOutcomes();
   if(name==='milestones') ecsaRenderMilestones();
+  if(name==='guide') ecsaRenderGuide();
+}
+
+var _ECSA_GUIDE_RENDERED = false;
+function ecsaRenderGuide(){
+  if(_ECSA_GUIDE_RENDERED) return;
+  _ECSA_GUIDE_RENDERED = true;
+  var el = document.getElementById('ecsa-guide-sessions');
+  if(!el) return;
+
+  var PHASES = [
+    {num:1, title:'Phase 1: Eligibility Assessment and Application Setup', sub:'Sessions 1-3 — Confirm eligibility, create ECSA account, understand the full route', sessions:[
+      {code:'S1', title:'Initial Eligibility Review', tag:'Review / Documentation', body:`
+        <p style="font-size:12px;color:var(--fg2);margin:0 0 10px;">Before anything is submitted to ECSA, confirm the candidate meets the minimum requirements. A premature application wastes time and attracts an administration fee for resubmission.</p>
+        <div style="font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--fg3);margin:12px 0 6px;">Eligibility checklist — confirm all three</div>
+        <ul style="margin:0;padding-left:16px;display:flex;flex-direction:column;gap:5px;">
+          <li style="font-size:12px;color:var(--fg2);"><strong>Qualification:</strong> NQF 6 or higher in Electrical Engineering (National Diploma, B.Tech, or Advanced Diploma). Check the SAQA NQF level on the original certificate. DHET N3-N6 alone is not sufficient without a formal NQF 6 credential.</li>
+          <li style="font-size:12px;color:var(--fg2);"><strong>Experience:</strong> At least 3 years of relevant post-qualification engineering work. Work must be verifiable — permanent employment, payslips, or a letter of appointment on company letterhead.</li>
+          <li style="font-size:12px;color:var(--fg2);"><strong>Mentor availability:</strong> The candidate must be linked to a registered Pr.Eng or Pr.EngTech who will sign off competency evidence. If none exists, this must be resolved before the application proceeds.</li>
+        </ul>
+        <div style="font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--fg3);margin:12px 0 6px;">Documents to collect</div>
+        <table style="width:100%;border-collapse:collapse;font-size:11.5px;">
+          <thead><tr><th style="text-align:left;padding:5px 8px;background:var(--bg-alt);border:1px solid var(--border);color:var(--fg2);">Document</th><th style="text-align:left;padding:5px 8px;background:var(--bg-alt);border:1px solid var(--border);color:var(--fg2);">Purpose</th><th style="text-align:left;padding:5px 8px;background:var(--bg-alt);border:1px solid var(--border);color:var(--fg2);">Format</th></tr></thead>
+          <tbody>
+            <tr><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">Original qualification certificate</td><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">Confirm NQF level and field</td><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">Certified copy</td></tr>
+            <tr><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">Academic transcripts</td><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">Show subjects covered</td><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">Certified copy</td></tr>
+            <tr><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">ID document</td><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">ECSA account creation</td><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">Certified copy</td></tr>
+            <tr><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">Proof of employment (3 years)</td><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">Confirm experience</td><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">Letters on letterhead</td></tr>
+          </tbody>
+        </table>
+        <div style="background:rgba(180,83,9,.08);border-left:3px solid #b45309;border-radius:0 7px 7px 0;padding:9px 12px;font-size:12px;color:#b45309;margin-top:10px;">If the candidate holds only N3-N6 certificates and no formal NQF 6 diploma, they are not yet eligible. Direct them to complete a National Diploma at UNISA or a TVET college first. ECSA will not accept N6 alone.</div>
+      `},
+      {code:'S2', title:'ECSA Portal Registration and Account Setup', tag:'Portal Setup', body:`
+        <p style="font-size:12px;color:var(--fg2);margin:0 0 10px;">The ECSA online application system is at <strong>ecsa.co.za</strong>. The candidate registers a personal account using their ID number and a personal email address.</p>
+        <div style="font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--fg3);margin:10px 0 6px;">Common portal issues to anticipate</div>
+        <ul style="margin:0;padding-left:16px;display:flex;flex-direction:column;gap:5px;">
+          <li style="font-size:12px;color:var(--fg2);"><strong>Email not found / login fails:</strong> ECSA sometimes has records from past interactions. Try "Forgot Password" first. If the account exists under a different email, ECSA head office must reset it.</li>
+          <li style="font-size:12px;color:var(--fg2);"><strong>ID mismatch:</strong> The name on the ECSA account must match the qualification certificate exactly. Any variation must be corrected before submission.</li>
+          <li style="font-size:12px;color:var(--fg2);"><strong>Category selection:</strong> Confirm the application category is "Engineering Technician (Pr.EngTech)" and not accidentally Pr.EngTech(SA) or Pr.Eng.</li>
+        </ul>
+        <div style="background:var(--bg-alt);border-left:3px solid var(--amb);border-radius:0 7px 7px 0;padding:9px 12px;font-size:12px;color:var(--fg2);margin-top:10px;">Walk the candidate through the portal in this session — do not leave them to do it alone. Confirm: Account created, qualification uploaded, application category correct (Pr.EngTech, Discipline: Electrical Engineering), logbook section located.</div>
+      `},
+      {code:'S3', title:'Understanding the 11 ECSA Engineering Competencies', tag:'Competency Framework', body:`
+        <p style="font-size:12px;color:var(--fg2);margin:0 0 10px;">ECSA evaluates candidates against 11 engineering competencies. The candidate must demonstrate evidence for each through real project work, designs, tests, compliance documents, etc.</p>
+        <table style="width:100%;border-collapse:collapse;font-size:11.5px;">
+          <thead><tr><th style="text-align:left;padding:5px 8px;background:var(--bg-alt);border:1px solid var(--border);color:var(--fg2);">#</th><th style="text-align:left;padding:5px 8px;background:var(--bg-alt);border:1px solid var(--border);color:var(--fg2);">Competency</th><th style="text-align:left;padding:5px 8px;background:var(--bg-alt);border:1px solid var(--border);color:var(--fg2);">Electrical Example</th></tr></thead>
+          <tbody>
+            <tr><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">C1</td><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">Problem solving</td><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">Fault-finding on a tripping breaker; cable sizing recalculation after load change</td></tr>
+            <tr><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">C2</td><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">Applied scientific and engineering knowledge</td><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">Ohm's Law, voltage drop calculations, SANS 10142-1 rules applied to real installations</td></tr>
+            <tr><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">C3</td><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">Engineering design</td><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">DB schedule, single-line diagram, earthing layout</td></tr>
+            <tr><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">C4</td><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">Investigations, experiments and data analysis</td><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">Earth electrode tests, IR tests, loop impedance — with actual measured numbers</td></tr>
+            <tr><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">C5</td><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">Engineering methods, skills and tools</td><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">Megger, loop tester, clamp meter, thermographic inspection, BMS commissioning</td></tr>
+            <tr><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">C6</td><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">Professional and technical communication</td><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">Site reports, CoC documentation, inspection notes, test certificates</td></tr>
+            <tr><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">C7</td><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">Sustainability and societal impact</td><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">Solar PV integration, energy efficiency, load reduction, SSEG compliance — state kWh saved</td></tr>
+            <tr><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">C8</td><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">Management and leadership</td><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">Supervising sub-contractors, managing deliveries, coordinating inspections, training a team member</td></tr>
+            <tr><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">C9</td><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">Ethics, professionalism and conduct</td><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">OHS Act compliance, ECA(SA) code of conduct, refusing to certify unsafe work</td></tr>
+            <tr><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">C10</td><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">Lifelong learning</td><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">CPD activities, SANS workshops, ECA(SA) seminars, online courses, SAIEE membership</td></tr>
+            <tr><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">C11</td><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">Outcomes of a systematic approach</td><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">Projects completed on time and to spec, punch list resolution, handover documentation</td></tr>
+          </tbody>
+        </table>
+        <div style="background:var(--bg-alt);border-left:3px solid var(--amb);border-radius:0 7px 7px 0;padding:9px 12px;font-size:12px;color:var(--fg2);margin-top:10px;">Go through each competency and ask the candidate to name one real example from their work. Write these down — they become the foundation for logbook entries. Identify which are well-evidenced vs. which need more deliberate work before submission.</div>
+      `}
+    ]},
+    {num:2, title:'Phase 2: Logbook and Competency Evidence Development', sub:'Sessions 4-8 — Produce complete, mentor-signed logbook entries for all 11 competencies', sessions:[
+      {code:'S4', title:'Logbook Structure and First Entries', tag:'Writing Workshop', body:`
+        <div style="font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--fg3);margin:0 0 6px;">The anatomy of a strong logbook entry</div>
+        <ul style="margin:0 0 10px;padding-left:16px;display:flex;flex-direction:column;gap:5px;">
+          <li style="font-size:12px;color:var(--fg2);"><strong>Project/task name and employer:</strong> e.g. "Residential SSEG Solar PV Installation, 10 kVA — Client XYZ, Sandton — Wetility Energy, March 2026"</li>
+          <li style="font-size:12px;color:var(--fg2);"><strong>Engineering context:</strong> Describe the system, the brief, the applicable standard (SANS 10142-1, NRS 097-2-1, NRS 048, OHS Act, etc.).</li>
+          <li style="font-size:12px;color:var(--fg2);"><strong>What the candidate did:</strong> First-person active voice. Specific actions taken, calculations made, decisions made, documents produced.</li>
+          <li style="font-size:12px;color:var(--fg2);"><strong>Outcome:</strong> What was achieved, verified, handed over, or approved.</li>
+          <li style="font-size:12px;color:var(--fg2);"><strong>Competency mapping:</strong> State which ECSA competency (C1-C11) this entry demonstrates and how.</li>
+        </ul>
+        <div style="background:rgba(180,83,9,.08);border-left:3px solid #b45309;border-radius:0 7px 7px 0;padding:9px 12px;font-size:12px;color:#b45309;">Do not let the candidate submit generic or vague entries. The panel specifically looks for engineering depth. An entry that could have been written by someone who merely watched the work is not acceptable. Set homework: 3 entries before S5 — one for C2, one for C4, one for C6.</div>
+      `},
+      {code:'S5', title:'Logbook Review — C1 to C4', tag:'Logbook Review', body:`
+        <div style="font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--fg3);margin:0 0 6px;">Common weaknesses at this stage</div>
+        <ul style="margin:0;padding-left:16px;display:flex;flex-direction:column;gap:5px;">
+          <li style="font-size:12px;color:var(--fg2);"><strong>C1 (Problem solving):</strong> Candidates describe the problem but not how they solved it. Push for the reasoning: "I calculated the fault current using ZS = Ze + (R1 + R2) and confirmed the PSCC was within the MCB rated Isc."</li>
+          <li style="font-size:12px;color:var(--fg2);"><strong>C2 (Applied knowledge):</strong> Entries name the standard (SANS 10142-1) but do not say which clause was applied. Clause references strengthen entries significantly.</li>
+          <li style="font-size:12px;color:var(--fg2);"><strong>C3 (Design):</strong> Candidates say "I did the design" but do not explain what parameters drove the decisions (load calculation, diversity factor, cable derating, voltage drop limit).</li>
+          <li style="font-size:12px;color:var(--fg2);"><strong>C4 (Investigations):</strong> Must include actual numbers — test results, measured values, comparison against expected values or limits.</li>
+        </ul>
+        <div style="background:var(--bg-alt);border-left:3px solid var(--amb);border-radius:0 7px 7px 0;padding:9px 12px;font-size:12px;color:var(--fg2);margin-top:10px;">Do NOT counter-sign entries yet. Counter-signing happens only once the full logbook is complete and ready for submission. Signing early and then revising creates inconsistency in the ECSA portal.</div>
+      `},
+      {code:'S6', title:'Logbook Review — C5 to C8', tag:'Logbook Review', body:`
+        <ul style="margin:0;padding-left:16px;display:flex;flex-direction:column;gap:6px;">
+          <li style="font-size:12px;color:var(--fg2);"><strong>C5 (Methods and tools):</strong> Name the instrument, test standard (SANS 10142-1 Section 7, SANS 1434, etc.), the procedure followed, and the result. BMS/SCADA work, solar PV inverter commissioning, thermographic surveys all qualify.</li>
+          <li style="font-size:12px;color:var(--fg2);"><strong>C6 (Communication):</strong> Every CoC issued, every inspection report, every technical specification or scope of works. The entry should reference the document type, the purpose, and the audience.</li>
+          <li style="font-size:12px;color:var(--fg2);"><strong>C7 (Sustainability):</strong> Solar PV, BESS, energy efficiency upgrades, load management. State the energy or financial impact (kWh saved, load reduced by X kVA, carbon reduction) — not just what was installed.</li>
+          <li style="font-size:12px;color:var(--fg2);"><strong>C8 (Management):</strong> Coordinating a subcontractor, managing a material delivery, running a site meeting, training a team member. Describe the management challenge, approach, and outcome.</li>
+        </ul>
+        <div style="background:rgba(21,128,61,.08);border-left:3px solid #15803d;border-radius:0 7px 7px 0;padding:9px 12px;font-size:12px;color:#15803d;margin-top:10px;">C7 and C8 are often the strongest competencies for solar PV EPC professionals. If the candidate has worked on SSEG or large-scale projects, these two should have multiple supporting entries.</div>
+      `},
+      {code:'S7', title:'Logbook Review — C9 to C11 and Full Coherence Check', tag:'Quality Gate', body:`
+        <ul style="margin:0 0 10px;padding-left:16px;display:flex;flex-direction:column;gap:6px;">
+          <li style="font-size:12px;color:var(--fg2);"><strong>C9 (Ethics):</strong> Not a dramatic dilemma — routine professional conduct: issuing a CoC only after a compliant inspection, refusing to certify non-compliant work, disclosing a conflict of interest, following OHS Act on a site.</li>
+          <li style="font-size:12px;color:var(--fg2);"><strong>C10 (Lifelong learning):</strong> CPD activities, online courses, SANS workshops, ECA(SA) seminars, YouTube study sessions, reading new editions of standards. Every activity listed here must already appear in the CPD log.</li>
+          <li style="font-size:12px;color:var(--fg2);"><strong>C11 (Systematic outcomes):</strong> Project plans, punch lists, handover documentation, client sign-off, as-built drawings. Show that the candidate's work has a beginning, a systematic middle, and a verified end.</li>
+        </ul>
+        <div style="font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--fg3);margin:10px 0 6px;">Full coherence check — read the logbook as a panel member</div>
+        <ul style="margin:0;padding-left:16px;display:flex;flex-direction:column;gap:4px;">
+          <li style="font-size:12px;color:var(--fg2);">All 11 competencies evidenced by at least one entry each?</li>
+          <li style="font-size:12px;color:var(--fg2);">Chronological consistency — do dates and employers align with the experience claimed?</li>
+          <li style="font-size:12px;color:var(--fg2);">No duplicated entries (same project text appearing under three competencies)?</li>
+          <li style="font-size:12px;color:var(--fg2);">Technical content aligns with the stated NQF 6 Electrical Engineering qualification?</li>
+          <li style="font-size:12px;color:var(--fg2);">Writing is professional — no grammatical errors, no casual language?</li>
+        </ul>
+        <div style="background:rgba(180,83,9,.08);border-left:3px solid #b45309;border-radius:0 7px 7px 0;padding:9px 12px;font-size:12px;color:#b45309;margin-top:10px;">Do not counter-sign or upload the logbook until it passes this full coherence check. Once submitted to ECSA, corrections require a formal withdrawal request — weeks of delay.</div>
+      `},
+      {code:'S8', title:'Mentor Counter-Signature and Logbook Upload', tag:'Submission', body:`
+        <p style="font-size:12px;color:var(--fg2);margin:0 0 10px;">Your counter-signature confirms you have read the entries and believe they accurately represent the candidate's own work. You are not certifying every calculation — you are confirming the described experience is genuine and the competency mapping is reasonable.</p>
+        <div style="font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--fg3);margin:10px 0 6px;">Upload sequence in the ECSA portal</div>
+        <ul style="margin:0;padding-left:16px;display:flex;flex-direction:column;gap:4px;">
+          <li style="font-size:12px;color:var(--fg2);">Confirm application is in "Draft" status — not yet submitted.</li>
+          <li style="font-size:12px;color:var(--fg2);">Upload the signed logbook (PDF).</li>
+          <li style="font-size:12px;color:var(--fg2);">Upload qualification certificate, ID, and employment letters.</li>
+          <li style="font-size:12px;color:var(--fg2);">Confirm the CPD record is current and linked to the application.</li>
+          <li style="font-size:12px;color:var(--fg2);">Review the full application summary before clicking Submit — once submitted it enters the queue and cannot be edited without a formal withdrawal request.</li>
+        </ul>
+        <div style="background:var(--bg-alt);border-left:3px solid var(--amb);border-radius:0 7px 7px 0;padding:9px 12px;font-size:12px;color:var(--fg2);margin-top:10px;">ECSA charges a non-refundable application fee at submission (approximately R1 500-R2 500 — confirm the current fee on ecsa.co.za before submission, as it changes with the annual tariff review).</div>
+      `}
+    ]},
+    {num:3, title:'Phase 3: CPD Recording and Ongoing Tracking', sub:'Sessions 9-10 — Ensure a full year of CPD is recorded correctly in the portal', sessions:[
+      {code:'S9', title:'CPD Categories, Credits, and Recording', tag:'CPD Setup', body:`
+        <table style="width:100%;border-collapse:collapse;font-size:11.5px;margin-bottom:10px;">
+          <thead><tr><th style="text-align:left;padding:5px 8px;background:var(--bg-alt);border:1px solid var(--border);color:var(--fg2);">Category</th><th style="text-align:left;padding:5px 8px;background:var(--bg-alt);border:1px solid var(--border);color:var(--fg2);">Description</th><th style="text-align:left;padding:5px 8px;background:var(--bg-alt);border:1px solid var(--border);color:var(--fg2);">Electrical Examples</th></tr></thead>
+          <tbody>
+            <tr><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">Cat 1</td><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">Purposeful learning</td><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">ECA(SA) CPD seminars, SAIEE webinars, ECSA events, online engineering courses, DHET exam prep sessions</td></tr>
+            <tr><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">Cat 2</td><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">Participation and contribution</td><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">Presenting at training, mentoring a junior, writing technical articles, serving on SAIEE/ECA(SA) committees</td></tr>
+            <tr><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">Cat 3</td><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">Practical experience</td><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">Projects completed, CoCs issued, solar PV sites commissioned — any verifiable professional work</td></tr>
+            <tr><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">Cat 4</td><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">Formal study in progress</td><td style="padding:5px 8px;border:1px solid var(--border);color:var(--fg2);">UNISA National Diploma modules, B.Tech studies, any enrolled qualification</td></tr>
+          </tbody>
+        </table>
+        <div style="background:rgba(21,128,61,.08);border-left:3px solid #15803d;border-radius:0 7px 7px 0;padding:9px 12px;font-size:12px;color:#15803d;">YouTube study sessions, SANS standard reading groups, and site commissioning all qualify — they just need to be logged with dates and brief descriptions. The candidate likely has far more qualifying CPD than they realise. The key is to record it, not just do it.</div>
+      `},
+      {code:'S10', title:'CPD Review and Pre-Submission Checklist', tag:'Pre-Submission', body:`
+        <div style="font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--fg3);margin:0 0 6px;">Pre-submission checklist — confirm all items</div>
+        <ul style="margin:0 0 10px;padding-left:16px;display:flex;flex-direction:column;gap:4px;">
+          <li style="font-size:12px;color:var(--fg2);">All 11 competency areas covered with at least one substantive logbook entry each.</li>
+          <li style="font-size:12px;color:var(--fg2);">Logbook counter-signed by mentor / facilitator / employer representative.</li>
+          <li style="font-size:12px;color:var(--fg2);">Qualification certificate (certified copy) uploaded.</li>
+          <li style="font-size:12px;color:var(--fg2);">ID document (certified copy) uploaded.</li>
+          <li style="font-size:12px;color:var(--fg2);">Employment letters covering 3+ years uploaded.</li>
+          <li style="font-size:12px;color:var(--fg2);">CPD record showing at least 12 months of activities across multiple categories.</li>
+          <li style="font-size:12px;color:var(--fg2);">Application fee confirmed and payment method ready.</li>
+          <li style="font-size:12px;color:var(--fg2);">Application summary reviewed — name, ID, qualification, discipline all correct.</li>
+        </ul>
+        <div style="font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--fg3);margin:10px 0 6px;">Post-submission timeline</div>
+        <ul style="margin:0;padding-left:16px;display:flex;flex-direction:column;gap:4px;">
+          <li style="font-size:12px;color:var(--fg2);"><strong>Acknowledgement:</strong> ECSA sends acknowledgement within a few working days.</li>
+          <li style="font-size:12px;color:var(--fg2);"><strong>Screening:</strong> Applications screened for completeness — 2 to 4 weeks typically.</li>
+          <li style="font-size:12px;color:var(--fg2);"><strong>Peer review:</strong> Assigned to a Peer Review Panel of two registered engineers — 4 to 12 weeks.</li>
+          <li style="font-size:12px;color:var(--fg2);"><strong>Outcome:</strong> Pass / Referred for Oral Interview / Request for Additional Evidence / Deferred.</li>
+        </ul>
+        <div style="background:var(--bg-alt);border-left:3px solid var(--amb);border-radius:0 7px 7px 0;padding:9px 12px;font-size:12px;color:var(--fg2);margin-top:10px;">Track the application status in the ECSA portal at least once a fortnight. ECSA communicates primarily by email and portal messages — if the candidate's email address changes, it must be updated in the portal immediately.</div>
+      `}
+    ]},
+    {num:4, title:'Phase 4: Peer Review Panel and Post-Registration', sub:'Sessions 11-12 — Prepare the candidate to defend their logbook, then plan post-registration obligations', sessions:[
+      {code:'S11', title:'Understanding the Peer Review Process', tag:'Panel Prep', body:`
+        <p style="font-size:12px;color:var(--fg2);margin:0 0 10px;">The peer review panel consists of two registered professional engineers or technicians appointed by ECSA. They read the logbook independently and assess whether evidence demonstrates Pr.EngTech-level competency. If satisfied, no oral interview is required. If they find gaps, they may refer for an oral or request additional written evidence.</p>
+        <div style="font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--fg3);margin:10px 0 6px;">Mock interview — do this in this session</div>
+        <ul style="margin:0;padding-left:16px;display:flex;flex-direction:column;gap:5px;">
+          <li style="font-size:12px;color:var(--fg2);">"Walk me through your most technically challenging project." — They must describe the engineering problem, analysis performed, standard applied, and outcome fluently.</li>
+          <li style="font-size:12px;color:var(--fg2);">"How did you calculate the cable size for [a project in their logbook]?" — They must recall the method, inputs, and result.</li>
+          <li style="font-size:12px;color:var(--fg2);">"What would you do differently on that project if you did it again?" — This tests C10 (reflective learning).</li>
+        </ul>
+        <div style="background:rgba(180,83,9,.08);border-left:3px solid #b45309;border-radius:0 7px 7px 0;padding:9px 12px;font-size:12px;color:#b45309;margin-top:10px;">If the candidate cannot answer questions about their own logbook entries, the logbook is not ready. Only include work the candidate genuinely understands and can defend — panel members will spot invented or exaggerated entries.</div>
+      `},
+      {code:'S12', title:'Post-Registration — Annual Obligations and Upgrade Pathways', tag:'Post-Reg Planning', body:`
+        <div style="font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--fg3);margin:0 0 6px;">Annual obligations after registration</div>
+        <ul style="margin:0 0 10px;padding-left:16px;display:flex;flex-direction:column;gap:4px;">
+          <li style="font-size:12px;color:var(--fg2);"><strong>Annual renewal fee:</strong> ECSA registration must be renewed annually. If the fee is not paid, the registration lapses and cannot be used for work requiring a registered professional.</li>
+          <li style="font-size:12px;color:var(--fg2);"><strong>Annual CPD:</strong> ECSA requires continued CPD recording every year. The annual CPD obligation for Pr.EngTech is defined in ECSA's CPD Policy. Failure can result in suspension.</li>
+          <li style="font-size:12px;color:var(--fg2);"><strong>SAIEE membership:</strong> Pr.EngTech status often qualifies for SAIEE Member (not Associate) status — upgrade SAIEE alongside ECSA registration for a stronger professional profile.</li>
+        </ul>
+        <div style="font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--fg3);margin:10px 0 6px;">Upgrade pathways after Pr.EngTech</div>
+        <ul style="margin:0;padding-left:16px;display:flex;flex-direction:column;gap:4px;">
+          <li style="font-size:12px;color:var(--fg2);"><strong>Pr.Eng:</strong> Requires NQF 7 or 8 engineering qualification (B.Eng or B.Eng (Hons)). A Pr.EngTech holder who upgrades their qualification to NQF 7+ can apply to convert their registration. Prior ECSA experience is taken into account.</li>
+          <li style="font-size:12px;color:var(--fg2);"><strong>SAIEE Fellow or Senior Member:</strong> Peer-reviewed grade upgrade within SAIEE, based on experience and contribution — can be pursued in parallel with ECSA registration maintenance.</li>
+        </ul>
+        <div style="background:rgba(21,128,61,.08);border-left:3px solid #15803d;border-radius:0 7px 7px 0;padding:9px 12px;font-size:12px;color:#15803d;margin-top:10px;">Once the candidate achieves Pr.EngTech registration, record the registration number and registration date in the TER Ledger tab for tracking. Your facilitation role transitions to periodic check-ins — confirming annual renewals, assisting with CPD planning, supporting upgrade applications.</div>
+      `}
+    ]}
+  ];
+
+  var html = '';
+  PHASES.forEach(function(ph){
+    html += '<div style="margin-bottom:4px;">';
+    html += '<div style="display:flex;align-items:center;gap:10px;margin:16px 0 8px;">';
+    html += '<div style="width:28px;height:28px;border-radius:50%;background:var(--amb);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">'+ph.num+'</div>';
+    html += '<div><div style="font-size:12.5px;font-weight:700;color:var(--fg);">'+ph.title+'</div>';
+    html += '<div style="font-size:11px;color:var(--fg3);">'+ph.sub+'</div></div></div>';
+
+    ph.sessions.forEach(function(s){
+      var sid = 'ecsa-g-'+s.code.toLowerCase();
+      html += '<div style="background:var(--bg-alt);border:1px solid var(--border);border-radius:8px;margin-bottom:8px;overflow:hidden;">';
+      html += '<div style="display:flex;align-items:center;gap:10px;padding:11px 14px;cursor:pointer;" onclick="ecsaGuideToggle(\''+sid+'\')">';
+      html += '<div style="width:26px;height:26px;border-radius:6px;background:var(--ecsa-bg,rgba(27,76,130,.12));color:var(--amb);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">'+s.code+'</div>';
+      html += '<div style="flex:1;min-width:0;"><div style="font-size:12.5px;font-weight:700;color:var(--fg);">'+s.title+'</div>';
+      html += '<div style="font-size:11px;color:var(--fg3);">'+s.tag+'</div></div>';
+      html += '<div id="'+sid+'-chv" style="color:var(--fg3);font-size:14px;transition:transform .2s;">&#9660;</div>';
+      html += '</div>';
+      html += '<div id="'+sid+'" style="display:none;padding:0 14px 14px;border-top:1px solid var(--border);">'+s.body+'</div>';
+      html += '</div>';
+    });
+    html += '</div>';
+  });
+
+  el.innerHTML = html;
+}
+function ecsaGuideToggle(id){
+  var pane = document.getElementById(id);
+  var chv  = document.getElementById(id+'-chv');
+  if(!pane) return;
+  var open = pane.style.display !== 'none';
+  pane.style.display = open ? 'none' : '';
+  if(chv) chv.style.transform = open ? '' : 'rotate(180deg)';
 }
 
 function ecsaRenderTer(){

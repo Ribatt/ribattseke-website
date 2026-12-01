@@ -55,7 +55,7 @@
           "hub-enquiries":  { "title": "Companion Enquiries",             "status": "active" },
           "hub-poe":        { "title": "Portfolio of Evidence",           "status": "active" },
           "hub-sops":       { "title": "SOPs Library",                    "status": "active" },
-          "hub-ecsa":       { "title": "ECSA / SAIEE Tracking",           "status": "active", "note": "ECSA here = Engineering Council, not ECA(SA)" },
+          "hub-ecsa":       { "title": "ECSA / SAIEE Tracking",           "status": "active", "note": "ECSA here = Engineering Council, not ECA(SA). 5 sub-tabs: TER Ledger, 11 Outcomes, Milestones, Draft Check, Facilitator Guide (12-session 4-phase guide, ecsaRenderGuide)" },
           "hub-qbank":      { "title": "LMS Question Bank",              "status": "active" },
           "hub-attempts":   { "title": "Attempt History",                "status": "active" },
           "hub-predictor":  { "title": "Exam Predictor — Paper 1 & 2",   "status": "active" },
@@ -164,5 +164,16 @@
     { "item": "Level 5 content (Inspection, Testing & CoC)", "priority": "medium", "note": "eb04 panel shell exists; content not built" },
     { "item": "Cross-device progress sync", "priority": "medium", "note": "localStorage is per-device; requires Firebase integration decision" },
     { "item": "sec5_part2 and table_6_4b images", "priority": "low", "note": "Text content complete; images would add visual reference only" }
-  ]
+  ],
+
+  "lms_login_notes": {
+    "session_key": "lms4__session — {u, p, ts}; 30-day TTL; read by lmsAutoRestore() on study tab switch",
+    "email_remember_keys": "lms4__saved_email, lms4__saved_pw, lms4__remember_email",
+    "key_user_record": "stored as lms4_{key.toLowerCase()}_0 (PIN='0'); no email field",
+    "fixes_applied": [
+      "lmsSigninByKey() now saves lms4__session on success (Bug 1)",
+      "lmsShowView('lms-login') now restores lms4__saved_email/pw and auto-calls lmsDoEmailLogin() when remember-me is set (Bug 2)",
+      "lmsDoEmailLogin() now falls back to _lmsLoad(input,'0') if standard email scan finds nothing — covers key-based users on the email form (Bug 3)"
+    ]
+  }
 }
