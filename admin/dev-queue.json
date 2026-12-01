@@ -48,8 +48,8 @@
       "plainInstruction": "Embed the screenshot of the sustained current-carrying capacity formula from the study guide or SANS 10142-1 Section 5.2.2 as image id 'sec5_part2'. No new content to be generated — asset must be a screenshot from the study guide or standard. Tseke to upload the screenshot; Claude to embed at insertion point in Segment 5, Section 2 (same pattern as sec5_part1).",
       "sourceRef": "SANS 10142-1 Section 5.2.2 — sustained CCC formula (study guide screenshot)",
       "contentSource": "screenshot — study guide or SANS 10142-1 hard copy. No AI-generated content.",
-      "status": "needs_review",
-      "notes": "Waiting on screenshot upload from Tseke. Insertion point: Level 2 (eb01) Segment 5 Section 2, immediately after the correction-factor table (sec5_part1). Same Google Drive embed pattern used for pscc_zcond, pscc_formulas, pscc_dc."
+      "status": "applied",
+      "notes": "Downloaded SANS 10142-1:2026 PDF directly from Google Drive (file ID: 1kNiSyg36Wwg2ZW6y59xfhfIG7uRu1Lk-). Rasterized PDF page 86 (§6.2.3 Basis of tabulated current-carrying capacity) at 150 DPI. Embedded as id='sec5_part2' in SEG_CONTENT key 5 (eb01 Level 2), immediately before the closing of the correction-factor section."
     },
     {
       "id": "DQ-007",
@@ -57,8 +57,8 @@
       "plainInstruction": "Embed the screenshot of Table 6.4b (mV/A/m values, thermoplastic cables) from the study guide or SANS 10142-1 Section 6 as image id 'table_6_4b'. No new content to be generated — asset must be a screenshot from the study guide or standard. Tseke to upload the screenshot; Claude to embed at insertion point in Segment 6 Method 1.",
       "sourceRef": "SANS 10142-1 Section 6 — Table 6.4b (mV/A/m — study guide screenshot)",
       "contentSource": "screenshot — study guide or SANS 10142-1 hard copy. No AI-generated content.",
-      "status": "needs_review",
-      "notes": "Waiting on screenshot upload from Tseke. Insertion point: Level 2 (eb01) Segment 6 Method 1 section, below the existing Method 1 worked example text. Same Google Drive embed pattern as other image assets."
+      "status": "applied",
+      "notes": "Downloaded SANS 10142-1:2026 PDF directly from Google Drive. Rasterized PDF page 107 (Table 6.4(b) — Multicore PVC insulated armoured cables, voltage drop mV/A/m, copper conductors) at 150 DPI. Embedded as id='table_6_4b' in SEG_CONTENT key 6 (eb01 Level 2), at the end of Method 1 section immediately before the Method 2 heading."
     },
     {
       "id": "DQ-008",
@@ -66,8 +66,8 @@
       "plainInstruction": "Embed screenshots for Voltage Drop Methods 2 (Table D.1 impedance), 3 (resistivity first-principles), and 4 (temperature correction Ct) from the study guide or SANS 10142-1. No new text to be written — all content is screenshots from the study guide or standard. Existing Methods 1, 5a, 5b, 6, 7 must not be altered. Tseke to upload screenshots; Claude to embed each at the correct Method sub-section in Segment 6.",
       "sourceRef": "SANS 10142-1 Section 5.2.2, Annex D Table D.1, Annex E — study guide screenshots",
       "contentSource": "screenshots — study guide or SANS 10142-1 hard copy. No AI-generated content.",
-      "status": "needs_review",
-      "notes": "Waiting on screenshot uploads from Tseke for Methods 2, 3, and 4. Method 2: Table D.1 conductor impedance table. Method 3: resistivity formula page. Method 4: Ct temperature correction factor page. Each gets its own image id (e.g. seg6_m2, seg6_m3, seg6_m4). Same Google Drive embed pattern as existing image assets."
+      "status": "applied",
+      "notes": "Downloaded SANS 10142-1:2026 PDF directly from Google Drive. Rasterized three pages: p.311 (Table D.1 — Impedance of 600/1 000 V conductors, landscape), p.312 (D.2 Alternative VD calculation, resistivity formula), p.313 (D.2.4 VD with power factor R cosØ + X sinØ). Embedded: seg6_m2 after Method 2 heading, seg6_m3 after Method 3 heading, seg6_m4 after Method 4 heading — all in SEG_CONTENT key 6 (eb01 Level 2)."
     }
   ]
 }
