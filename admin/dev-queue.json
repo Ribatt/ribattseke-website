@@ -1,6 +1,6 @@
 {
-  "version": "1.0",
-  "strictNamingRule": "Always preserve exact SANS 10142-1, SANS 10198, SANS 10292, SANS 1507-1, SANS 1973-3, OHS Act, and DHET (11040412 / 11040432) designations and existing track IDs. Never invent generic AI labels or rewrite content not requested.",
+  "version": "1.1",
+  "strictNamingRule": "Always preserve exact SANS 10142-1, SANS 10198-1/10198-2, SANS 10292, SANS 1507-1, SANS 1973-3, OHS Act, and DHET (11040412 / 11040432) designations and existing track IDs across all IR view labels, module previews, and syllabusScope text. Never invent generic AI labels or rewrite content not requested. All 30 tracks and existing appearances[] entries must remain intact without altering track IDs or historical appearance records.",
   "queue": [
     {
       "id": "DQ-001",
@@ -56,7 +56,15 @@
       "plainInstruction": "Locate or create the image asset referenced as 'table_6_4b' (Table 6.4b voltage drop values, Method 1, from SANS 10142-1 Section 6). Asset does not appear anywhere in tab-study.html.",
       "sourceRef": "SANS 10142-1 Section 6 — Table 6.4b (mV/A/m values, Method 1 — Thermoplastic insulated cables)",
       "status": "needs_review",
-      "notes": "grep for 'table_6_4b' in tab-study.html returned no matches — asset reference does not exist in the file. Table 6.4b appears in SANS 10142-1 Section 6 and is frequently examined in Paper 2 (T890) volt-drop calculations. Required action: (1) confirm intended filename, (2) identify insertion point (track 17, §6 or track 29, Calculations), (3) create or source the table image. Section 6 Methods 2–7 stubs also unimplemented — flag for separate DQ item if needed."
+      "notes": "grep for 'table_6_4b' in tab-study.html returned no matches — asset reference does not exist in the file. Table 6.4b appears in SANS 10142-1 Section 6 and is frequently examined in Paper 2 (T890) volt-drop calculations. Required action: (1) confirm intended filename, (2) identify insertion point (track 17, §6 or track 29, Calculations), (3) create or source the table image."
+    },
+    {
+      "id": "DQ-008",
+      "target": "tab-study.html — SANS 10142-1 Section 6 — Voltage Drop Methods 2-7 content stubs",
+      "plainInstruction": "Implement the remaining voltage-drop calculation methods for Level 2 (eb01) Segment 6 as full worked-example content. Methods already implemented: Method 1 (mV/A/m — Table 6.4b, text complete, table_6_4b image pending DQ-007), Method 5a (series/multi-load radial), Method 5b (ring main), Method 6 (DC circuit), Method 7 (combined Ct exam strategy). Outstanding: Method 2 (Table D.1 impedance method), Method 3 (resistivity first-principles), Method 4 (temperature correction Ct). Do not alter existing Method 1, 5a, 5b, 6, 7 content. All content must cite exact SANS 10142-1 clause references (Section 5.2.2, Annex D Table D.1, Annex E) and use exact section/annex titles from the standard without paraphrasing.",
+      "sourceRef": "SANS 10142-1 Section 5.2.2, Annex D Table D.1, Annex E — voltage drop calculation methods",
+      "status": "needs_review",
+      "notes": "Methods 2, 3, and 4 are listed in site-state.json as planned content under Level 2 Segment 6. Method 2 uses Table D.1 conductor impedance; Method 3 uses resistivity from first principles (ρ = 0.0172 Ω·mm²/m for copper at 20°C); Method 4 applies temperature correction factor Ct per SANS 10142-1 Annex E. All three are regularly examined in Paper 2 (T890) volt-drop questions. Build only after Tseke confirms the approach — do not auto-generate SANS text."
     }
   ]
 }
