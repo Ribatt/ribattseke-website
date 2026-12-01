@@ -230,8 +230,61 @@
               PIN: <strong id="lms-await-p" style="color:var(--fg);"></strong>
             </div>
           </div>
-          <p style="font-size:12px;color:var(--fg3);margin-bottom:16px;">Screenshot this screen. You will sign in with these details once you receive your key.</p>
-          <button class="lms-btn" onclick="lmsShowView('lms-login')">OK, I will come back with my key</button>
+          <p style="font-size:12px;color:var(--fg3);margin-bottom:16px;">Screenshot this screen. Sign in any time — you have free access to YouTube sessions and WhatsApp support while you wait. Riba will notify you once your professional companion is assigned.</p>
+          <button class="lms-btn" onclick="lmsShowView('lms-login')">Go to sign in</button>
+        </div>
+      </div>
+
+      <!-- FREE ACCESS HUB — shown to pending learners while admin assigns companion -->
+      <div id="lms-free" class="lms-view">
+        <div class="lms-card" style="padding:0;overflow:hidden;">
+          <!-- Activation banner -->
+          <div style="background:linear-gradient(135deg,#1E8540 0%,#145c2e 100%);padding:18px 20px 14px;color:#fff;">
+            <div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.8;margin-bottom:4px;">&#128276; Account pending</div>
+            <div style="font-size:17px;font-weight:800;line-height:1.3;" id="lms-free-name">Welcome!</div>
+            <div style="font-size:12px;opacity:.85;margin-top:4px;">Your professional access is being set up. Riba will assign your companion shortly — you will be notified via WhatsApp.</div>
+          </div>
+
+          <div style="padding:16px 18px;">
+            <!-- Free content tiles -->
+            <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--fg3);margin-bottom:10px;">Free while you wait</div>
+
+            <!-- YouTube -->
+            <a href="https://www.youtube.com/@tseke-sk-riba" target="_blank" rel="noopener"
+               style="display:flex;align-items:center;gap:12px;padding:13px 14px;background:var(--bg-alt);border:1.5px solid var(--border);border-radius:10px;text-decoration:none;color:var(--fg);margin-bottom:10px;">
+              <span style="font-size:28px;line-height:1;">&#127909;</span>
+              <div>
+                <div style="font-weight:700;font-size:13.5px;">YouTube — Study Sessions</div>
+                <div style="font-size:11.5px;color:var(--fg3);margin-top:1px;">Full session recordings free on @tseke-sk-riba — Installation Rules, ECSA, Exam walkthroughs</div>
+              </div>
+              <span style="margin-left:auto;font-size:13px;color:#c4302b;font-weight:700;">&#9654;</span>
+            </a>
+
+            <!-- WhatsApp -->
+            <a href="https://wa.me/27724748888?text=Hi+Riba%2C+I+signed+up+on+the+platform+and+would+like+to+know+more" target="_blank" rel="noopener"
+               style="display:flex;align-items:center;gap:12px;padding:13px 14px;background:var(--bg-alt);border:1.5px solid var(--border);border-radius:10px;text-decoration:none;color:var(--fg);margin-bottom:10px;">
+              <span style="font-size:28px;line-height:1;">&#128172;</span>
+              <div>
+                <div style="font-weight:700;font-size:13.5px;">WhatsApp Riba directly</div>
+                <div style="font-size:11.5px;color:var(--fg3);margin-top:1px;">Ask questions, get study tips or confirm your registration — 072 474 8888</div>
+              </div>
+              <span style="margin-left:auto;font-size:13px;color:#25D366;font-weight:700;">&#10148;</span>
+            </a>
+
+            <!-- Free intro segment teaser -->
+            <div style="padding:13px 14px;background:rgba(30,133,64,.06);border:1.5px solid rgba(30,133,64,.18);border-radius:10px;margin-bottom:10px;">
+              <div style="font-weight:700;font-size:13px;margin-bottom:3px;">&#128218; Study Platform — Preview</div>
+              <div style="font-size:11.5px;color:var(--fg3);line-height:1.6;margin-bottom:8px;">Once your companion is assigned you get: interactive study notes for every DHET topic, quizzes after each segment, an Exam Predictor, and a full ECSA registration workspace (ECSA track).</div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                <span style="font-size:11px;background:var(--bg);border:1px solid var(--border);border-radius:5px;padding:3px 8px;font-weight:600;">&#9989; IR Companion</span>
+                <span style="font-size:11px;background:var(--bg);border:1px solid var(--border);border-radius:5px;padding:3px 8px;font-weight:600;">&#9989; ECSA Companion</span>
+                <span style="font-size:11px;background:var(--bg);border:1px solid var(--border);border-radius:5px;padding:3px 8px;font-weight:600;">&#9989; Exam Predictor</span>
+              </div>
+            </div>
+
+            <!-- Sign out -->
+            <button class="lms-logout" onclick="lmsSignOut()" style="margin-top:4px;width:100%;font-size:12px;">Sign out</button>
+          </div>
         </div>
       </div>
 
@@ -2737,7 +2790,7 @@
             <div class="admin-stat"><strong id="adm-tot-is">-</strong>Total issued</div>
           </div>
           <div class="admin-tier-block" id="adm-pending-block" style="display:none;">
-            <div class="admin-tier-title" style="color:#c05000;">Pending Registrations (waiting for key)</div>
+            <div class="admin-tier-title" style="color:#c05000;">&#9888; Pending — Awaiting Companion Assignment</div>
             <div id="adm-pending-list"></div>
           </div>
           <!-- IR Companion issued keys -->
@@ -6740,9 +6793,114 @@ if(typeof hubShow==='undefined'){
         else if(id==='hub-tickets')ticketsRefresh();
         else if(id==='hub-facilitator'&&typeof _facilRenderSessionList==='function')_facilRenderSessionList();
         else if(id==='hub-devqueue'&&typeof devQueueInit==='function')devQueueInit();
+        else if(id==='hub-lms')admLmsRender();
       }catch(err){}
     },30);
   };
+}
+
+/* ── Admin LMS render: pending registrations + assign ── */
+function admLmsRender(){
+  var ns='lms4_';
+  var pending=[],ir=[],ecsa=[];
+  try{
+    for(var i=0;i<localStorage.length;i++){
+      var k=localStorage.key(i);
+      if(!k||!k.startsWith(ns))continue;
+      /* Only look at _0 (email/username accounts) and exclude session/meta keys */
+      if(!k.endsWith('_0'))continue;
+      var inner=k.slice(ns.length,k.length-2); /* strip ns prefix and _0 suffix */
+      if(inner.startsWith('_')||inner.length<2)continue;
+      var rec=null;
+      try{rec=JSON.parse(localStorage.getItem(k));}catch(e){}
+      if(!rec)continue;
+      var row={key:k,u:inner,name:rec.name||rec.fname||(rec.firstName&&rec.lastName?rec.firstName+' '+rec.lastName:'')||inner,
+               email:rec.email||inner,cell:rec.cell||rec.phone||'—',
+               tier:rec.tier||'pending',signedUp:rec.createdAt||rec.signedUpAt||'',
+               track:rec.track||''};
+      if(!rec.tier||rec.tier==='pending') pending.push(row);
+      else if(rec.tier==='ir'||rec.tier==='both') ir.push(row);
+      else if(rec.tier==='ecsa') ecsa.push(row);
+    }
+  }catch(e){}
+
+  /* Stats */
+  var irEl=document.getElementById('adm-ir-ct');
+  var ecsaEl=document.getElementById('adm-ecsa-ct');
+  var totEl=document.getElementById('adm-tot-is');
+  if(irEl)irEl.textContent=ir.length;
+  if(ecsaEl)ecsaEl.textContent=ecsa.length;
+  if(totEl)totEl.textContent=ir.length+ecsa.length;
+
+  /* Pending block */
+  var pendBlock=document.getElementById('adm-pending-block');
+  var pendList=document.getElementById('adm-pending-list');
+  if(pendBlock&&pendList){
+    if(pending.length===0){
+      pendBlock.style.display='none';
+    } else {
+      pendBlock.style.display='block';
+      var ph='';
+      pending.forEach(function(r){
+        var dateStr=r.signedUp?new Date(r.signedUp).toLocaleDateString('en-ZA'):'—';
+        ph+='<div style="border:1.5px solid #f0a500;border-radius:9px;padding:12px 14px;margin-bottom:10px;background:rgba(240,165,0,.06);">';
+        ph+='<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">';
+        ph+='<div><strong style="font-size:13.5px;">'+_escHtml(r.name)+'</strong>';
+        ph+='<div style="font-size:11.5px;color:var(--fg3);margin-top:2px;">'+_escHtml(r.email)+' · &#128222; '+_escHtml(r.cell)+'</div>';
+        ph+='<div style="font-size:11px;color:var(--fg3);margin-top:1px;">Signed up: '+dateStr+(r.track?' · Applied for: <strong>'+r.track.toUpperCase()+'</strong>':'')+'</div></div>';
+        ph+='<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;flex-shrink:0;">';
+        ph+='<select id="assign-sel-'+_escHtml(r.u)+'" style="font-size:12px;padding:5px 8px;border:1.5px solid var(--border);border-radius:7px;background:var(--bg);color:var(--fg);">';
+        ph+='<option value="">— assign —</option>';
+        ph+='<option value="ir">IR Companion</option>';
+        ph+='<option value="ecsa">ECSA Companion</option>';
+        ph+='<option value="both">Both (IR + ECSA)</option>';
+        ph+='</select>';
+        ph+='<button onclick="admAssignTier(\''+_escHtml(r.u)+'\')" style="font-size:12px;font-weight:700;padding:5px 12px;background:#1E8540;color:#fff;border:none;border-radius:7px;cursor:pointer;">Assign &#10003;</button>';
+        ph+='</div></div></div>';
+      });
+      pendList.innerHTML=ph;
+    }
+  }
+
+  /* IR list */
+  var irList=document.getElementById('adm-ir-list');
+  if(irList){
+    if(ir.length===0){irList.innerHTML='<p style="font-size:12px;color:var(--fg3);">No IR accounts in this browser.</p>';}
+    else{
+      var html='<table style="width:100%;border-collapse:collapse;font-size:12px;"><thead><tr style="border-bottom:1px solid var(--border);"><th style="text-align:left;padding:5px 7px;">Name / Username</th><th style="text-align:left;padding:5px 7px;">Email</th><th style="text-align:left;padding:5px 7px;">Cell</th></tr></thead><tbody>';
+      ir.forEach(function(r){html+='<tr style="border-bottom:1px solid var(--border);"><td style="padding:5px 7px;">'+_escHtml(r.name)+'</td><td style="padding:5px 7px;color:var(--fg3);">'+_escHtml(r.email)+'</td><td style="padding:5px 7px;color:var(--fg3);">'+_escHtml(r.cell)+'</td></tr>';});
+      irList.innerHTML=html+'</tbody></table>';
+    }
+  }
+
+  /* ECSA list */
+  var ecsaList=document.getElementById('adm-ecsa-list');
+  if(ecsaList){
+    if(ecsa.length===0){ecsaList.innerHTML='<p style="font-size:12px;color:var(--fg3);">No ECSA accounts in this browser.</p>';}
+    else{
+      var html2='<table style="width:100%;border-collapse:collapse;font-size:12px;"><thead><tr style="border-bottom:1px solid var(--border);"><th style="text-align:left;padding:5px 7px;">Name / Username</th><th style="text-align:left;padding:5px 7px;">Email</th><th style="text-align:left;padding:5px 7px;">Cell</th></tr></thead><tbody>';
+      ecsa.forEach(function(r){html2+='<tr style="border-bottom:1px solid var(--border);"><td style="padding:5px 7px;">'+_escHtml(r.name)+'</td><td style="padding:5px 7px;color:var(--fg3);">'+_escHtml(r.email)+'</td><td style="padding:5px 7px;color:var(--fg3);">'+_escHtml(r.cell)+'</td></tr>';});
+      ecsaList.innerHTML=html2+'</tbody></table>';
+    }
+  }
+}
+
+function admAssignTier(u){
+  var sel=document.getElementById('assign-sel-'+u);
+  if(!sel||!sel.value){alert('Please choose a companion first.');return;}
+  var tier=sel.value;
+  /* Find and update the learner record */
+  var ns='lms4_';
+  var key=ns+u+'_0';
+  var rec=null;
+  try{rec=JSON.parse(localStorage.getItem(key));}catch(e){}
+  if(!rec){alert('Account not found: '+u);return;}
+  rec.tier=tier;
+  rec.assignedAt=Date.now();
+  try{localStorage.setItem(key,JSON.stringify(rec));}catch(e){alert('Save failed.');return;}
+  var label={ir:'IR Companion',ecsa:'ECSA Companion',both:'Both Companions'};
+  alert('✅ '+( rec.name||u)+' assigned to '+label[tier]+'. They will see it on next sign-in.');
+  admLmsRender(); /* refresh the panel */
 }
 
 function certsRefresh(){
@@ -7380,11 +7538,10 @@ function lmsSignin(){
       /* Persist session so a page refresh does not force re-login */
       try{localStorage.setItem(LMS_NS+'_session',JSON.stringify({u:u,p:p,ts:Date.now()}));}catch(e){}
       if(existing.tier==='pending'||!existing.tier){
-        _lmsPhone=existing.phone||'';
-        _lmsEmail=existing.email||'';
-        var actEl=document.getElementById('lms-act-phone');
-        if(actEl&&_lmsPhone) actEl.value=_lmsPhone;
-        lmsShowView('lms-activate');
+        /* Pending: show free-access hub instead of key-entry screen */
+        var freeNameEl=document.getElementById('lms-free-name');
+        if(freeNameEl){var n=existing.name||existing.fname||u;freeNameEl.textContent='Welcome, '+(n.split(' ')[0]||n)+'!';}
+        lmsShowView('lms-free');
       } else {
         // Pull cloud progress + attempt history then show dash
         if(typeof lmsSync_pull==='function'){
@@ -8275,7 +8432,14 @@ function lmsAutoRestore(){
     var existing=null;
     try{existing=_lmsLoad(sess.u,sess.p);}catch(e){}
     if(!existing){localStorage.removeItem(LMS_NS+'_session'); return;}
-    if(existing.tier==='pending'||!existing.tier) return; /* activation pending — stay on login */
+    if(existing.tier==='pending'||!existing.tier){
+      /* Pending: restore session and show free-access hub */
+      _lmsUser=sess.u; _lmsKey=sess.p; _lmsProgress=existing;
+      var freeNameEl=document.getElementById('lms-free-name');
+      if(freeNameEl){var _fn=existing.name||existing.fname||sess.u;freeNameEl.textContent='Welcome, '+(_fn.split(' ')[0]||_fn)+'!';}
+      lmsShowView('lms-free');
+      return;
+    }
     _lmsUser=sess.u; _lmsKey=sess.p; _lmsProgress=existing;
     /* Re-derive tier from the stored key (sess.u = key in lowercase) — fixes stale 'ir' tier for EC keys */
     var _rttTier=lmsCheckKey(sess.u.toUpperCase(),null);
