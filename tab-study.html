@@ -12686,10 +12686,8 @@ function _wordCount(str){
   return str.trim().split(/\s+/).filter(function(w){return w.length>0;}).length;
 }
 
-/* ── Page initialisation — restore session on every load/refresh ── */
-document.addEventListener('DOMContentLoaded',function(){
-  if(typeof lmsAutoRestore==='function') lmsAutoRestore();
-});
+/* tab-study.html is loaded via fetch/innerHTML — DOMContentLoaded does not fire here.
+   Session restore is handled by index.html after injection. */
 function _escHtml(s){
   return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
