@@ -7991,6 +7991,8 @@ function lmsSigninByKey(){
   try{localStorage.setItem(LMS_NS+'_session',JSON.stringify({u:u,p:'0',ts:Date.now()}));}catch(e){}
   if(existing){
     _lmsUser=u;_lmsKey='0';_lmsProgress=existing;
+    // Always re-derive tier from the actual key suffix — stored tier may be stale (e.g. 'ir' for an EC key)
+    if(tier && tier !== 'grp' && _lmsProgress.tier !== tier){ _lmsProgress.tier = tier; try{_lmsStore();}catch(e){} }
     // Update name if provided and not yet stored
     if(nameInput && !_lmsProgress.name) { _lmsProgress.name=nameInput; _lmsStore(); }
     if(typeof lmsSync_pull==='function'){
@@ -8275,6 +8277,12 @@ function lmsAutoRestore(){
     if(!existing){localStorage.removeItem(LMS_NS+'_session'); return;}
     if(existing.tier==='pending'||!existing.tier) return; /* activation pending — stay on login */
     _lmsUser=sess.u; _lmsKey=sess.p; _lmsProgress=existing;
+    /* Re-derive tier from the stored key (sess.u = key in lowercase) — fixes stale 'ir' tier for EC keys */
+    var _rttTier=lmsCheckKey(sess.u.toUpperCase(),null);
+    if(_rttTier && _rttTier!=='phone_mismatch' && _rttTier!=='grp' && existing.tier!==_rttTier){
+      _lmsProgress.tier=_rttTier;
+      try{_lmsStore();}catch(e){}
+    }
     /* Refresh the session timestamp */
     try{localStorage.setItem(LMS_NS+'_session',JSON.stringify({u:sess.u,p:sess.p,ts:Date.now()}));}catch(e){}
     /* Restore last portal view (lms-dash or lms-unisa); default to lms-dash */
@@ -11320,17 +11328,70 @@ function _ecsaDailyMsg(){
 }
 
 var _ecsaTab = 'overview';
+/* ═══════════════════════════════════════════════════════════════════
+   ECSA CANDIDATE REGISTRATION LMS — 6-STAGE WORKSPACE
+   Gated to tier='ecsa' (RTT-...-EC keys). APP-REG-FORM-C1 Rev 4 flow.
+   ═══════════════════════════════════════════════════════════════════ */
+var _ECSA_TABS = ['s1','s2','s3','s4','s5','resources'];
+var _ECSA_TAB_LABELS = {
+  s1:'Stage 1 — Eligibility',
+  s2:'Stage 2 — TER / TEO / TES',
+  s3:'Stage 3 — Eng Report',
+  s4:'Stage 4 — IPD / EDR',
+  s5:'Stage 5 — Referees',
+  resources:'Resources'
+};
+var _ECSA_TAB_ICONS = {s1:'&#9989;',s2:'&#128203;',s3:'&#128196;',s4:'&#127979;',s5:'&#128101;',resources:'&#128218;'};
+var _ECSA_ACTIVE_TAB = 's1';
+
+/* ── 23 sub-criteria map ── */
+var _ECSA_CRITERIA = {
+  '1.1':'Define, investigate and analyse engineering problems',
+  '1.2':'Contribute to developing solutions',
+  '2.1':'Demonstrate knowledge of mathematics and basic sciences',
+  '2.2':'Demonstrate knowledge of engineering fundamentals',
+  '3.1':'Translate design requirements into engineering specifications',
+  '3.2':'Apply a systematic engineering design process',
+  '4.1':'Conduct investigations of engineering problems',
+  '4.2':'Use appropriate research methods',
+  '5.1':'Select and apply appropriate methods, tools and instruments',
+  '5.2':'Demonstrate understanding of their applicability and limitations',
+  '6.1':'Communicate effectively with engineering audiences',
+  '6.2':'Communicate effectively with non-engineering audiences',
+  '7.1':'Understand the impact on society and the environment',
+  '7.2':'Apply health, safety and risk management principles',
+  '8.1':'Understand the management of engineering projects and resources',
+  '8.2':'Apply project management principles',
+  '9.1':'Act in accordance with the Engineering Profession Act',
+  '9.2':'Apply ethical principles in engineering practice',
+  '10.1':'Engage in continuing professional development',
+  '10.2':'Demonstrate ability to learn independently',
+  '11.1':'Demonstrate ability to work in multi-disciplinary teams',
+  '11.2':'Engage in systematic engineering activities'
+};
+
+/* ── localStorage helpers scoped to ECSA data ── */
+function _ecsaStore(){
+  if(!_lmsUser) return;
+  var prog=_lmsProgress||{};
+  if(!prog.ecsa) prog.ecsa={};
+  _lmsProgress=prog;
+  _lmsStore();
+}
+function _ecsaData(){
+  var prog=_lmsProgress||{};
+  if(!prog.ecsa) prog.ecsa={};
+  return prog.ecsa;
+}
+
 function _ecsaCompanionHTML(){
+  var tabBtns = _ECSA_TABS.map(function(t){
+    var active = (t===_ECSA_ACTIVE_TAB);
+    return '<button id="etab-'+t+'" onclick="ecsaSub(\''+t+'\')" style="padding:9px 13px;border:none;background:none;font-size:12px;font-weight:'+(active?'800':'400')+';color:'+(active?'#2a5ba8':'#666')+';border-bottom:3px solid '+(active?'#2a5ba8':'transparent')+';cursor:pointer;white-space:nowrap;transition:color .15s,border-color .15s;">'+_ECSA_TAB_ICONS[t]+' '+_ECSA_TAB_LABELS[t]+'</button>';
+  }).join('');
   return '<div id="ecsa-ws" style="font-family:inherit;">'
-    +'<div style="display:flex;gap:0;border-bottom:2px solid #ddd;margin-bottom:18px;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;">'
-    +'<button id="etab-overview"  onclick="ecsaSub(\'overview\')"  style="padding:9px 14px;border:none;background:none;font-size:12.5px;font-weight:700;color:#2a5ba8;border-bottom:3px solid #2a5ba8;cursor:pointer;white-space:nowrap;">&#127919; Overview</button>'
-    +'<button id="etab-sec25"     onclick="ecsaSub(\'sec25\')"     style="padding:9px 14px;border:none;background:none;font-size:12.5px;font-weight:400;color:#666;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap;">&#128101; Section 25 VAs</button>'
-    +'<button id="etab-teo"       onclick="ecsaSub(\'teo\')"       style="padding:9px 14px;border:none;background:none;font-size:12.5px;font-weight:400;color:#666;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap;">&#128203; TEO / TER</button>'
-    +'<button id="etab-cpd"       onclick="ecsaSub(\'cpd\')"       style="padding:9px 14px;border:none;background:none;font-size:12.5px;font-weight:400;color:#666;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap;">&#127347; CPD Log</button>'
-    +'<button id="etab-engrpt"    onclick="ecsaSub(\'engrpt\')"    style="padding:9px 14px;border:none;background:none;font-size:12.5px;font-weight:400;color:#666;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap;">&#128196; Eng Report</button>'
-    +'<button id="etab-interview" onclick="ecsaSub(\'interview\')" style="padding:9px 14px;border:none;background:none;font-size:12.5px;font-weight:400;color:#666;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap;">&#127908; Interview Prep</button>'
-    +'</div>'
-    +'<div id="ecsa-pane" style="padding-bottom:20px;"></div>'
+    +'<div style="display:flex;gap:0;border-bottom:2px solid #ddd;margin-bottom:16px;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;-webkit-overflow-scrolling:touch;">'+tabBtns+'</div>'
+    +'<div id="ecsa-pane" style="padding-bottom:30px;"></div>'
     +'</div>';
 }
 
@@ -11358,34 +11419,38 @@ function _ecsaCompanionInit(){
       ws.appendChild(overlay);
     }
   } else {
-    setTimeout(function(){ ecsaSub('overview'); }, 40);
+    setTimeout(function(){ ecsaSub('s1'); }, 40);
   }
 }
 function _ecsaPickCat(cat){
   _ecsaSetCat(cat);
   var overlay = document.getElementById('ecsa-cat-prompt');
   if(overlay) overlay.remove();
-  ecsaSub('overview');
+  ecsaSub('s1');
 }
 
 function ecsaSub(tab){
-  _ecsaTab = tab;
-  ['overview','sec25','teo','cpd','engrpt','interview'].forEach(function(t){
+  _ECSA_ACTIVE_TAB = tab;
+  _ECSA_TABS.forEach(function(t){
     var b = document.getElementById('etab-'+t);
     if(!b) return;
     var active = t===tab;
-    b.style.fontWeight = active?'700':'400';
+    b.style.fontWeight = active?'800':'400';
     b.style.color      = active?'#2a5ba8':'#666';
     b.style.borderBottom = active?'3px solid #2a5ba8':'3px solid transparent';
   });
   var pane = document.getElementById('ecsa-pane');
   if(!pane) return;
-  if(tab==='overview')   pane.innerHTML = _ecsaOverview();
-  if(tab==='sec25')      pane.innerHTML = _ecsaSec25();
-  if(tab==='teo')        { pane.innerHTML = _ecsaTEO(); _ecsaLoadTEO(); }
-  if(tab==='cpd')        pane.innerHTML = _ecsaCPD();
-  if(tab==='engrpt')     pane.innerHTML = _ecsaEngRpt();
-  if(tab==='interview')  pane.innerHTML = _ecsaInterview();
+  if(tab==='s1')         { pane.innerHTML = _ecsaStage1(); _ecsaStage1Init(); }
+  if(tab==='s2')         { pane.innerHTML = _ecsaStage2(); _ecsaStage2Init(); }
+  if(tab==='s3')         { pane.innerHTML = _ecsaStage3(); _ecsaStage3Init(); }
+  if(tab==='s4')         { pane.innerHTML = _ecsaStage4(); _ecsaStage4Init(); }
+  if(tab==='s5')         { pane.innerHTML = _ecsaStage5(); _ecsaStage5Init(); }
+  if(tab==='resources')  { pane.innerHTML = _ecsaResources(); }
+  /* Legacy tab aliases — keep old links working */
+  if(tab==='overview')   { pane.innerHTML = _ecsaResources(); _ECSA_ACTIVE_TAB='resources'; }
+  if(tab==='teo')        { pane.innerHTML = _ecsaStage2(); _ecsaStage2Init(); _ECSA_ACTIVE_TAB='s2'; }
+  if(tab==='engrpt')     { pane.innerHTML = _ecsaStage3(); _ecsaStage3Init(); _ECSA_ACTIVE_TAB='s3'; }
 }
 
 /* ── Overview ── */
@@ -11705,6 +11770,740 @@ function _ecsaInterview(){
   return '<div style="max-width:640px;">'
     +'<p style="font-size:13px;color:#444;line-height:1.6;margin:0 0 16px;">The ECSA interview is typically 45–60 minutes with 2–3 assessors. They assess whether you demonstrate the judgment and professional maturity expected of a registered Pr. Technician. Prepare a short summary of your Engineering Report and be ready to discuss any Outcome from your TEO. Notes save locally.</p>'
     +rows
+    +'</div>';
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   STAGE 1 — PORTAL & ELIGIBILITY SETUP (APP-REG-FORM-C1 Sections 1-7)
+   ═══════════════════════════════════════════════════════════════════ */
+function _ecsaStage1(){
+  var d=_ecsaData();
+  var cat=d.cat||'';
+  var route=d.route||'';
+  var catOpts=[
+    {v:'pr_techni',l:'Pr. Techni Eng (Pr. Technician)',sub:'NQF 6 — National Diploma'},
+    {v:'pr_tech',  l:'Pr. Tech Eng',                   sub:'NQF 7/8 — B.Tech / B.Eng Tech'},
+    {v:'pr_eng',   l:'Pr. Eng',                         sub:'NQF 8 — B.Eng (Hons) or equivalent'},
+    {v:'pr_cert',  l:'Pr. Cert Eng',                    sub:'Certificated Engineer category'}
+  ];
+  var catBtns=catOpts.map(function(o){
+    var sel=(cat===o.v);
+    return '<button onclick="_ecsaS1SetCat(\''+o.v+'\')" style="text-align:left;padding:12px 14px;border-radius:9px;border:2px solid '+(sel?'#2a5ba8':'var(--border)')+';background:'+(sel?'rgba(42,91,168,.08)':'var(--bg-alt)')+';cursor:pointer;width:100%;margin-bottom:7px;">'
+      +'<div style="font-size:13px;font-weight:700;color:'+(sel?'#2a5ba8':'var(--fg)')+';">'+o.l+'</div>'
+      +'<div style="font-size:11px;color:var(--fg3);">'+o.sub+'</div></button>';
+  }).join('');
+  var routeBtns=['standard','alternate'].map(function(r){
+    var sel=(route===r);
+    var lbl=r==='standard'?'Benchmark Route (accredited qualification)':'Alternate Route (Form C18 EDR — non-accredited)';
+    return '<button onclick="_ecsaS1SetRoute(\''+r+'\')" style="text-align:left;padding:12px 14px;border-radius:9px;border:2px solid '+(sel?'#145a2e':'var(--border)')+';background:'+(sel?'rgba(20,90,46,.07)':'var(--bg-alt)')+';cursor:pointer;width:100%;margin-bottom:7px;">'
+      +'<div style="font-size:13px;font-weight:700;color:'+(sel?'#145a2e':'var(--fg)')+';">'+lbl+'</div></button>';
+  }).join('');
+  var decl=d.declared_g?'checked':'';
+  var portal=[
+    {n:'1','t':'Applicant Profile','d':'Your full name, ID number, contact details, qualifications, and employer information.'},
+    {n:'2','t':'Educational Qualifications','d':'Upload your graduation certificate and academic transcripts. ECSA verifies the awarding institution and NQF level.'},
+    {n:'3','t':'Engineering Experience (TEO/TER)','d':'Upload Form C2.1-TER-PN or Form C2.1-TEO-PN PDFs (one per period). Built in Stage 2.'},
+    {n:'4','t':'Engineering Report','d':'Upload Form C2.3 ER — your narrative demonstrating all 11 Outcomes. Built in Stage 3.'},
+    {n:'5','t':'IPD / EDR','d':'Upload Form C5 IPD (all candidates) and Form C18 EDR (Alternate Route only). Built in Stage 4.'},
+    {n:'6','t':'Referees','d':'Upload Form C4-REF completed and signed by each referee. Built in Stage 5.'},
+    {n:'7','t':'VA Membership Proof','d':'Upload your Section 25 VA membership certificate (e.g. SAIEE, CET). Required before submission.'}
+  ];
+  var portalRows=portal.map(function(p){
+    var key='s1_portal_'+p.n;
+    var checked=(d[key]?'checked':'');
+    return '<div style="display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);">'
+      +'<input type="checkbox" id="s1p'+p.n+'" '+(checked)+' onchange="_ecsaS1PortalChk(\''+key+'\',this.checked)" style="margin-top:3px;width:16px;height:16px;accent-color:#2a5ba8;flex-shrink:0;">'
+      +'<div><label for="s1p'+p.n+'" style="font-size:13px;font-weight:700;color:var(--fg);cursor:pointer;">Section '+p.n+': '+p.t+'</label>'
+      +'<div style="font-size:11.5px;color:var(--fg3);line-height:1.6;margin-top:2px;">'+p.d+'</div></div>'
+      +'</div>';
+  }).join('');
+  var fees=(cat==='pr_techni')?'Vetting fee ~R630 (non-refundable). Assessment fee ~R2 100 payable within 30 days of vetting approval.'
+           :(cat==='pr_tech')?'Vetting fee ~R630. Assessment fee ~R2 500 within 30-day window.'
+           :(cat==='pr_eng')?'Vetting fee ~R630. Assessment fee ~R3 200 within 30-day window.'
+           :'Confirm fees on the ECSA self-service portal (ecsa.org.za).';
+  return '<div style="max-width:640px;">'
+    +'<div style="background:linear-gradient(135deg,#2a5ba8,#1a3d78);border-radius:12px;padding:16px 20px;color:#fff;margin-bottom:18px;">'
+    +'<div style="font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-bottom:4px;">Stage 1 of 5</div>'
+    +'<div style="font-size:17px;font-weight:800;line-height:1.2;">Portal &amp; Eligibility Setup</div>'
+    +'<div style="font-size:12px;opacity:.85;margin-top:5px;">APP-REG-FORM-C1 Rev 4 — ECSA Self-Service Online Portal</div>'
+    +'</div>'
+    +'<div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--fg3);margin-bottom:10px;">1. Registration Category</div>'
+    +catBtns
+    +'<div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--fg3);margin:18px 0 10px;">2. Application Route</div>'
+    +routeBtns
+    +(route==='alternate'?'<div style="background:rgba(255,180,0,.1);border:1px solid rgba(255,180,0,.35);border-radius:8px;padding:11px 14px;font-size:12.5px;color:var(--fg2);line-height:1.6;margin-bottom:12px;">&#9888; Alternate Route requires <strong>Form C18 EDR</strong> covering Exit Level Outcomes 1–5. This unlocks Stage 4 EDR section automatically.</div>':'')
+    +'<div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--fg3);margin:18px 0 10px;">3. ECSA Portal Sections Checklist (ecsa.org.za)</div>'
+    +portalRows
+    +'<div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--fg3);margin:18px 0 8px;">4. Fees</div>'
+    +'<div style="background:var(--bg-alt);border-radius:9px;padding:12px 14px;font-size:12.5px;color:var(--fg2);line-height:1.7;">'+fees+'<br><span style="font-size:11px;color:var(--fg3);">ECSA processes vetting within 10 business days. The 30-day assessment fee window starts on the vetting approval email date.</span></div>'
+    +'<div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--fg3);margin:18px 0 8px;">5. ECSA Declaration Item (g)</div>'
+    +'<div style="border:1.5px solid var(--border);border-radius:9px;padding:14px;background:var(--bg-alt);">'
+    +'<div style="font-size:12.5px;color:var(--fg2);line-height:1.7;margin-bottom:10px;">Declaration Item (g) states that the application and all supporting documents represent your own work, that you have not used AI to generate your engineering narrative, and that all stated facts are true and correct.</div>'
+    +'<label style="display:flex;align-items:flex-start;gap:9px;cursor:pointer;">'
+    +'<input type="checkbox" id="s1-decl-g" '+decl+' onchange="_ecsaS1Decl(this.checked)" style="margin-top:2px;width:16px;height:16px;accent-color:#2a5ba8;flex-shrink:0;">'
+    +'<span style="font-size:12.5px;color:var(--fg);line-height:1.6;"><strong>I have read and understood Declaration Item (g).</strong> I confirm that my Engineering Report, TER/TEO entries, and all submitted documents are entirely my own work and do not contain AI-generated engineering text.</span>'
+    +'</label></div>'
+    +'<div style="margin-top:16px;padding:12px 14px;background:rgba(42,91,168,.06);border-radius:9px;font-size:12px;color:var(--fg2);line-height:1.6;">'
+    +'<strong>&#128161; Plain-language guide to the 11 ECSA portal sections:</strong> Log into ecsa.org.za, choose Online Services &rarr; Professional Registration. Work through Sections 1–7 in order. Do not submit until all required uploads are ready. See the Facilitator Guide (admin Resources tab) for the full 12-session coaching programme.</div>'
+    +'</div>';
+}
+function _ecsaStage1Init(){}
+function _ecsaS1SetCat(v){var d=_ecsaData();d.cat=v;_ecsaSetCat(v);_ecsaStore();ecsaSub('s1');}
+function _ecsaS1SetRoute(v){var d=_ecsaData();d.route=v;_ecsaStore();ecsaSub('s1');}
+function _ecsaS1PortalChk(key,val){var d=_ecsaData();d[key]=val;_ecsaStore();}
+function _ecsaS1Decl(val){var d=_ecsaData();d.declared_g=val;_ecsaStore();}
+
+/* ═══════════════════════════════════════════════════════════════════
+   STAGE 2 — TER / TEO / TES BUILDER (Form C2.1-TER-PN, C2.1-TEO-PN, C2.2 TES)
+   ═══════════════════════════════════════════════════════════════════ */
+function _ecsaStage2(){
+  var d=_ecsaData();
+  var periods=d.periods||[];
+  var totalWeeks=0;
+  var dorEWeeks=0;
+  var dorDEWeeks=0;
+  periods.forEach(function(p){
+    var w=p.weeks||0;
+    totalWeeks+=w;
+    if(p.dor==='E') dorEWeeks+=w;
+    if(p.dor==='D'||p.dor==='E') dorDEWeeks+=w;
+  });
+  var dorEOk=dorEWeeks>=52;
+  var dorDEOk=dorDEWeeks>=156;
+  var totalWordCount=0;
+  periods.forEach(function(p){
+    ['nature','problem','analysis','solution','evaluation','stakeholder','roleResp'].forEach(function(f){
+      totalWordCount+=_wordCount(p[f]||'');
+    });
+  });
+  var totalOk=totalWordCount<=2000;
+
+  function _periodCard(p,idx){
+    var w=p.weeks||0;
+    return '<div id="ter-card-'+p.id+'" style="border:1px solid var(--border);border-radius:11px;margin-bottom:12px;overflow:hidden;">'
+      +'<div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--bg-alt);cursor:pointer;" onclick="_ecsaS2Toggle(\''+p.id+'\')">'
+      +'<div style="display:flex;align-items:center;gap:10px;">'
+      +'<span style="font-size:10px;font-weight:800;padding:2px 8px;border-radius:10px;background:#2a5ba8;color:#fff;">'+(p.type||'TER')+'</span>'
+      +'<span style="font-size:13px;font-weight:700;color:var(--fg);">'+(p.employer||'New Period'+(idx+1))+'</span>'
+      +'<span style="font-size:11px;color:var(--fg3);">'+(p.startDate||'?')+' – '+(p.endDate||'?')+' ('+w+' wks, DoR '+( p.dor||'?')+')</span>'
+      +'</div>'
+      +'<div style="display:flex;gap:8px;align-items:center;">'
+      +'<button onclick="event.stopPropagation();_ecsaS2Delete(\''+p.id+'\')" style="font-size:11px;color:#c0392b;background:none;border:none;cursor:pointer;padding:4px;">&#128465;</button>'
+      +'<span id="ter-chv-'+p.id+'" style="color:var(--fg3);font-size:14px;transition:transform .2s;">&#8964;</span>'
+      +'</div></div>'
+      +'<div id="ter-body-'+p.id+'" style="display:none;padding:14px 14px 10px;">'
+      +_periodForm(p)
+      +'</div>'
+      +'</div>';
+  }
+
+  var cards=periods.map(_periodCard).join('');
+  var tesRows=periods.map(function(p){
+    return '<tr><td style="padding:6px 8px;border:1px solid var(--border);font-size:12px;">'+( p.type||'TER')+'</td>'
+      +'<td style="padding:6px 8px;border:1px solid var(--border);font-size:12px;">'+(p.employer||'')+'</td>'
+      +'<td style="padding:6px 8px;border:1px solid var(--border);font-size:12px;">'+(p.startDate||'')+' – '+(p.endDate||'')+'</td>'
+      +'<td style="padding:6px 8px;border:1px solid var(--border);font-size:12px;text-align:center;">'+(p.weeks||0)+'</td>'
+      +'<td style="padding:6px 8px;border:1px solid var(--border);font-size:12px;text-align:center;">DoR '+(p.dor||'?')+'</td>'
+      +'<td style="padding:6px 8px;border:1px solid var(--border);font-size:12px;">'+(p.supervisor||'')+'</td>'
+      +'<td style="padding:6px 8px;border:1px solid var(--border);font-size:12px;text-align:center;">'+(p.affidavit?'&#10003;':'&#9900;')+'</td></tr>';
+  }).join('');
+
+  return '<div style="max-width:700px;">'
+    +'<div style="background:linear-gradient(135deg,#145a2e,#0a3d1e);border-radius:12px;padding:16px 20px;color:#fff;margin-bottom:18px;">'
+    +'<div style="font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-bottom:4px;">Stage 2 of 5</div>'
+    +'<div style="font-size:17px;font-weight:800;line-height:1.2;">TER / TEO / TES Builder</div>'
+    +'<div style="font-size:12px;opacity:.85;margin-top:5px;">Form C2.1-TER-PN &bull; Form C2.1-TEO-PN &bull; Form C2.2 TES</div>'
+    +'</div>'
+    +'<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-bottom:16px;">'
+    +_ecsaStat('Total Weeks',totalWeeks,'')
+    +_ecsaStat('DoR E Weeks',dorEWeeks,(dorEOk?'&#10003; &ge;52 OK':'&#9888; Need &ge;52'))
+    +_ecsaStat('Total TER Words',totalWordCount,(totalOk?'&#10003; &le;2000':'&#9888; Exceeds 2000'))
+    +'</div>'
+    +'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">'
+    +'<div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--fg3);">Experience Periods</div>'
+    +'<div style="display:flex;gap:7px;">'
+    +'<button onclick="_ecsaS2Add(\'TER\')" style="padding:7px 13px;border-radius:7px;border:1.5px solid #2a5ba8;background:#2a5ba8;color:#fff;font-size:12px;font-weight:700;cursor:pointer;">+ Add TER</button>'
+    +'<button onclick="_ecsaS2Add(\'TEO\')" style="padding:7px 13px;border-radius:7px;border:1.5px solid #145a2e;background:#145a2e;color:#fff;font-size:12px;font-weight:700;cursor:pointer;">+ Add TEO</button>'
+    +'</div></div>'
+    +(cards||'<div style="text-align:center;padding:28px;color:var(--fg3);font-size:13px;">No periods yet. Add a TER or TEO entry to begin.</div>')
+    +'<div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--fg3);margin:20px 0 10px;">Form C2.2 TES — Summary Table</div>'
+    +'<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:12px;">'
+    +'<tr style="background:rgba(42,91,168,.08);"><th style="padding:7px 8px;border:1px solid var(--border);text-align:left;">Type</th>'
+    +'<th style="padding:7px 8px;border:1px solid var(--border);text-align:left;">Employer</th>'
+    +'<th style="padding:7px 8px;border:1px solid var(--border);text-align:left;">Period</th>'
+    +'<th style="padding:7px 8px;border:1px solid var(--border);">Wks</th>'
+    +'<th style="padding:7px 8px;border:1px solid var(--border);">DoR</th>'
+    +'<th style="padding:7px 8px;border:1px solid var(--border);text-align:left;">Supervisor</th>'
+    +'<th style="padding:7px 8px;border:1px solid var(--border);">Affidavit</th></tr>'
+    +tesRows
+    +'<tr style="background:var(--bg-alt);"><td colspan="3" style="padding:6px 8px;border:1px solid var(--border);font-weight:700;font-size:12px;">TOTAL</td>'
+    +'<td style="padding:6px 8px;border:1px solid var(--border);text-align:center;font-weight:700;">'+totalWeeks+'</td>'
+    +'<td colspan="3" style="padding:6px 8px;border:1px solid var(--border);font-size:11px;color:var(--fg3);">DoR E: '+dorEWeeks+' wks '+(dorEOk?'&#10003;':'&#9888;')+'</td></tr>'
+    +'</table></div>'
+    +'<div style="margin-top:12px;padding:11px 14px;background:rgba(255,180,0,.08);border:1px solid rgba(255,180,0,.3);border-radius:8px;font-size:12px;color:var(--fg2);line-height:1.7;">'
+    +'<strong>Word limits (ECSA strict):</strong> Nature of training 20–30 w &bull; Problem / Analysis / Solution / Evaluation 120–150 w each &bull; Stakeholder interaction 40–50 w &bull; Role &amp; responsibility 40–50 w &bull; Per TER &lt;280 w &bull; All TERs total &le;2 000 w. TEOs use 8–11 bullet points per criterion (no prose word count).'
+    +'</div></div>';
+}
+
+function _periodForm(p){
+  var isDorOpts=['A','B','C','D','E'].map(function(d){
+    return '<option value="'+d+'"'+(p.dor===d?' selected':'')+'>DoR '+d+(d==='E'?' (Performing — required &ge;52 wks)':d==='D'?' (Directed)':d==='C'?' (Supervised)':d==='B'?' (Assigned)':' (Instructed)')+'</option>';
+  }).join('');
+  var outcomeChks=[1,2,3,4,5,6,7,8,9,10,11].map(function(n){
+    var checked=(p.outcomes&&p.outcomes.indexOf(n)>=0)?'checked':'';
+    return '<label style="font-size:11.5px;display:flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" '+checked+' onchange="_ecsaS2OutcomeChk(\''+p.id+'\','+n+',this.checked)" style="accent-color:#2a5ba8;"> C'+n+'</label>';
+  }).join('');
+
+  function fld(label,field,rows,wMin,wMax,placeholder){
+    var val=p[field]||'';
+    var wc=_wordCount(val);
+    var ok=(wc>=wMin&&wc<=wMax);
+    var clr=(!val?'var(--fg3)':ok?'#145a2e':'#c0392b');
+    return '<div style="margin-bottom:11px;">'
+      +'<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;">'
+      +'<label style="font-size:12px;font-weight:700;color:var(--fg2);">'+label+'</label>'
+      +'<span id="wc-'+p.id+'-'+field+'" style="font-size:11px;font-weight:700;color:'+clr+';">'+wc+' / '+wMax+' w</span>'
+      +'</div>'
+      +'<textarea rows="'+rows+'" onchange="_ecsaS2Save(\''+p.id+'\',\''+field+'\',this.value)" oninput="_ecsaS2Wc(\''+p.id+'\',\''+field+'\',this.value,'+wMin+','+wMax+')" style="width:100%;box-sizing:border-box;border:1.5px solid var(--border);border-radius:7px;padding:9px 11px;font-size:12.5px;line-height:1.6;font-family:inherit;background:var(--bg);color:var(--fg);resize:vertical;" placeholder="'+placeholder+'">'+_escHtml(val)+'</textarea>'
+      +'</div>';
+  }
+
+  return '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">'
+    +'<div><label style="font-size:11.5px;font-weight:700;color:var(--fg2);">Period Type</label>'
+    +'<select onchange="_ecsaS2Save(\''+p.id+'\',\'type\',this.value)" style="width:100%;margin-top:4px;padding:8px 10px;border:1.5px solid var(--border);border-radius:7px;font-size:13px;background:var(--bg);color:var(--fg);">'
+    +'<option value="TER"'+(p.type==='TER'?' selected':'')+'>TER (Training Experience Report)</option>'
+    +'<option value="TEO"'+(p.type==='TEO'?' selected':'')+'>TEO (Training Experience Outline)</option></select></div>'
+    +'<div><label style="font-size:11.5px;font-weight:700;color:var(--fg2);">Degree of Responsibility</label>'
+    +'<select onchange="_ecsaS2Save(\''+p.id+'\',\'dor\',this.value)" style="width:100%;margin-top:4px;padding:8px 10px;border:1.5px solid var(--border);border-radius:7px;font-size:13px;background:var(--bg);color:var(--fg);">'+isDorOpts+'</select></div>'
+    +'</div>'
+    +'<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:12px;">'
+    +'<div><label style="font-size:11.5px;font-weight:700;color:var(--fg2);">Start (YYYY-MM)</label><input type="month" value="'+(p.startDate||'')+'" onchange="_ecsaS2SaveDate(\''+p.id+'\',\'startDate\',this.value)" style="width:100%;margin-top:4px;padding:8px 10px;border:1.5px solid var(--border);border-radius:7px;font-size:13px;background:var(--bg);color:var(--fg);"></div>'
+    +'<div><label style="font-size:11.5px;font-weight:700;color:var(--fg2);">End (YYYY-MM)</label><input type="month" value="'+(p.endDate||'')+'" onchange="_ecsaS2SaveDate(\''+p.id+'\',\'endDate\',this.value)" style="width:100%;margin-top:4px;padding:8px 10px;border:1.5px solid var(--border);border-radius:7px;font-size:13px;background:var(--bg);color:var(--fg);"></div>'
+    +'<div><label style="font-size:11.5px;font-weight:700;color:var(--fg2);">Weeks (auto)</label><input type="number" readonly value="'+(p.weeks||0)+'" id="wks-'+p.id+'" style="width:100%;margin-top:4px;padding:8px 10px;border:1.5px solid var(--border);border-radius:7px;font-size:13px;background:var(--bg-alt);color:var(--fg3);"></div>'
+    +'</div>'
+    +'<div style="margin-bottom:11px;"><label style="font-size:12px;font-weight:700;color:var(--fg2);">Employer / Organisation</label>'
+    +'<input type="text" value="'+_escHtml(p.employer||'')+'" onchange="_ecsaS2Save(\''+p.id+'\',\'employer\',this.value)" style="width:100%;box-sizing:border-box;margin-top:4px;padding:8px 11px;border:1.5px solid var(--border);border-radius:7px;font-size:13px;background:var(--bg);color:var(--fg);" placeholder="e.g. Wetility Energy (Pty) Ltd"></div>'
+    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:11px;">'
+    +'<div><label style="font-size:12px;font-weight:700;color:var(--fg2);">Supervisor Name</label><input type="text" value="'+_escHtml(p.supervisor||'')+'" onchange="_ecsaS2Save(\''+p.id+'\',\'supervisor\',this.value)" style="width:100%;box-sizing:border-box;margin-top:4px;padding:8px 11px;border:1.5px solid var(--border);border-radius:7px;font-size:13px;background:var(--bg);color:var(--fg);" placeholder="Full name"></div>'
+    +'<div><label style="font-size:12px;font-weight:700;color:var(--fg2);">Supervisor ECSA Reg No.</label><input type="text" value="'+_escHtml(p.supervisorReg||'')+'" onchange="_ecsaS2Save(\''+p.id+'\',\'supervisorReg\',this.value)" style="width:100%;box-sizing:border-box;margin-top:4px;padding:8px 11px;border:1.5px solid var(--border);border-radius:7px;font-size:13px;background:var(--bg);color:var(--fg);" placeholder="e.g. Pr Eng 123456"></div>'
+    +'</div>'
+    +'<div style="margin-bottom:12px;padding:10px 13px;background:var(--bg-alt);border-radius:8px;">'
+    +'<div style="font-size:11.5px;font-weight:700;color:var(--fg2);margin-bottom:7px;">Outcomes covered in this period:</div>'
+    +'<div style="display:flex;flex-wrap:wrap;gap:8px;">'+outcomeChks+'</div></div>'
+    +(p.type!=='TEO'?(
+      fld('Nature of Training (20–30 words)','nature',2,20,30,'Briefly describe the type of engineering work undertaken...')
+      +fld('Problem (120–150 words)','problem',5,120,150,'Describe the engineering problem you were assigned...')
+      +fld('Analysis (120–150 words)','analysis',5,120,150,'Describe how you analysed the problem...')
+      +fld('Solution (120–150 words)','solution',5,120,150,'Describe the solution you developed or implemented...')
+      +fld('Evaluation (120–150 words)','evaluation',5,120,150,'Evaluate the outcome of your solution...')
+      +fld('Stakeholder Interaction (40–50 words)','stakeholder',3,40,50,'Describe how you engaged with stakeholders...')
+      +fld('Role & Responsibility (40–50 words)','roleResp',3,40,50,'Describe your specific role and level of responsibility...')
+    ):'<div style="padding:11px 14px;background:rgba(42,91,168,.06);border-radius:8px;font-size:12.5px;color:var(--fg2);line-height:1.6;">TEO entries use 8–11 bullet points per applicable ECSA Outcome (Outcomes 1–11). Format each bullet as a first-person statement of your direct engineering contribution. No prose word-count rules apply to TEOs — but each bullet must be a complete sentence and demonstrate personal responsibility.</div>')
+    +'<div style="display:flex;align-items:center;gap:9px;margin-top:11px;padding:10px 13px;background:var(--bg-alt);border-radius:8px;">'
+    +'<input type="checkbox" id="aff-'+p.id+'" '+(p.affidavit?'checked':'')+' onchange="_ecsaS2Save(\''+p.id+'\',\'affidavit\',this.checked)" style="width:16px;height:16px;accent-color:#2a5ba8;">'
+    +'<label for="aff-'+p.id+'" style="font-size:12.5px;color:var(--fg2);cursor:pointer;">Supervisor has signed this period OR sworn affidavit obtained (Form C2.1 requirement)</label>'
+    +'</div>'
+    +'<div style="margin-top:10px;text-align:right;">'
+    +'<button onclick="_ecsaS2Review(\''+p.id+'\')" style="padding:7px 14px;border-radius:7px;border:1.5px solid #2a5ba8;background:none;color:#2a5ba8;font-size:12px;font-weight:700;cursor:pointer;">&#128270; AI Diagnostic Review</button>'
+    +'</div>'
+    +'<div id="review-'+p.id+'" style="display:none;margin-top:10px;"></div>';
+}
+
+function _ecsaStage2Init(){
+  var d=_ecsaData();
+  var periods=d.periods||[];
+  if(periods.length>0){
+    _ecsaS2Toggle(periods[0].id);
+  }
+}
+function _ecsaS2Toggle(id){
+  var body=document.getElementById('ter-body-'+id);
+  var chv=document.getElementById('ter-chv-'+id);
+  if(!body) return;
+  var open=body.style.display!=='none';
+  body.style.display=open?'none':'block';
+  if(chv)chv.style.transform=open?'':'rotate(180deg)';
+}
+function _ecsaS2Add(type){
+  var d=_ecsaData();
+  if(!d.periods)d.periods=[];
+  var id='p'+Date.now();
+  d.periods.push({id:id,type:type,startDate:'',endDate:'',weeks:0,employer:'',dor:'E',supervisor:'',supervisorReg:'',affidavit:false,outcomes:[],nature:'',problem:'',analysis:'',solution:'',evaluation:'',stakeholder:'',roleResp:''});
+  _ecsaStore();
+  ecsaSub('s2');
+  setTimeout(function(){_ecsaS2Toggle(id);},80);
+}
+function _ecsaS2Delete(id){
+  if(!confirm('Delete this period? This cannot be undone.')) return;
+  var d=_ecsaData();
+  d.periods=(d.periods||[]).filter(function(p){return p.id!==id;});
+  _ecsaStore();
+  ecsaSub('s2');
+}
+function _ecsaS2Save(id,field,value){
+  var d=_ecsaData();
+  var p=(d.periods||[]).find(function(x){return x.id===id;});
+  if(!p) return;
+  p[field]=value;
+  _ecsaStore();
+}
+function _ecsaS2SaveDate(id,field,value){
+  var d=_ecsaData();
+  var p=(d.periods||[]).find(function(x){return x.id===id;});
+  if(!p) return;
+  p[field]=value;
+  /* recalculate weeks */
+  if(p.startDate&&p.endDate){
+    var s=new Date(p.startDate+'-01');
+    var e=new Date(p.endDate+'-01');
+    var diff=Math.round((e-s)/(1000*60*60*24*7));
+    p.weeks=Math.max(0,diff);
+  }
+  _ecsaStore();
+  var wkEl=document.getElementById('wks-'+id);
+  if(wkEl)wkEl.value=p.weeks;
+}
+function _ecsaS2OutcomeChk(id,n,val){
+  var d=_ecsaData();
+  var p=(d.periods||[]).find(function(x){return x.id===id;});
+  if(!p) return;
+  if(!p.outcomes)p.outcomes=[];
+  if(val){if(p.outcomes.indexOf(n)<0)p.outcomes.push(n);}
+  else{p.outcomes=p.outcomes.filter(function(x){return x!==n;});}
+  _ecsaStore();
+}
+function _ecsaS2Wc(id,field,value,wMin,wMax){
+  var wc=_wordCount(value);
+  var el=document.getElementById('wc-'+id+'-'+field);
+  if(el){
+    var ok=(wc>=wMin&&wc<=wMax);
+    el.textContent=wc+' / '+wMax+' w';
+    el.style.color=(!value?'var(--fg3)':ok?'#145a2e':'#c0392b');
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   STAGE 3 — ENGINEERING REPORT (Form C2.3 ER) & 11-OUTCOME MATRIX
+   ═══════════════════════════════════════════════════════════════════ */
+function _ecsaStage3(){
+  var d=_ecsaData();
+  var er=d.er||{};
+  var crit=_ECSA_CRITERIA;
+  var outcomeNums=[1,2,3,4,5,6,7,8,9,10,11];
+  var totalWc=0;
+  Object.keys(er).forEach(function(k){totalWc+=_wordCount(er[k]||'');});
+
+  function outcomeSection(n){
+    var subs=Object.keys(crit).filter(function(k){return parseInt(k.split('.')[0])===n;});
+    var subHtml=subs.map(function(sk){
+      var val=er[sk]||'';
+      var wc=_wordCount(val);
+      var ok=wc>=80&&wc<=120;
+      var clr=(!val?'var(--fg3)':ok?'#145a2e':'#c0392b');
+      return '<div style="margin-bottom:13px;">'
+        +'<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;">'
+        +'<label style="font-size:12px;font-weight:700;color:var(--fg2);">'+sk+' — '+crit[sk]+'</label>'
+        +'<span id="erwc-'+sk+'" style="font-size:11px;font-weight:700;color:'+clr+';">'+wc+' / ~100 w</span>'
+        +'</div>'
+        +'<textarea rows="4" onchange="_ecsaS3Save(\''+sk+'\',this.value)" oninput="_ecsaS3Wc(\''+sk+'\',this.value)" style="width:100%;box-sizing:border-box;border:1.5px solid var(--border);border-radius:7px;padding:9px 11px;font-size:12.5px;line-height:1.6;font-family:inherit;background:var(--bg);color:var(--fg);resize:vertical;" placeholder="~100 words. First person. Name specific standards, calculations or design decisions you personally made or led. ECSA assessors check that this is YOUR work (Declaration g).">'+_escHtml(val)+'</textarea>'
+        +'</div>';
+    }).join('');
+    var cmplt=subs.filter(function(sk){return _wordCount(er[sk]||'')>=60;}).length;
+    var outDone=(cmplt===subs.length);
+    return '<div id="er-out-'+n+'" style="border:1px solid var(--border);border-radius:11px;margin-bottom:10px;overflow:hidden;">'
+      +'<div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--bg-alt);cursor:pointer;" onclick="_ecsaS3Toggle('+n+')">'
+      +'<div style="display:flex;align-items:center;gap:10px;">'
+      +'<span style="font-size:10px;font-weight:800;padding:2px 8px;border-radius:10px;background:'+(outDone?'#145a2e':'#2a5ba8')+';color:#fff;">C'+n+'</span>'
+      +'<span style="font-size:13px;font-weight:700;color:var(--fg);">Outcome '+n+'</span>'
+      +'<span style="font-size:11px;color:var(--fg3);">'+cmplt+'/'+subs.length+' criteria</span>'
+      +'</div>'
+      +'<span id="er-chv-'+n+'" style="color:var(--fg3);font-size:14px;transition:transform .2s;">&#8964;</span>'
+      +'</div>'
+      +'<div id="er-body-'+n+'" style="display:none;padding:14px 14px 10px;">'+subHtml
+      +'<div style="text-align:right;margin-top:6px;">'
+      +'<button onclick="_ecsaS3Review('+n+')" style="padding:7px 14px;border-radius:7px;border:1.5px solid #2a5ba8;background:none;color:#2a5ba8;font-size:12px;font-weight:700;cursor:pointer;">&#128270; AI Diagnostic Review</button>'
+      +'</div>'
+      +'<div id="er-review-'+n+'" style="display:none;margin-top:10px;"></div>'
+      +'</div></div>';
+  }
+
+  return '<div style="max-width:700px;">'
+    +'<div style="background:linear-gradient(135deg,#7a5000,#4a3000);border-radius:12px;padding:16px 20px;color:#fff;margin-bottom:18px;">'
+    +'<div style="font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-bottom:4px;">Stage 3 of 5</div>'
+    +'<div style="font-size:17px;font-weight:800;line-height:1.2;">Engineering Report &amp; 11-Outcome Matrix</div>'
+    +'<div style="font-size:12px;opacity:.85;margin-top:5px;">Form C2.3 ER &bull; Criteria 1.1 – 11.2 (all 23 sub-criteria)</div>'
+    +'</div>'
+    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:16px;">'
+    +_ecsaStat('Total ER Words',totalWc,'Target: ~'+Object.keys(crit).length+'&times;100 w')
+    +_ecsaStat('Criteria with &ge;60 w',Object.keys(crit).filter(function(k){return _wordCount(er[k]||'')>=60;}).length,'/ '+Object.keys(crit).length+' total')
+    +'</div>'
+    +'<div style="padding:11px 14px;background:rgba(255,180,0,.07);border:1px solid rgba(255,180,0,.3);border-radius:8px;font-size:12.5px;color:var(--fg2);line-height:1.7;margin-bottom:16px;">'
+    +'<strong>&#9888; ECSA Declaration Item (g):</strong> Do NOT use AI to generate your engineering narrative. Write in first person using your own engineering experience. Calculational evidence, standards references, and design decisions must be specific to your actual projects. ECSA assessors check for authenticity.'
+    +'</div>'
+    +outcomeNums.map(outcomeSection).join('')
+    +'<div style="margin-top:14px;padding:11px 14px;background:var(--bg-alt);border-radius:9px;font-size:12px;color:var(--fg3);line-height:1.6;">'
+    +'Calculation or drawing addendum: ECSA allows &le;2 A4 pages. Reference them in-text as [Addendum A: Voltage drop calculation, 230V single-phase, 2.5mm&sup2; conductor, 35m run].'
+    +'</div></div>';
+}
+function _ecsaStage3Init(){
+  var n=parseInt((_ecsaData().lastErOutcome)||1)||1;
+  setTimeout(function(){_ecsaS3Toggle(n);},60);
+}
+function _ecsaS3Toggle(n){
+  var body=document.getElementById('er-body-'+n);
+  var chv=document.getElementById('er-chv-'+n);
+  if(!body) return;
+  var open=body.style.display!=='none';
+  body.style.display=open?'none':'block';
+  if(chv)chv.style.transform=open?'':'rotate(180deg)';
+  if(!open){var d=_ecsaData();d.lastErOutcome=n;_ecsaStore();}
+}
+function _ecsaS3Save(sk,value){
+  var d=_ecsaData();
+  if(!d.er)d.er={};
+  d.er[sk]=value;
+  _ecsaStore();
+}
+function _ecsaS3Wc(sk,value){
+  var wc=_wordCount(value);
+  var el=document.getElementById('erwc-'+sk);
+  if(el){
+    var ok=wc>=80&&wc<=120;
+    el.textContent=wc+' / ~100 w';
+    el.style.color=(!value?'var(--fg3)':ok?'#145a2e':'#c0392b');
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   STAGE 4 — IPD (Form C5 IPD) & CONDITIONAL EDR (Form C18 EDR)
+   ═══════════════════════════════════════════════════════════════════ */
+function _ecsaStage4(){
+  var d=_ecsaData();
+  var ipd=d.ipd||[];
+  var edr=d.edr||{};
+  var route=d.route||'standard';
+  var ipdTypes=['Engineering Courses','Management Courses','Computer Courses'];
+  function ipdSection(type){
+    var entries=ipd.filter(function(e){return e.type===type;});
+    var rows=entries.map(function(e,i){
+      return '<tr>'
+        +'<td style="padding:5px 7px;border:1px solid var(--border);"><input type="text" value="'+_escHtml(e.provider||'')+'" onchange="_ecsaS4IPDSave(\''+e.id+'\',\'provider\',this.value)" style="width:100%;border:none;background:transparent;font-size:12px;color:var(--fg);" placeholder="Provider"></td>'
+        +'<td style="padding:5px 7px;border:1px solid var(--border);"><input type="text" value="'+_escHtml(e.dates||'')+'" onchange="_ecsaS4IPDSave(\''+e.id+'\',\'dates\',this.value)" style="width:100%;border:none;background:transparent;font-size:12px;color:var(--fg);" placeholder="e.g. 2024-03"></td>'
+        +'<td style="padding:5px 7px;border:1px solid var(--border);"><input type="text" value="'+_escHtml(e.nqf||'')+'" onchange="_ecsaS4IPDSave(\''+e.id+'\',\'nqf\',this.value)" style="width:50px;border:none;background:transparent;font-size:12px;color:var(--fg);" placeholder="NQF"></td>'
+        +'<td style="padding:5px 7px;border:1px solid var(--border);"><input type="number" value="'+(e.hours||'')+'" onchange="_ecsaS4IPDSave(\''+e.id+'\',\'hours\',this.value)" style="width:55px;border:none;background:transparent;font-size:12px;color:var(--fg);" placeholder="hrs"></td>'
+        +'<td style="padding:5px 7px;border:1px solid var(--border);"><input type="number" value="'+(e.credits||'')+'" onchange="_ecsaS4IPDSave(\''+e.id+'\',\'credits\',this.value)" style="width:55px;border:none;background:transparent;font-size:12px;color:var(--fg);" placeholder="crd"></td>'
+        +'<td style="padding:5px 7px;border:1px solid var(--border);text-align:center;"><button onclick="_ecsaS4IPDDel(\''+e.id+'\')" style="color:#c0392b;background:none;border:none;cursor:pointer;font-size:14px;">&#128465;</button></td>'
+        +'</tr>';
+    }).join('');
+    var total=entries.reduce(function(a,e){return a+(parseFloat(e.credits)||0);},0);
+    return '<div style="margin-bottom:18px;">'
+      +'<div style="font-size:11.5px;font-weight:800;color:var(--fg2);margin-bottom:7px;">'+type+'</div>'
+      +'<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;min-width:500px;">'
+      +'<tr style="background:rgba(42,91,168,.08);font-size:11px;font-weight:700;">'
+      +'<th style="padding:6px 7px;border:1px solid var(--border);text-align:left;">Provider &amp; Course</th>'
+      +'<th style="padding:6px 7px;border:1px solid var(--border);">Dates</th>'
+      +'<th style="padding:6px 7px;border:1px solid var(--border);">NQF</th>'
+      +'<th style="padding:6px 7px;border:1px solid var(--border);">Hours</th>'
+      +'<th style="padding:6px 7px;border:1px solid var(--border);">Credits</th>'
+      +'<th style="padding:6px 7px;border:1px solid var(--border);">Del</th></tr>'
+      +rows
+      +'<tr style="background:var(--bg-alt);"><td colspan="4" style="padding:6px 7px;border:1px solid var(--border);font-size:12px;font-weight:700;">Total Credits</td>'
+      +'<td style="padding:6px 7px;border:1px solid var(--border);font-weight:800;font-size:13px;">'+total+'</td><td style="border:1px solid var(--border);"></td></tr>'
+      +'</table></div>'
+      +'<button onclick="_ecsaS4IPDAdd(\''+type+'\')" style="margin-top:7px;padding:6px 12px;border-radius:7px;border:1.5px solid #2a5ba8;background:none;color:#2a5ba8;font-size:12px;font-weight:700;cursor:pointer;">+ Add '+type.split(' ')[0]+' Entry</button>'
+      +'</div>';
+  }
+  var edrHtml='';
+  if(route==='alternate'){
+    var eloLabels=['ELO 1 — Problem Identification and Investigation','ELO 2 — Engineering Design','ELO 3 — Engineering Methods, Skills and Tools','ELO 4 — Engineering Professionalism','ELO 5 — Engineering Management'];
+    edrHtml='<div style="margin-top:24px;">'
+      +'<div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--fg3);margin-bottom:10px;">Form C18 EDR — Alternate Route Exit Level Outcomes</div>'
+      +'<div style="padding:11px 14px;background:rgba(255,180,0,.07);border:1px solid rgba(255,180,0,.3);border-radius:8px;font-size:12.5px;color:var(--fg2);line-height:1.6;margin-bottom:14px;">'
+      +'ELOs 1–5 require ~100 words each. ELOs 6–10 are addressed in your Engineering Report (Form C2.3 ER) — cross-reference by criterion number. Do not duplicate ER text here.</div>'
+      +eloLabels.map(function(lbl,i){
+        var key='elo'+(i+1);
+        var val=edr[key]||'';
+        var wc=_wordCount(val);
+        var ok=wc>=80&&wc<=120;
+        var clr=(!val?'var(--fg3)':ok?'#145a2e':'#c0392b');
+        return '<div style="margin-bottom:12px;">'
+          +'<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;">'
+          +'<label style="font-size:12px;font-weight:700;color:var(--fg2);">'+lbl+'</label>'
+          +'<span id="edrwc-'+key+'" style="font-size:11px;font-weight:700;color:'+clr+';">'+wc+' / ~100 w</span>'
+          +'</div>'
+          +'<textarea rows="4" onchange="_ecsaS4EDRSave(\''+key+'\',this.value)" oninput="_ecsaS4EDRWc(\''+key+'\',this.value)" style="width:100%;box-sizing:border-box;border:1.5px solid var(--border);border-radius:7px;padding:9px 11px;font-size:12.5px;line-height:1.6;font-family:inherit;background:var(--bg);color:var(--fg);resize:vertical;" placeholder="~100 words. First person. Specific to your engineering work, not generic.">'+_escHtml(val)+'</textarea>'
+          +'</div>';
+      }).join('')
+      +'</div>';
+  }
+  return '<div style="max-width:700px;">'
+    +'<div style="background:linear-gradient(135deg,#4a1a78,#2d0a4e);border-radius:12px;padding:16px 20px;color:#fff;margin-bottom:18px;">'
+    +'<div style="font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-bottom:4px;">Stage 4 of 5</div>'
+    +'<div style="font-size:17px;font-weight:800;line-height:1.2;">IPD &amp; EDR</div>'
+    +'<div style="font-size:12px;opacity:.85;margin-top:5px;">Form C5 IPD &bull;'+(route==='alternate'?' Form C18 EDR (Alternate Route)':' EDR not required (Benchmark Route)')+'</div>'
+    +'</div>'
+    +'<div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--fg3);margin-bottom:12px;">Form C5 IPD — Individual Professional Development</div>'
+    +ipdTypes.map(ipdSection).join('')
+    +edrHtml
+    +'</div>';
+}
+function _ecsaStage4Init(){}
+function _ecsaS4IPDAdd(type){
+  var d=_ecsaData();
+  if(!d.ipd)d.ipd=[];
+  d.ipd.push({id:'ipd'+Date.now(),type:type,provider:'',dates:'',nqf:'',hours:'',credits:''});
+  _ecsaStore();
+  ecsaSub('s4');
+}
+function _ecsaS4IPDDel(id){
+  var d=_ecsaData();
+  d.ipd=(d.ipd||[]).filter(function(e){return e.id!==id;});
+  _ecsaStore();
+  ecsaSub('s4');
+}
+function _ecsaS4IPDSave(id,field,value){
+  var d=_ecsaData();
+  var e=(d.ipd||[]).find(function(x){return x.id===id;});
+  if(e){e[field]=value;_ecsaStore();}
+}
+function _ecsaS4EDRSave(key,value){
+  var d=_ecsaData();
+  if(!d.edr)d.edr={};
+  d.edr[key]=value;
+  _ecsaStore();
+}
+function _ecsaS4EDRWc(key,value){
+  var wc=_wordCount(value);
+  var el=document.getElementById('edrwc-'+key);
+  if(el){var ok=wc>=80&&wc<=120;el.textContent=wc+' / ~100 w';el.style.color=(!value?'var(--fg3)':ok?'#145a2e':'#c0392b');}
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   STAGE 5 — REFEREES (C3/C4-REF) & ECSA PORTAL UPLOAD PACK
+   ═══════════════════════════════════════════════════════════════════ */
+function _ecsaStage5(){
+  var d=_ecsaData();
+  var refs=d.refs||[];
+  var prefs=['same','higher'];
+  var regCatLabels={'pr_techni':'Pr. Techni Eng','pr_tech':'Pr. Tech Eng','pr_eng':'Pr. Eng','pr_cert':'Pr. Cert Eng'};
+  var userCat=d.cat||'pr_techni';
+  var hasQualRef=refs.some(function(r){return r.regCat==='same'||r.regCat==='higher';});
+  var refCards=refs.map(function(r,i){
+    return '<div style="border:1px solid var(--border);border-radius:11px;padding:14px;margin-bottom:10px;">'
+      +'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">'
+      +'<div style="font-size:11px;font-weight:800;padding:2px 9px;border-radius:10px;background:#2a5ba8;color:#fff;">Referee '+(i+1)+'</div>'
+      +'<button onclick="_ecsaS5DelRef(\''+r.id+'\')" style="color:#c0392b;background:none;border:none;cursor:pointer;font-size:14px;">&#128465;</button>'
+      +'</div>'
+      +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">'
+      +'<div><label style="font-size:11.5px;font-weight:700;color:var(--fg2);">Full Name</label><input type="text" value="'+_escHtml(r.name||'')+'" onchange="_ecsaS5Save(\''+r.id+'\',\'name\',this.value)" style="width:100%;box-sizing:border-box;margin-top:4px;padding:8px 10px;border:1.5px solid var(--border);border-radius:7px;font-size:13px;background:var(--bg);color:var(--fg);" placeholder="Full name as registered"></div>'
+      +'<div><label style="font-size:11.5px;font-weight:700;color:var(--fg2);">ECSA Reg. No. / Category</label><input type="text" value="'+_escHtml(r.reg||'')+'" onchange="_ecsaS5Save(\''+r.id+'\',\'reg\',this.value)" style="width:100%;box-sizing:border-box;margin-top:4px;padding:8px 10px;border:1.5px solid var(--border);border-radius:7px;font-size:13px;background:var(--bg);color:var(--fg);" placeholder="e.g. Pr. Eng 123456"></div>'
+      +'</div>'
+      +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">'
+      +'<div><label style="font-size:11.5px;font-weight:700;color:var(--fg2);">Organisation</label><input type="text" value="'+_escHtml(r.org||'')+'" onchange="_ecsaS5Save(\''+r.id+'\',\'org\',this.value)" style="width:100%;box-sizing:border-box;margin-top:4px;padding:8px 10px;border:1.5px solid var(--border);border-radius:7px;font-size:13px;background:var(--bg);color:var(--fg);" placeholder="Employer or firm"></div>'
+      +'<div><label style="font-size:11.5px;font-weight:700;color:var(--fg2);">Email</label><input type="email" value="'+_escHtml(r.email||'')+'" onchange="_ecsaS5Save(\''+r.id+'\',\'email\',this.value)" style="width:100%;box-sizing:border-box;margin-top:4px;padding:8px 10px;border:1.5px solid var(--border);border-radius:7px;font-size:13px;background:var(--bg);color:var(--fg);" placeholder="email@domain.com"></div>'
+      +'</div>'
+      +'<div style="margin-bottom:10px;"><label style="font-size:11.5px;font-weight:700;color:var(--fg2);">Registration Category (relative to mine)</label>'
+      +'<select onchange="_ecsaS5Save(\''+r.id+'\',\'regCat\',this.value)" style="width:100%;margin-top:4px;padding:8px 10px;border:1.5px solid var(--border);border-radius:7px;font-size:13px;background:var(--bg);color:var(--fg);">'
+      +'<option value="" '+((!r.regCat)?'selected':'')+'>-- Select --</option>'
+      +'<option value="same" '+(r.regCat==='same'?'selected':'')+'>Same category ('+regCatLabels[userCat]+' or equivalent)</option>'
+      +'<option value="higher" '+(r.regCat==='higher'?'selected':'')+'>Higher category (Pr. Tech Eng or Pr. Eng)</option>'
+      +'<option value="other" '+(r.regCat==='other'?'selected':'')+'>Other registered category</option>'
+      +'<option value="nonreg" '+(r.regCat==='nonreg'?'selected':'')+'>Not ECSA registered (additional referee only)</option>'
+      +'</select></div>'
+      +'<div style="display:flex;align-items:center;gap:9px;padding:9px 11px;background:var(--bg-alt);border-radius:7px;">'
+      +'<input type="checkbox" id="ref-signed-'+r.id+'" '+(r.signed?'checked':'')+' onchange="_ecsaS5Save(\''+r.id+'\',\'signed\',this.checked)" style="width:16px;height:16px;accent-color:#2a5ba8;">'
+      +'<label for="ref-signed-'+r.id+'" style="font-size:12.5px;color:var(--fg2);cursor:pointer;">Form C4-REF completed and signed by this referee</label>'
+      +'</div></div>';
+  }).join('');
+  var readiness=refs.length>=2&&hasQualRef;
+  var uploadItems=[
+    {k:'up_id',l:'Identity Document (certified copy)'},
+    {k:'up_qual',l:'Graduation Certificate (certified copy)'},
+    {k:'up_va',l:'VA Membership Proof (e.g. SAIEE or CET letter)'},
+    {k:'up_tes',l:'Form C2.2 TES (compiled summary table)'}
+  ].concat((d.periods||[]).map(function(p,i){return {k:'up_ter'+i,l:(p.type||'TER')+' '+(i+1)+' — '+(p.employer||'Period '+(i+1))+' PDF'};}))
+  .concat([
+    {k:'up_er',l:'Form C2.3 ER (Engineering Report PDF)'},
+    {k:'up_ipd',l:'Form C5 IPD (Individual Professional Development PDF)'}
+  ]).concat(d.route==='alternate'?[{k:'up_edr',l:'Form C18 EDR (Alternate Route, ELOs 1–5 PDF)'}]:[])
+  .concat(refs.map(function(r,i){return {k:'up_ref'+i,l:'Form C4-REF — Referee '+(i+1)+': '+(r.name||'(unnamed)')};}));
+  var uploadRows=uploadItems.map(function(item){
+    var checked=(d[item.k]?'checked':'');
+    return '<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);">'
+      +'<input type="checkbox" id="up-'+item.k+'" '+checked+' onchange="_ecsaS5Upload(\''+item.k+'\',this.checked)" style="width:16px;height:16px;accent-color:#145a2e;flex-shrink:0;">'
+      +'<label for="up-'+item.k+'" style="font-size:13px;color:var(--fg);cursor:pointer;">'+item.l+'</label>'
+      +'</div>';
+  }).join('');
+  return '<div style="max-width:700px;">'
+    +'<div style="background:linear-gradient(135deg,#c0392b,#8e1a0e);border-radius:12px;padding:16px 20px;color:#fff;margin-bottom:18px;">'
+    +'<div style="font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-bottom:4px;">Stage 5 of 5</div>'
+    +'<div style="font-size:17px;font-weight:800;line-height:1.2;">Referees &amp; Upload Pack</div>'
+    +'<div style="font-size:12px;opacity:.85;margin-top:5px;">Form C4-REF &bull; ECSA Self-Service Portal Upload Checklist</div>'
+    +'</div>'
+    +(readiness?'<div style="background:rgba(20,90,46,.1);border:1.5px solid #145a2e;border-radius:9px;padding:11px 14px;font-size:13px;color:#145a2e;font-weight:700;margin-bottom:14px;">&#10003; Referee requirements met — &ge;2 referees with &ge;1 in same/higher category.</div>':'<div style="background:rgba(255,180,0,.08);border:1px solid rgba(255,180,0,.35);border-radius:9px;padding:11px 14px;font-size:12.5px;color:var(--fg2);margin-bottom:14px;">&#9888; ECSA requires at minimum 2 referees. At least 1 must be registered in the same or higher category as your application. ECSA preference: a direct supervisor who can testify to your competence.</div>')
+    +'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">'
+    +'<div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--fg3);">Referees ('+refs.length+')</div>'
+    +'<button onclick="_ecsaS5AddRef()" style="padding:7px 13px;border-radius:7px;border:1.5px solid #2a5ba8;background:#2a5ba8;color:#fff;font-size:12px;font-weight:700;cursor:pointer;">+ Add Referee</button>'
+    +'</div>'
+    +refCards
+    +'<div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--fg3);margin:22px 0 10px;">ECSA Portal Upload Checklist</div>'
+    +uploadRows
+    +'<div style="margin-top:16px;padding:12px 14px;background:rgba(42,91,168,.06);border-radius:9px;font-size:12.5px;color:var(--fg2);line-height:1.6;">'
+    +'<strong>Submission readiness:</strong> All checked items above should be uploaded in the ECSA self-service portal (ecsa.org.za &rarr; Online Services &rarr; Professional Registration &rarr; Document Upload). After upload, complete Stage 1 Section 5–7 checklist and select "Submit Application."</div>'
+    +'</div>';
+}
+function _ecsaStage5Init(){}
+function _ecsaS5AddRef(){
+  var d=_ecsaData();
+  if(!d.refs)d.refs=[];
+  d.refs.push({id:'ref'+Date.now(),name:'',reg:'',org:'',email:'',regCat:'',signed:false});
+  _ecsaStore();
+  ecsaSub('s5');
+}
+function _ecsaS5DelRef(id){
+  var d=_ecsaData();
+  d.refs=(d.refs||[]).filter(function(r){return r.id!==id;});
+  _ecsaStore();
+  ecsaSub('s5');
+}
+function _ecsaS5Save(id,field,value){
+  var d=_ecsaData();
+  var r=(d.refs||[]).find(function(x){return x.id===id;});
+  if(r){r[field]=value;_ecsaStore();}
+}
+function _ecsaS5Upload(key,val){var d=_ecsaData();d[key]=val;_ecsaStore();}
+
+/* ═══════════════════════════════════════════════════════════════════
+   RESOURCES TAB — Overview, Section 25 VAs, CPD, Interview, Guide
+   ═══════════════════════════════════════════════════════════════════ */
+function _ecsaResources(){
+  var d=_ecsaData();
+  var cat=d.cat||'pr_techni';
+  var catLabel={'pr_techni':'Pr. Techni Eng (NQF 6)','pr_tech':'Pr. Tech Eng (NQF 7/8)','pr_eng':'Pr. Eng (NQF 8)','pr_cert':'Pr. Cert Eng'}[cat]||'Not set';
+  return '<div style="max-width:640px;">'
+    +'<div style="background:linear-gradient(135deg,#2a5ba8,#1a3d78);border-radius:12px;padding:16px 20px;color:#fff;margin-bottom:18px;">'
+    +'<div style="font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-bottom:4px;">ECSA Companion</div>'
+    +'<div style="font-size:17px;font-weight:800;line-height:1.2;">Resources &amp; Reference</div>'
+    +'<div style="font-size:12px;opacity:.85;margin-top:5px;">Category: '+catLabel+' &bull; <span onclick="ecsaSub(\'s1\')" style="cursor:pointer;text-decoration:underline;">Change in Stage 1</span></div>'
+    +'</div>'
+    +'<div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--fg3);margin-bottom:10px;">Quick Navigation</div>'
+    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:20px;">'
+    +['s1:&#9989; Stage 1 — Eligibility','s2:&#128203; Stage 2 — TER Builder','s3:&#128196; Stage 3 — Eng Report','s4:&#127979; Stage 4 — IPD','s5:&#128101; Stage 5 — Referees'].map(function(x){
+      var parts=x.split(':');
+      return '<button onclick="ecsaSub(\''+parts[0]+'\')" style="text-align:left;padding:11px 13px;border-radius:9px;border:1px solid var(--border);background:var(--bg-alt);cursor:pointer;font-size:12.5px;font-weight:600;color:var(--fg2);">'+parts[1]+'</button>';
+    }).join('')
+    +'</div>'
+    +_ecsaOverview()
+    +'</div>';
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   AI DIAGNOSTIC REVIEWER — "What to Change" Panel
+   Checks word limits, passive voice, missing engineering evidence.
+   NEVER generates engineering text. Diagnostic + coaching only.
+   ECSA Declaration Item (g) compliant.
+   ═══════════════════════════════════════════════════════════════════ */
+function _ecsaS2Review(id){
+  var d=_ecsaData();
+  var p=(d.periods||[]).find(function(x){return x.id===id;});
+  var el=document.getElementById('review-'+id);
+  if(!p||!el) return;
+  el.style.display='block';
+  var issues=[];
+  var passPhrases=/\b(we|our team|the team|assisted|involved in|helped|participated|supported the|was responsible for ensuring)\b/gi;
+
+  function checkField(label,text,wMin,wMax){
+    var wc=_wordCount(text);
+    if(!text||wc<10){issues.push({sev:'incomplete',msg:label+': Empty or too short. Add at least '+wMin+' words of first-person engineering content.'});return;}
+    if(wc<wMin)issues.push({sev:'needs',msg:label+': '+wc+' words — need at least '+wMin+'. Expand with specific engineering details.'});
+    if(wc>wMax)issues.push({sev:'needs',msg:label+': '+wc+' words — ECSA limit is '+wMax+'. Cut generic/background text first.'});
+    var pm=text.match(passPhrases);
+    if(pm){var unique=[...new Set(pm.map(function(w){return w.toLowerCase();}))];issues.push({sev:'needs',msg:label+': Team language found ('+unique.slice(0,3).join(', ')+'). Rewrite in first person: "I designed…", "I calculated…", "I specified…"'});}
+    if(label.toLowerCase().indexOf('solution')>=0||label.toLowerCase().indexOf('analysis')>=0){
+      if(!/\b(calculat|standard|SANS|OHS|regulation|specif|design|formula|value|kW|kVA|A|V|mm|m\b)/i.test(text)){
+        issues.push({sev:'needs',msg:label+': No calculations, standards, or engineering values detected. ECSA assessors look for specific technical evidence (e.g. clause references, computed values, design parameters).'});
+      }
+    }
+  }
+  if(p.type!=='TEO'){
+    checkField('Nature of Training',p.nature||'',20,30);
+    checkField('Problem',p.problem||'',120,150);
+    checkField('Analysis',p.analysis||'',120,150);
+    checkField('Solution',p.solution||'',120,150);
+    checkField('Evaluation',p.evaluation||'',120,150);
+    checkField('Stakeholder Interaction',p.stakeholder||'',40,50);
+    checkField('Role & Responsibility',p.roleResp||'',40,50);
+    var totalWords=['nature','problem','analysis','solution','evaluation','stakeholder','roleResp'].reduce(function(a,f){return a+_wordCount(p[f]||'');},0);
+    if(totalWords>280)issues.push({sev:'needs',msg:'TER total: '+totalWords+' words — ECSA limit per TER is 280. Trim each field proportionally.'});
+  }
+  if(!p.supervisor)issues.push({sev:'incomplete',msg:'Supervisor name missing. ECSA requires a registered supervisor for each period.'});
+  if(!p.affidavit)issues.push({sev:'needs',msg:'Supervisor sign-off or sworn affidavit not yet confirmed. Required before submission.'});
+  if(!p.outcomes||p.outcomes.length===0)issues.push({sev:'incomplete',msg:'No ECSA Outcomes selected for this period. Tick the Outcomes (C1–C11) covered by this experience.'});
+
+  var ready=issues.length===0;
+  var html='<div style="border-radius:9px;border:1.5px solid '+(ready?'#145a2e':issues.some(function(i){return i.sev==='incomplete';}))?'#c0392b':'#e67e22')+';padding:12px 14px;">'
+    +'<div style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;color:'+(ready?'#145a2e':issues.some(function(i){return i.sev==='incomplete';}))?'#c0392b':'#e67e22')+'">'
+    +'&#128270; AI Diagnostic Result — '+(ready?'&#10003; Ready':'&#9888; What to Change')+'</div>';
+  if(ready){html+='<div style="font-size:13px;color:#145a2e;">All word limits and format checks pass. Review your content for authenticity and first-person specificity before submission.</div>';}
+  else{
+    html+=issues.map(function(iss){
+      var col=iss.sev==='incomplete'?'#c0392b':'#e67e22';
+      var ico=iss.sev==='incomplete'?'&#10005;':'&#9888;';
+      return '<div style="display:flex;gap:8px;margin-bottom:7px;font-size:12.5px;color:var(--fg2);line-height:1.6;">'
+        +'<span style="color:'+col+';flex-shrink:0;font-weight:800;">'+ico+'</span>'
+        +'<span>'+iss.msg+'</span></div>';
+    }).join('');
+  }
+  html+='<div style="margin-top:10px;padding:9px 11px;background:rgba(255,180,0,.07);border-radius:7px;font-size:11.5px;color:var(--fg3);line-height:1.6;">'
+    +'<strong>Note:</strong> This reviewer checks format and structure only. It does not generate engineering text — that would violate ECSA Declaration Item (g). All narrative must be your own work, based on your actual engineering experience.'
+    +'</div></div>';
+  el.innerHTML=html;
+}
+
+function _ecsaS3Review(n){
+  var d=_ecsaData();
+  var er=d.er||{};
+  var el=document.getElementById('er-review-'+n);
+  if(!el) return;
+  el.style.display='block';
+  var subs=Object.keys(_ECSA_CRITERIA).filter(function(k){return parseInt(k.split('.')[0])===n;});
+  var issues=[];
+  var passPhrases=/\b(we|our team|the team|assisted|involved in|helped|participated|supported the)\b/gi;
+  subs.forEach(function(sk){
+    var text=er[sk]||'';
+    var wc=_wordCount(text);
+    if(!text||wc<20){issues.push({sev:'incomplete',msg:sk+' ('+_ECSA_CRITERIA[sk]+'): Empty. Write ~100 words of first-person engineering evidence.'});return;}
+    if(wc<60)issues.push({sev:'needs',msg:sk+': Only '+wc+' words. ECSA expects ~100 words of specific technical evidence per criterion.'});
+    if(wc>140)issues.push({sev:'needs',msg:sk+': '+wc+' words. Keep to ~100 — assessors penalise padding. Cut generalisms, keep specific acts.'});
+    var pm=text.match(passPhrases);
+    if(pm)issues.push({sev:'needs',msg:sk+': Team language found. Rewrite as "I identified…", "I designed…", "I implemented…".'});
+    if((sk==='7.1'||sk==='7.2')&&!/\b(SANS|OHS|risk|hazard|regulation|standard|safety|legislation)\b/i.test(text)){
+      issues.push({sev:'needs',msg:sk+': No safety standards or risk management evidence detected. Name the specific standard or regulation you applied.'});
+    }
+  });
+  var ready=issues.length===0;
+  var html='<div style="border-radius:9px;border:1.5px solid '+(ready?'#145a2e':issues.some(function(i){return i.sev==='incomplete';}))?'#c0392b':'#e67e22')+';padding:12px 14px;">'
+    +'<div style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;color:'+(ready?'#145a2e':issues.some(function(i){return i.sev==='incomplete';}))?'#c0392b':'#e67e22')+'">'
+    +'&#128270; Outcome '+n+' Diagnostic — '+(ready?'&#10003; Ready':'&#9888; What to Change')+'</div>';
+  if(ready){html+='<div style="font-size:13px;color:#145a2e;">Outcome '+n+' word checks pass. Confirm specific engineering acts, standards and design decisions are present before submission.</div>';}
+  else{html+=issues.map(function(iss){var col=iss.sev==='incomplete'?'#c0392b':'#e67e22';return '<div style="display:flex;gap:8px;margin-bottom:7px;font-size:12.5px;color:var(--fg2);line-height:1.6;"><span style="color:'+col+';flex-shrink:0;font-weight:800;">'+(iss.sev==='incomplete'?'&#10005;':'&#9888;')+'</span><span>'+iss.msg+'</span></div>';}).join('');}
+  html+='<div style="margin-top:10px;font-size:11.5px;color:var(--fg3);">This reviewer checks format only — it does not generate text (Declaration g).</div></div>';
+  el.innerHTML=html;
+}
+
+/* ── Utility helpers ── */
+function _wordCount(str){
+  if(!str) return 0;
+  return str.trim().split(/\s+/).filter(function(w){return w.length>0;}).length;
+}
+function _escHtml(s){
+  return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function _ecsaStat(label,value,note){
+  return '<div style="background:var(--bg-alt);border:1px solid var(--border);border-radius:9px;padding:11px 13px;">'
+    +'<div style="font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--fg3);margin-bottom:3px;">'+label+'</div>'
+    +'<div style="font-size:20px;font-weight:800;color:var(--fg);line-height:1;">'+value+'</div>'
+    +(note?'<div style="font-size:11px;color:var(--fg3);margin-top:3px;">'+note+'</div>':'')
     +'</div>';
 }
 
