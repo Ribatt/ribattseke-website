@@ -1,0 +1,168 @@
+{
+  "_meta": {
+    "purpose": "Quick-read snapshot of ribattseke.co.za site state. Update this file with every commit that adds, removes or renames a hub section, LMS segment, or key constant. Avoids parsing 11 000+ lines of HTML to answer 'what exists and what works'.",
+    "last_updated": "2026-12-01",
+    "last_commit": "e1da10c",
+    "html_file": "tab-study.html",
+    "site_url": "https://ribattseke.co.za",
+    "repo": "github.com/Ribatt/ribattseke-website",
+    "deploy": "Cloudflare Pages — auto-deploys on push to main"
+  },
+
+  "constants": {
+    "admin_pin": "SEE CODE — never log here",
+    "admin_emails": ["ribattseke@gmail.com", "ribatt3@gmail.com", "60523255@mylife.unisa.ac.za"],
+    "lms_namespace": "lms4_",
+    "biz_namespace": "biz_",
+    "brand": "Riba T Tseke",
+    "note_eb_keys": "eb00 = Level 1 localStorage key, eb01 = Level 2. Do NOT change these."
+  },
+
+  "admin_hub": {
+    "note": "Hub is accessed by clicking the logo on the Study tab. All sections live in tab-study.html as <div id='hub-*' class='hub-section'>.",
+    "categories": {
+      "Design & IT": {
+        "accordion_id": "hnacc-design",
+        "sections": {
+          "hub-ithub":    { "title": "IT Developer Hub",              "status": "active" },
+          "hub-devqueue": { "title": "Admin Dev Queue",               "status": "active" }
+        }
+      },
+      "Compliance": {
+        "accordion_id": "hnacc-compliance",
+        "sections": {
+          "hub-kyc":      { "title": "KYC & Compliance Vault",        "status": "active" },
+          "hub-regdocs":  { "title": "Company Registration & Compliance", "status": "active" },
+          "hub-expiry":   { "title": "30-Day Expiry Tracker",         "status": "active" },
+          "hub-certs":    { "title": "Certificates Issued",           "status": "active" }
+        }
+      },
+      "People": {
+        "accordion_id": "hnacc-people",
+        "sections": {
+          "hub-hr":       { "title": "HR & Staff Records",            "status": "active" },
+          "hub-mentor":   { "title": "Mentoring",                     "status": "active" },
+          "hub-tickets":  { "title": "Support Tickets",               "status": "active" }
+        }
+      },
+      "Training": {
+        "accordion_id": "hnacc-training",
+        "sections": {
+          "hub-lms":        { "title": "LMS Keys",                        "status": "active" },
+          "hub-grp":        { "title": "Group Keys — Teaching Cohort",    "status": "active", "note": "GRP-{code} shared with whole cohort" },
+          "hub-ppapers":    { "title": "Past Exam Papers",                "status": "active", "note": "DHET T880 / T890 upload here" },
+          "hub-testlab":    { "title": "Student LMS Test Lab & Site Map", "status": "active" },
+          "hub-enquiries":  { "title": "Companion Enquiries",             "status": "active" },
+          "hub-poe":        { "title": "Portfolio of Evidence",           "status": "active" },
+          "hub-sops":       { "title": "SOPs Library",                    "status": "active" },
+          "hub-ecsa":       { "title": "ECSA / SAIEE Tracking",           "status": "active", "note": "ECSA here = Engineering Council, not ECA(SA)" },
+          "hub-qbank":      { "title": "LMS Question Bank",              "status": "active" },
+          "hub-attempts":   { "title": "Attempt History",                "status": "active" },
+          "hub-predictor":  { "title": "Exam Predictor — Paper 1 & 2",   "status": "active" },
+          "hub-content":    { "title": "LMS Content Editor",             "status": "active" },
+          "hub-facilitator":{ "title": "Facilitator Mode",               "status": "active", "note": "20-session guide, aligned DHET 51108848" }
+        }
+      },
+      "Pipeline": {
+        "accordion_id": "hnacc-pipeline",
+        "sections": {
+          "hub-leads":    { "title": "Leads Pipeline",                 "status": "active" },
+          "hub-clients":  { "title": "Clients",                        "status": "active" },
+          "hub-quotes":   { "title": "Quotations",                     "status": "active" },
+          "hub-loi":      { "title": "Letters of Intent",              "status": "active" },
+          "hub-agr":      { "title": "Agreements & Contracts",         "status": "active" },
+          "hub-orders":   { "title": "Yoco Sales Dashboard",           "status": "active" }
+        }
+      },
+      "Finance": {
+        "accordion_id": "hnacc-finance",
+        "sections": {
+          "hub-invoices":   { "title": "Invoices",                     "status": "active" },
+          "hub-po":         { "title": "Purchase Orders",              "status": "active" },
+          "hub-pr":         { "title": "Purchase Requests",            "status": "active" },
+          "hub-rates":      { "title": "Rate Card",                    "status": "active" },
+          "hub-financials": { "title": "Financials Tracker",           "status": "active" }
+        }
+      },
+      "Logistics": {
+        "accordion_id": "hnacc-logistics",
+        "sections": {
+          "hub-stock":    { "title": "Stock & Materials",              "status": "active" },
+          "hub-delivery": { "title": "Delivery Notes",                 "status": "active" },
+          "hub-travel":   { "title": "Travel & Accommodation",         "status": "active" }
+        }
+      },
+      "Delivery": {
+        "accordion_id": "hnacc-delivery",
+        "sections": {
+          "hub-jobs":      { "title": "Jobs Tracker",                  "status": "active" },
+          "hub-projects":  { "title": "Projects",                     "status": "active" },
+          "hub-hs":        { "title": "Health & Safety",               "status": "active" },
+          "hub-tests":     { "title": "Site Tests",                    "status": "active" },
+          "hub-coc":       { "title": "CoC Register",                  "status": "active" },
+          "hub-handover":  { "title": "Site Handovers",                "status": "active" },
+          "hub-warranty":  { "title": "Warranties & Defects",          "status": "active" }
+        }
+      }
+    }
+  },
+
+  "lms": {
+    "note": "LMS lives in tab-study.html. Level 1 = eb00 localStorage key, Level 2 = eb01.",
+    "levels": {
+      "Level 1 — Orientation": {
+        "key": "eb00",
+        "status": "complete",
+        "gate": "quiz pass required to unlock Level 2",
+        "segments": {
+          "1": "Introduction & Regulatory Overview",
+          "2": "ECA(SA) Registration Routes",
+          "3": "ECSA Alternative Route",
+          "4": "DHET Examination Structure",
+          "5": "DHET Programme 51108848 Details",
+          "6": "7 — DHET Exam Structure cont.",
+          "7": "Specialised Codes & Programmes",
+          "8": "History of SANS 10142-1"
+        }
+      },
+      "Level 2 — Electrical Fundamentals (P2 Calculations)": {
+        "key": "eb01",
+        "status": "complete — all 8 segments have full content, no placeholders",
+        "segments": {
+          "1": { "title": "Units & Symbols",                         "content": "complete" },
+          "2": { "title": "Ohm's Law & Series-Parallel Circuits",    "content": "complete" },
+          "3": { "title": "AC Power & Power Factor",                 "content": "complete" },
+          "4": { "title": "Load Assessment & Diversity",             "content": "complete" },
+          "5": { "title": "Cable Selection & Current-Carrying Capacity", "content": "complete", "note": "Includes SANS 10142-1 §6.2.5 correction-factor image (sec5_part1). sec5_part2 image optional — text complete." },
+          "6": { "title": "Voltage Drop — SANS 10142-1 Section 5.2.2", "content": "complete", "methods": ["1 mV/A/m","2 Table D.1 impedance","3 Resistivity first-principles","4 Temperature correction Ct","5a Series/multi-load radial","5b Ring main","6 DC circuit","7 Combined Ct exam strategy"], "note": "table_6_4b image optional — text complete." },
+          "7": { "title": "PSCC / Fault Currents",                  "content": "complete", "note": "Three separate sections: AC §8.4.5, three-phase §8.4.3-4, DC battery §8.4.6.3. All with uploaded screenshots." },
+          "8": { "title": "Compliance & CoC",                       "content": "complete", "note": "Includes 3 CoC issuance route cards (no CoC, existing CoC, supplementary CoC)." }
+        }
+      },
+      "Level 3 — Protective Devices": { "key": "eb02", "status": "KB + quiz tracks present" },
+      "Level 4 — Mock Exam + Predictor": { "key": "eb03", "status": "active — Poisson predictor wired" },
+      "Level 5 — Inspection, Testing & CoC": { "key": "eb04", "status": "placeholder — not built yet" }
+    }
+  },
+
+  "google_drive_assets": {
+    "main_folder": "1ahk8aalBiyoJJH7cnR-WfgwaqxtUyLzH9",
+    "p2_nov2026_subfolder": "1zbOUKoxSxZIIFsnYUcKVucc7g-b2bPka",
+    "embedded_in_html": {
+      "sec5_part1": { "description": "SANS 10142-1 §6.2.5 correction-factors table", "location": "Segment 5 Section 1", "status": "embedded" },
+      "pscc_zcond": { "description": "§8.4.5 AC Z_conductor formula", "location": "Segment 7 Section 3", "status": "embedded" },
+      "pscc_formulas": { "description": "§8.4.3-4 three-phase PSCC", "location": "Segment 7 Section 4", "status": "embedded" },
+      "pscc_dc": { "description": "§8.4.6.3 DC battery circuit", "location": "Segment 7 Section 5", "status": "embedded" }
+    },
+    "optional_not_embedded": {
+      "sec5_part2": { "description": "Sustained CCC formula image", "status": "optional — text content complete" },
+      "table_6_4b": { "description": "Table 6.4(b) voltage drop Method 1", "status": "optional — text content complete" }
+    }
+  },
+
+  "pending": [
+    { "item": "Level 5 content (Inspection, Testing & CoC)", "priority": "medium", "note": "eb04 panel shell exists; content not built" },
+    { "item": "Cross-device progress sync", "priority": "medium", "note": "localStorage is per-device; requires Firebase integration decision" },
+    { "item": "sec5_part2 and table_6_4b images", "priority": "low", "note": "Text content complete; images would add visual reference only" }
+  ]
+}
