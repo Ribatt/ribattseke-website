@@ -8702,27 +8702,54 @@ window.lmsDashEnterLevel=function(n){
 };
 window.lmsDashUpdateCards=function(){
   try{
-    var email=(localStorage.getItem('lms4_email')||'').toLowerCase();
-    if(!email)return;
-    var ns='lms4_'+email+'_';
-    var levels=[1,2,3,4,5];
-    levels.forEach(function(lv){
+    /* Use _lmsUser (the live session user) rather than a stale localStorage key */
+    var email=(_lmsUser||'').toLowerCase();
+    if(!email) return;
+    var prog={};
+    try{prog=JSON.parse(localStorage.getItem(LMS_NS+email+'_'+(_lmsKey||''))||'null')||{};}catch(e){}
+
+    /* Map exam_paper to dashboard level number.
+       LMS_TRACKS has no .level field — derive it from exam_paper:
+         Level 1 = eb00  (eBook orientation, no tracks)
+         Level 2 = eb01  (Fundamentals,     no tracks in LMS_TRACKS)
+         Level 3 = P1 tracks
+         Level 4 = P2 tracks                                          */
+    var totals={1:0,2:0,3:0,4:0};
+    var passed={1:0,2:0,3:0,4:0};
+
+    /* Level 1 — eBook 00 reading segments (8 segments) */
+    totals[1]=8;
+    try{
+      var eb00Raw=localStorage.getItem(LMS_NS+email+'_eb00_done');
+      if(eb00Raw){var eb00Arr=JSON.parse(eb00Raw);passed[1]=Array.isArray(eb00Arr)?eb00Arr.length:0;}
+    }catch(e){}
+
+    /* Level 2 — eBook 01 segments (treat same pattern as eb00) */
+    totals[2]=8;
+    try{
+      var eb01Raw=localStorage.getItem(LMS_NS+email+'_eb01_done');
+      if(eb01Raw){var eb01Arr=JSON.parse(eb01Raw);passed[2]=Array.isArray(eb01Arr)?eb01Arr.length:0;}
+    }catch(e){}
+
+    /* Levels 3 & 4 — read from track quiz progress, same key path as _buildTrackDash */
+    LMS_TRACKS.forEach(function(track){
+      if(track.placeholder) return;
+      var lv=(track.exam_paper==='P1')?3:(track.exam_paper==='P2'?4:null);
+      if(!lv) return;
+      (track.topics||[]).forEach(function(t){
+        totals[lv]++;
+        var p=prog[t.paper]||{};
+        var sid='s'+t.idx;
+        if(p[sid]&&p[sid].passed) passed[lv]++;
+      });
+    });
+
+    [1,2,3,4].forEach(function(lv){
+      var pct=totals[lv]?Math.round((passed[lv]/totals[lv])*100):0;
       var pctEl=document.getElementById('dash-pct-'+lv);
       var barEl=document.getElementById('dash-bar-'+lv);
-      if(!lv||lv>4)return;// level 5 no bar
-      // Count topics passed for this level
-      var total=0,passed=0;
-      LMS_TRACKS.forEach(function(t){
-        if(t.level!==lv)return;
-        (t.topics||[]).forEach(function(_,ti){
-          total++;
-          var key=ns+'q_'+t.num+'_'+(ti+1)+'_passed';
-          if(localStorage.getItem(key)==='1')passed++;
-        });
-      });
-      var pct=total?Math.round(passed/total*100):0;
-      if(pctEl)pctEl.textContent=pct+'%';
-      if(barEl)barEl.style.width=pct+'%';
+      if(pctEl) pctEl.textContent=pct+'%';
+      if(barEl) barEl.style.width=pct+'%';
     });
   }catch(e){}
 };
