@@ -8801,11 +8801,11 @@ function lmsShowDash(){lmsDashGoHome();lmsDashUpdateCards();
     lmsShowPaymentScreen();
     return;
   }
-  /* Admin name override — always show real name for admin emails, regardless of stored record */
+  /* Admin override — always correct name and tier for admin emails, regardless of stored record */
   var _LADM_DN=['ribattseke@gmail.com','ribatt3@gmail.com','60523255@mylife.unisa.ac.za'];
   if(_lmsProgress && _LADM_DN.indexOf((_lmsUser||'').toLowerCase())>=0){
-    _lmsProgress.name='Riba T Tseke'; _lmsProgress.displayName='Riba T Tseke';
-    try{var _lmsDNKey=LMS_NS+_lmsUser+'_'+_lmsKey;var _lmsDNRec=JSON.parse(localStorage.getItem(_lmsDNKey)||'{}');_lmsDNRec.name='Riba T Tseke';_lmsDNRec.displayName='Riba T Tseke';localStorage.setItem(_lmsDNKey,JSON.stringify(_lmsDNRec));}catch(e){}
+    _lmsProgress.name='Riba T Tseke'; _lmsProgress.displayName='Riba T Tseke'; _lmsProgress.tier='both';
+    try{var _lmsDNKey=LMS_NS+_lmsUser+'_'+_lmsKey;var _lmsDNRec=JSON.parse(localStorage.getItem(_lmsDNKey)||'{}');_lmsDNRec.name='Riba T Tseke';_lmsDNRec.displayName='Riba T Tseke';_lmsDNRec.tier='both';localStorage.setItem(_lmsDNKey,JSON.stringify(_lmsDNRec));}catch(e){}
   }
   var _dn=document.getElementById('lms-dash-name');
   if(_dn){var _fn=(_lmsProgress&&(_lmsProgress.displayName||_lmsProgress.firstName||_lmsProgress.name||_lmsProgress.email))||(_lmsUser||'');
