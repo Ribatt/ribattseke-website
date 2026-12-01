@@ -1732,7 +1732,7 @@ function showTab(name,skipPush){
         _tabLoaded[name]=true;
         _tabLoading[name]=false;
         if(name==='study'&&typeof _loadFirebase==='function')_loadFirebase();
-        if(name==='study') setTimeout(function(){if(typeof lmsAutoRestore==='function')lmsAutoRestore();},10);
+        if(name==='study') setTimeout(function(){if(typeof lmsAutoRestore==='function')lmsAutoRestore();},50);
       })
       .catch(function(){_tabLoaded[name]=true;_tabLoading[name]=false;});
     return;
@@ -1742,8 +1742,18 @@ function showTab(name,skipPush){
 window.addEventListener('popstate',function(e){
   var activeView=document.querySelector('.lms-view.active');
   if(activeView && activeView.id && activeView.id!=='lms-login'){
-    if(typeof lmsShowView==='function') lmsShowView('lms-login');
-    if(history.replaceState) history.replaceState({tab:'study'},'','/study');
+    /* Only force back to login if there is no valid persistent session.
+       Without this check, a browser refresh fires popstate and logs the
+       learner out even though lmsAutoRestore() would have kept them in. */
+    var hasSession=false;
+    try{
+      var _s=JSON.parse(localStorage.getItem('lms4__session')||'null');
+      if(_s&&_s.u&&_s.p&&(!_s.ts||(Date.now()-_s.ts)<30*24*60*60*1000)) hasSession=true;
+    }catch(e){}
+    if(!hasSession){
+      if(typeof lmsShowView==='function') lmsShowView('lms-login');
+      if(history.replaceState) history.replaceState({tab:'study'},'','/study');
+    }
     return;
   }
   var tab=(e.state && e.state.tab) ? e.state.tab : location.pathname.replace('/','').replace('#','');

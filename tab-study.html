@@ -479,6 +479,21 @@
         </div>
       </div>
 
+      <!-- PORTAL TOGGLE BAR — shown when logged in and on a portal view -->
+      <div id="lms-portal-toggle" style="display:none;align-items:center;justify-content:center;gap:0;background:#0d4f26;padding:0 0 0 0;border-bottom:2px solid #0a3d1e;position:sticky;top:0;z-index:200;">
+        <button id="ptgl-dash" class="ptgl-btn ptgl-active" onclick="lmsShowDash()">
+          <span style="font-size:15px;">&#127968;</span> Dashboard
+        </button>
+        <button id="ptgl-study" class="ptgl-btn" onclick="lmsShowView('lms-unisa')">
+          <span style="font-size:15px;">&#127979;</span> myStudy
+        </button>
+        <style>
+          .ptgl-btn{background:none;border:none;color:rgba(255,255,255,.65);font-size:12.5px;font-weight:700;padding:11px 22px;cursor:pointer;display:flex;align-items:center;gap:6px;border-bottom:3px solid transparent;transition:color .15s,border-color .15s;letter-spacing:.3px;text-transform:uppercase;}
+          .ptgl-btn:hover{color:#fff;}
+          .ptgl-btn.ptgl-active{color:#fff;border-bottom-color:#4ade80;}
+        </style>
+      </div>
+
       <!-- DASHBOARD VIEW -->
       <div id="lms-dash" class="lms-view">
 
@@ -7217,6 +7232,22 @@ function lmsShowView(id){
   }
   // myStudy portal: render module tiles and notes when view activates
   if(id==='lms-unisa'&&typeof lmsUnisaRender==='function') setTimeout(lmsUnisaRender,10);
+  // Persist last portal view so session restore lands on the right screen
+  if(id==='lms-dash'||id==='lms-unisa'){
+    try{localStorage.setItem(LMS_NS+'_last_view',id);}catch(e){}
+  }
+  // Show/hide the portal toggle bar based on whether user is in a portal view
+  var toggleBar=document.getElementById('lms-portal-toggle');
+  if(toggleBar){
+    var isPortal=(id==='lms-dash'||id==='lms-unisa');
+    toggleBar.style.display=isPortal&&_lmsUser?'flex':'none';
+    if(isPortal){
+      var tbDash=document.getElementById('ptgl-dash');
+      var tbStudy=document.getElementById('ptgl-study');
+      if(tbDash) tbDash.classList.toggle('ptgl-active',id==='lms-dash');
+      if(tbStudy) tbStudy.classList.toggle('ptgl-active',id==='lms-unisa');
+    }
+  }
 }
 
 
@@ -8181,12 +8212,22 @@ function lmsAutoRestore(){
     _lmsUser=sess.u; _lmsKey=sess.p; _lmsProgress=existing;
     /* Refresh the session timestamp */
     try{localStorage.setItem(LMS_NS+'_session',JSON.stringify({u:sess.u,p:sess.p,ts:Date.now()}));}catch(e){}
+    /* Restore last portal view (lms-dash or lms-unisa); default to lms-dash */
+    var lastView='lms-dash';
+    try{lastView=localStorage.getItem(LMS_NS+'_last_view')||'lms-dash';}catch(e){}
+    function _doRestore(){
+      if(lastView==='lms-unisa'&&typeof lmsUnisaRender==='function'){
+        lmsShowView('lms-unisa');
+      } else {
+        lmsShowDash();
+      }
+    }
     if(typeof lmsSync_pull==='function'){
       lmsSync_pull(sess.u,function(){
-        if(typeof lmsSync_pullAttempts==='function') lmsSync_pullAttempts(sess.u,function(){lmsShowDash();});
-        else lmsShowDash();
+        if(typeof lmsSync_pullAttempts==='function') lmsSync_pullAttempts(sess.u,function(){_doRestore();});
+        else _doRestore();
       });
-    } else { lmsShowDash(); }
+    } else { _doRestore(); }
   }catch(e){}
 }
 
