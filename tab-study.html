@@ -8448,11 +8448,8 @@ function lmsAutoRestore(){
     /* Admin emails always carry tier:'both' — upgrade stale sessions on restore */
     var _LADM_AR=['ribattseke@gmail.com','ribatt3@gmail.com','60523255@mylife.unisa.ac.za'];
     if(_LADM_AR.indexOf((sess.u||'').toLowerCase())>=0 && sess.p==='20171125'){
-      var _arChanged=false;
-      if(existing.tier!=='both'){existing.tier='both';_arChanged=true;}
-      if(!existing.name){existing.name='Riba T Tseke';_arChanged=true;}
-      if(!existing.displayName){existing.displayName='Riba T Tseke';_arChanged=true;}
-      if(_arChanged){try{localStorage.setItem(LMS_NS+sess.u+'_'+sess.p,JSON.stringify(existing));}catch(e){}}
+      existing.tier='both'; existing.name='Riba T Tseke'; existing.displayName='Riba T Tseke';
+      try{localStorage.setItem(LMS_NS+sess.u+'_'+sess.p,JSON.stringify(existing));}catch(e){}
     }
     if(existing.tier==='pending'||!existing.tier){
       /* Pending: restore session and show free-access hub */
@@ -12688,6 +12685,11 @@ function _wordCount(str){
   if(!str) return 0;
   return str.trim().split(/\s+/).filter(function(w){return w.length>0;}).length;
 }
+
+/* ── Page initialisation — restore session on every load/refresh ── */
+document.addEventListener('DOMContentLoaded',function(){
+  if(typeof lmsAutoRestore==='function') lmsAutoRestore();
+});
 function _escHtml(s){
   return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
