@@ -7537,9 +7537,12 @@ function lmsSignin(){
       _lmsUser=u; _lmsKey=p; _lmsProgress=existing;
       /* Admin emails always get tier:'both' — upgrade stale records on the spot */
       var _LADM_SI=['ribattseke@gmail.com','ribatt3@gmail.com','60523255@mylife.unisa.ac.za'];
-      if(_LADM_SI.indexOf(u)>=0 && p==='20171125' && existing.tier!=='both'){
-        existing.tier='both';
-        try{localStorage.setItem(LMS_NS+u+'_'+p,JSON.stringify(existing));}catch(e){}
+      if(_LADM_SI.indexOf(u)>=0 && p==='20171125'){
+        var _adminChanged=false;
+        if(existing.tier!=='both'){existing.tier='both';_adminChanged=true;}
+        if(!existing.name){existing.name='Riba T Tseke';_adminChanged=true;}
+        if(!existing.displayName){existing.displayName='Riba T Tseke';_adminChanged=true;}
+        if(_adminChanged){try{localStorage.setItem(LMS_NS+u+'_'+p,JSON.stringify(existing));}catch(e){}}
       }
       /* Persist session so a page refresh does not force re-login */
       try{localStorage.setItem(LMS_NS+'_session',JSON.stringify({u:u,p:p,ts:Date.now()}));}catch(e){}
@@ -7564,7 +7567,9 @@ function lmsSignin(){
          always gains access with tier:'both', even if a stale record exists */
       var _LADM=['ribattseke@gmail.com','ribatt3@gmail.com','60523255@mylife.unisa.ac.za'];
       if(_LADM.indexOf(u)>=0 && p==='20171125'){
-        var newProg={tier:'both',email:u,phone:'',created:Date.now()};
+        var _adminNames={'ribattseke@gmail.com':'Riba T Tseke','ribatt3@gmail.com':'Riba T Tseke','60523255@mylife.unisa.ac.za':'Riba T Tseke'};
+        var _adminFullName=_adminNames[u]||'Riba T Tseke';
+        var newProg={tier:'both',email:u,name:_adminFullName,displayName:_adminFullName,phone:'',created:Date.now()};
         try{localStorage.setItem(LMS_NS+u+'_'+p,JSON.stringify(newProg));}catch(e){}
         _lmsUser=u; _lmsKey=p; _lmsProgress=newProg;
         try{localStorage.setItem(LMS_NS+'_session',JSON.stringify({u:u,p:p,ts:Date.now()}));}catch(e){}
@@ -8442,9 +8447,12 @@ function lmsAutoRestore(){
     if(!existing){localStorage.removeItem(LMS_NS+'_session'); return;}
     /* Admin emails always carry tier:'both' — upgrade stale sessions on restore */
     var _LADM_AR=['ribattseke@gmail.com','ribatt3@gmail.com','60523255@mylife.unisa.ac.za'];
-    if(_LADM_AR.indexOf((sess.u||'').toLowerCase())>=0 && sess.p==='20171125' && existing.tier!=='both'){
-      existing.tier='both';
-      try{localStorage.setItem(LMS_NS+sess.u+'_'+sess.p,JSON.stringify(existing));}catch(e){}
+    if(_LADM_AR.indexOf((sess.u||'').toLowerCase())>=0 && sess.p==='20171125'){
+      var _arChanged=false;
+      if(existing.tier!=='both'){existing.tier='both';_arChanged=true;}
+      if(!existing.name){existing.name='Riba T Tseke';_arChanged=true;}
+      if(!existing.displayName){existing.displayName='Riba T Tseke';_arChanged=true;}
+      if(_arChanged){try{localStorage.setItem(LMS_NS+sess.u+'_'+sess.p,JSON.stringify(existing));}catch(e){}}
     }
     if(existing.tier==='pending'||!existing.tier){
       /* Pending: restore session and show free-access hub */
