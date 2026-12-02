@@ -6700,6 +6700,11 @@ function lmsSetCompanion(type){
   }
 
   _lmsCompanionType = requestedType;
+  // Update URL to reflect active companion — /study/ecsa or /study/ir
+  try{
+    var _cPath='/study/'+requestedType;
+    if(location.pathname!==_cPath&&history.pushState) history.pushState({tab:'study',companion:requestedType},'',_cPath);
+  }catch(e){}
   // Update toggle button active state (CSS-driven via .tog-active class)
   var irBtn = document.getElementById('lms-tog-ir');
   var ecBtn = document.getElementById('lms-tog-ecsa');
@@ -7395,6 +7400,12 @@ function lmsShowView(id){
   document.querySelectorAll('.lms-view').forEach(function(v){v.classList.remove('active');});
   var el=document.getElementById(id);
   if(el) el.classList.add('active');
+  // Update URL to reflect LMS view — only for significant navigable states
+  try{
+    var _vMap={'lms-dash':'/study','lms-unisa':'/study/unisa','lms-settings':'/study/settings','lms-login':'/study','lms-free':'/study'};
+    var _vPath=_vMap[id];
+    if(_vPath&&location.pathname!==_vPath&&history.pushState) history.pushState({tab:'study',view:id},'',_vPath);
+  }catch(e){}
   // Scroll the LMS section into view (not window top — that hides it below the fold)
   var lmsWrap=document.querySelector('.lms-wrap')||document.querySelector('.lms-container')||el;
   if(lmsWrap) lmsWrap.scrollIntoView({behavior:'smooth',block:'start'});
@@ -8936,6 +8947,14 @@ function lmsShowDash(){lmsDashGoHome();lmsDashUpdateCards();
   } else {
     _lmsCompanionType = 'ir';
   }
+  /* Override companion from URL sub-path: /study/ecsa or /study/ir */
+  try{
+    var _urlSub=window._lmsRestoreSubpath||location.pathname.replace(/^\//,'').split('/')[1]||'';
+    if(_urlSub==='ecsa'&&(hasECSAKey||hasIRKey)) _lmsCompanionType='ecsa';
+    else if(_urlSub==='ir') _lmsCompanionType='ir';
+    else if(_urlSub==='unisa'&&typeof lmsUnisaRender==='function'){setTimeout(function(){lmsShowView('lms-unisa');if(typeof lmsUnisaRender==='function')lmsUnisaRender();},100);}
+    window._lmsRestoreSubpath=null;
+  }catch(e){}
   setTimeout(function(){ lmsSetCompanion(_lmsCompanionType); }, 50);
   // Build volume progress overview and render volume blocks
   try{ _buildTrackDash(prog); }catch(e){}
