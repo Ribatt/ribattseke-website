@@ -683,7 +683,7 @@
               <div class="dash-profile-name" id="lms-dash-name">Welcome back</div>
               <p class="dash-profile-prog" id="lms-dash-sub">Installation Electrician (Wireman&#8217;s Licence)</p>
               <div class="dash-profile-badges">
-                <span class="dash-pbadge">SANS 10142-1:2026 Ed 3.3</span>
+                <span class="dash-pbadge" id="dash-std-badge">SANS 10142-1:2026 Ed 3.3</span>
               </div>
             </div>
           </div>
@@ -6708,6 +6708,17 @@ function lmsSetCompanion(type){
       irBtn.classList.remove('tog-active'); ecBtn.classList.add('tog-active');
     } else {
       irBtn.classList.add('tog-active'); ecBtn.classList.remove('tog-active');
+    }
+  }
+  // Update the standard badge — IR shows SANS 10142-1; ECSA has its own framework, not SANS 10142-1
+  var _stdBadge = document.getElementById('dash-std-badge');
+  if(_stdBadge){
+    if(_lmsCompanionType === 'ecsa'){
+      _stdBadge.textContent = 'ECSA Outcomes 1–11';
+      _stdBadge.style.display = '';
+    } else {
+      _stdBadge.textContent = 'SANS 10142-1:2026 Ed 3.3';
+      _stdBadge.style.display = '';
     }
   }
   // Show content for selected companion
