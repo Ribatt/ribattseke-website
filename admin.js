@@ -923,6 +923,41 @@ function cocCheckerOpen(id){
   if(id && typeof cocEdit==='function') setTimeout(function(){ cocEdit(id); }, 100);
 }
 
+/* ---- biz_ data guardian: backs up to sessionStorage so a forced reload cannot wipe records ---- */
+(function _bizGuard(){
+  try{
+    var GUARD_KEY='_biz_backup_v1';
+    // Restore: if localStorage has fewer biz_ keys than backup, restore from backup
+    var backup=JSON.parse(sessionStorage.getItem(GUARD_KEY)||'{}');
+    var backupKeys=Object.keys(backup);
+    if(backupKeys.length>0){
+      var lsCount=0;
+      try{for(var i=0;i<localStorage.length;i++){if((localStorage.key(i)||'').indexOf(BIZ_NS)===0)lsCount++;}}catch(e){}
+      if(lsCount<backupKeys.length){
+        // Reload wiped localStorage — restore from session backup
+        backupKeys.forEach(function(k){
+          try{if(!localStorage.getItem(k))localStorage.setItem(k,backup[k]);}catch(e){}
+        });
+      }
+    }
+    // Snapshot: copy all current biz_ keys into sessionStorage
+    function _bizSnapshot(){
+      try{
+        var snap={};
+        for(var i=0;i<localStorage.length;i++){
+          var k=localStorage.key(i);
+          if(k&&k.indexOf(BIZ_NS)===0) snap[k]=localStorage.getItem(k);
+        }
+        sessionStorage.setItem(GUARD_KEY,JSON.stringify(snap));
+      }catch(e){}
+    }
+    // Snapshot now and after any write
+    _bizSnapshot();
+    var _origSet=localStorage.setItem.bind(localStorage);
+    localStorage.setItem=function(k,v){_origSet(k,v);if(k&&k.indexOf(BIZ_NS)===0)_bizSnapshot();};
+  }catch(e){}
+})();
+
 /* ---- Storage helpers ---- */
 function bizGet(key){ try{ return JSON.parse(localStorage.getItem(BIZ_NS+key)||'null'); }catch(e){ return null; } }
 function bizSet(key,val){ try{ localStorage.setItem(BIZ_NS+key,JSON.stringify(val)); }catch(e){} }
