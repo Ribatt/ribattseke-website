@@ -1197,6 +1197,18 @@ var QT_TEMPLATES = {
     {desc:'Additional hours',qty:0,unit:'Hours',rate:450},
     {desc:'Materials',qty:1,unit:'Allow',rate:0},
     {desc:'Travel (Gauteng)',qty:1,unit:'Allow',rate:350}
+  ]},
+  solar: {name:'Solar PV Installation', items:[
+    {desc:'Solar PV panels (supply & install)',qty:0,unit:'Wp',rate:8.50},
+    {desc:'Grid-tied inverter (supply & install)',qty:1,unit:'Each',rate:0},
+    {desc:'Battery storage system (supply & install)',qty:0,unit:'kWh',rate:0},
+    {desc:'DC cabling, MC4 connectors and conduit',qty:1,unit:'Allow',rate:0},
+    {desc:'AC cabling, DB connections and protection devices',qty:1,unit:'Allow',rate:0},
+    {desc:'DC surge protection device (SPD)',qty:1,unit:'Each',rate:0},
+    {desc:'Earthing and bonding (solar array)',qty:1,unit:'Allow',rate:0},
+    {desc:'Commissioning, testing and system handover',qty:1,unit:'Allow',rate:0},
+    {desc:'Supplementary CoC (solar addition to existing installation)',qty:1,unit:'Each',rate:2500},
+    {desc:'Travel (AA Rate)',qty:1,unit:'Allow',rate:0}
   ]}
 };
 
@@ -1242,6 +1254,17 @@ var BIZ_RATE_DEFAULTS = {
     fee:        2500,
     teamDayRate:6206.95,
     teamNote:   'Team of 4 (Head Elec + 3 Assistants) × 8h day — includes NBCEI wages + overhead'
+  },
+  solar: {
+    panelRatePerWp:  8.50,
+    inverterMargin:  1.25,
+    batteryRatePerKwh: 2800,
+    bosAllow:        15000,
+    commissioningAllow: 5000,
+    panelNote:   'R/Wp supply + install — covers panels, racking, roof hardware',
+    inverterNote:'Cost price × margin for supply, delivery and install',
+    batteryNote: 'R/kWh for lithium battery bank supply, install and BMS commissioning',
+    bosNote:     'Balance of System: DC fusing, MC4 connectors, conduit, AC cabling and DB work'
   }
 };
 function bizGetRates(){
@@ -1255,6 +1278,7 @@ function bizGetRates(){
       });
       if(!s.nbcei) s.nbcei=JSON.parse(JSON.stringify(BIZ_RATE_DEFAULTS.nbcei));
       if(!s.coc)   s.coc  =JSON.parse(JSON.stringify(BIZ_RATE_DEFAULTS.coc));
+      if(!s.solar) s.solar=JSON.parse(JSON.stringify(BIZ_RATE_DEFAULTS.solar));
       // Merge in any new default books not in saved data
       if(!s.books) s.books=[];
       var saved_bids=s.books.map(function(b){return b.id;});
@@ -1289,6 +1313,7 @@ function qtQaPanelHtml(){
     +'<option value="nbcei">NBCEI Labour (wage rate)</option>'
     +'<option value="coc">COC Fee</option>'
     +'<option value="consumable">Consumable / Material</option>'
+    +'<option value="solar">Solar PV Component</option>'
     +'</select></div>'
     +'<div id="qt-qa-fields" style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;"></div>'
     +'</div>'
@@ -1349,6 +1374,30 @@ function qtQaCatChg(){
       +'<div>'+lbl('Qty')+'<input id="qt-qa-consqty" class="biz-input" type="number" value="1" min="0" step="any" style="width:70px;"></div>'
       +'<div>'+lbl('Unit')+'<input id="qt-qa-consunit" class="biz-input" value="m" style="width:60px;"></div>'
       +'<div>'+lbl('Rate (R)')+'<input id="qt-qa-consrate" class="biz-input" type="number" value="0" min="0" style="width:80px;" oninput="qtQaPreview()"></div>';
+  } else if(cat==='solar'){
+    var sv2=R.solar||BIZ_RATE_DEFAULTS.solar;
+    var solarItemOpts='<option value="panels">PV Panels (Wp × R/Wp)</option>'
+      +'<option value="inverter">Inverter (supply & install)</option>'
+      +'<option value="battery">Battery Bank (kWh × R/kWh)</option>'
+      +'<option value="bos">DC BoS (cabling, MC4, fusing, conduit)</option>'
+      +'<option value="ac">AC Works (cabling, DB, isolator)</option>'
+      +'<option value="spd">DC Surge Protection Device (SPD)</option>'
+      +'<option value="commissioning">Commissioning & Handover</option>'
+      +'<option value="earthing">Earthing & Bonding (array)</option>';
+    html='<div>'+lbl('Item')+'<select id="qt-qa-solaritem" class="biz-input" style="font-size:12px;" onchange="qtQaPreview()">'+solarItemOpts+'</select></div>'
+      +'<div>'+lbl('Qty / kWp / kWh')+'<input id="qt-qa-solarqty" class="biz-input" type="number" value="0" min="0" step="any" style="width:80px;" oninput="qtQaPreview()"></div>'
+      +'<div>'+lbl('Rate (R) — auto from Rate Card')+'<input id="qt-qa-solarrate" class="biz-input" type="number" value="'+sv2.panelRatePerWp+'" min="0" step="any" style="width:90px;" oninput="qtQaPreview()"></div>';
+  }
+  // Update solar rate field when item type changes
+  if(cat==='solar'){
+    var sv3=R.solar||BIZ_RATE_DEFAULTS.solar;
+    setTimeout(function(){
+      var sel=document.getElementById('qt-qa-solaritem');
+      var rf=document.getElementById('qt-qa-solarrate');
+      if(!sel||!rf) return;
+      var rateMap={panels:sv3.panelRatePerWp,inverter:0,battery:sv3.batteryRatePerKwh,bos:sv3.bosAllow,ac:0,spd:0,commissioning:sv3.commissioningAllow,earthing:0};
+      sel.onchange=function(){var v2=rateMap[sel.value]||0;rf.value=v2;qtQaPreview();};
+    },50);
   }
   f.innerHTML=html;
   qtQaPreview();
@@ -1410,6 +1459,12 @@ function qtQaPreview(){
       var cq=parseFloat((document.getElementById('qt-qa-consqty')||{}).value)||1;
       var cr=parseFloat((document.getElementById('qt-qa-consrate')||{}).value)||0;
       txt='Total: R'+fmtMoney(cq*cr);
+    } else if(cat==='solar'){
+      var sitm=(document.getElementById('qt-qa-solaritem')||{}).value||'panels';
+      var sqty=parseFloat((document.getElementById('qt-qa-solarqty')||{}).value)||0;
+      var srate=parseFloat((document.getElementById('qt-qa-solarrate')||{}).value)||0;
+      var sunitMap={panels:'Wp',inverter:'Each',battery:'kWh',bos:'Allow',ac:'Allow',spd:'Each',commissioning:'Allow',earthing:'Allow'};
+      txt=sitm+': '+sqty+' '+sunitMap[sitm]+' × R'+srate+' = R'+fmtMoney(sqty*srate);
     }
   }catch(e){}
   prev.textContent=txt;
@@ -1484,6 +1539,15 @@ function qtQaAdd(){
       var cu=(document.getElementById('qt-qa-consunit')||{}).value||'Each';
       var cr=parseFloat((document.getElementById('qt-qa-consrate')||{}).value)||0;
       item={desc:cd,qty:cq,unit:cu,rate:cr,basis:'Voltex / Liteglo / Key Electrical pricing'};
+    } else if(cat==='solar'){
+      var sv4=R.solar||BIZ_RATE_DEFAULTS.solar;
+      var sitm2=(document.getElementById('qt-qa-solaritem')||{}).value||'panels';
+      var sqty2=parseFloat((document.getElementById('qt-qa-solarqty')||{}).value)||0;
+      var srate2=parseFloat((document.getElementById('qt-qa-solarrate')||{}).value)||0;
+      var sDescMap={panels:'Solar PV Panels (supply & install)',inverter:'Grid-Tied Inverter (supply & install)',battery:'Battery Storage System (supply, install & commissioning)',bos:'DC Balance of System (cabling, MC4, fusing, conduit)',ac:'AC Cabling, DB Connections & Protection',spd:'DC Surge Protection Device (SPD)',commissioning:'Commissioning, Testing & System Handover',earthing:'Earthing & Bonding — PV Array'};
+      var sUnitMap={panels:'Wp',inverter:'Each',battery:'kWh',bos:'Allow',ac:'Allow',spd:'Each',commissioning:'Allow',earthing:'Allow'};
+      var sBasisMap={panels:sv4.panelNote,inverter:sv4.inverterNote,battery:sv4.batteryNote,bos:sv4.bosNote,ac:'AC DB connections, isolator, cabling and protection per SANS 10142-1',spd:'DC SPD per SANS 10142-1 §8.5 surge protection requirements',commissioning:'PAT testing, string Voc/Isc measurements, SLD documentation, handover certificate',earthing:'Array earth bonding per SANS 10142-1 §8.3 and SANS 10292'};
+      item={desc:sDescMap[sitm2]||sitm2,qty:sqty2,unit:sUnitMap[sitm2]||'Each',rate:srate2,basis:sBasisMap[sitm2]||'Solar PV installation — Riba T Tseke'};
     }
   }catch(e){}
   if(item){ qtAddRow(item); }
@@ -1538,6 +1602,15 @@ function ratesRender(){
     +'<th style="text-align:left;font-size:11px;color:var(--fg3);padding:3px 8px;">Order Link</th>'
     +'</tr></thead><tbody>'+bookRows+'</tbody></table>'
     +'<div style="margin-top:12px;font-size:11px;color:var(--fg3);">Changes auto-save instantly. These rates power the ⚡ Quick Add panel when building quotes.</div>'
+    +'<div style="font-size:12px;font-weight:700;margin:14px 0 8px;color:var(--amb);">Solar PV Rates</div>'
+    +'<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start;font-size:12px;">'
+    +'<div>Panel R/Wp: <input type="number" id="rates-solar-wp" value="'+R.solar.panelRatePerWp+'" step="0.10" min="0" style="width:80px;border:1px solid var(--border);border-radius:4px;padding:3px 6px;font-size:12px;background:var(--bg);color:var(--fg);" onchange="ratesSave()"></div>'
+    +'<div>Battery R/kWh: <input type="number" id="rates-solar-batt" value="'+R.solar.batteryRatePerKwh+'" step="50" min="0" style="width:90px;border:1px solid var(--border);border-radius:4px;padding:3px 6px;font-size:12px;background:var(--bg);color:var(--fg);" onchange="ratesSave()"></div>'
+    +'<div>BoS Allow (R): <input type="number" id="rates-solar-bos" value="'+R.solar.bosAllow+'" step="500" min="0" style="width:90px;border:1px solid var(--border);border-radius:4px;padding:3px 6px;font-size:12px;background:var(--bg);color:var(--fg);" onchange="ratesSave()"></div>'
+    +'<div>Commissioning (R): <input type="number" id="rates-solar-com" value="'+R.solar.commissioningAllow+'" step="500" min="0" style="width:90px;border:1px solid var(--border);border-radius:4px;padding:3px 6px;font-size:12px;background:var(--bg);color:var(--fg);" onchange="ratesSave()"></div>'
+    +'<div>Inverter margin ×: <input type="number" id="rates-solar-invmrg" value="'+R.solar.inverterMargin+'" step="0.05" min="1" style="width:70px;border:1px solid var(--border);border-radius:4px;padding:3px 6px;font-size:12px;background:var(--bg);color:var(--fg);" onchange="ratesSave()"></div>'
+    +'</div>'
+    +'<div style="font-size:11px;color:var(--fg3);margin-top:4px;">Panel rate covers supply, delivery, racking hardware and installation labour per Wp. BoS covers DC fusing, MC4, conduit and AC DB work as a lump allow.</div>'
     +'</div>'
     +'</div>'
     +'<div style="margin-top:18px;border-top:1px solid var(--border);padding-top:14px;display:flex;gap:18px;flex-wrap:wrap;">'
@@ -1594,6 +1667,12 @@ function ratesSave(){
   R.nbcei.assistant.wage=v('rates-nbcei-asst',74.95);
   R.coc.fee=v('rates-coc-fee',2500);
   R.coc.teamDayRate=v('rates-coc-tdr',6206.95);
+  if(!R.solar) R.solar=JSON.parse(JSON.stringify(BIZ_RATE_DEFAULTS.solar));
+  R.solar.panelRatePerWp=v('rates-solar-wp',8.50);
+  R.solar.batteryRatePerKwh=v('rates-solar-batt',2800);
+  R.solar.bosAllow=v('rates-solar-bos',15000);
+  R.solar.commissioningAllow=v('rates-solar-com',5000);
+  R.solar.inverterMargin=v('rates-solar-invmrg',1.25);
   bizSaveRates(R);
 }
 
@@ -1618,6 +1697,7 @@ function qtRender(){
       +'<button class="biz-btn biz-btn-primary" onclick="qtPrint(\''+q.id+'\')">Print / PDF</button>'
       +'<button class="biz-btn biz-btn-secondary" onclick="loiFromQt(\''+q.id+'\')">Create LOI</button>'
       +'<button class="biz-btn biz-btn-secondary" onclick="invFromQt(\''+q.id+'\')">Create Invoice</button>'
+      +'<button class="biz-btn biz-btn-secondary" onclick="handoverPrint(\''+q.id+'\')" title="Print Solar PV Handover Pack with SLD">Handover Pack</button>'
       +'<button class="biz-btn biz-btn-danger" onclick="bizDelConfirm(\'qt_'+q.id+'\',qtRender)">Del</button>'
       +'</div></div>';
   }).join('');
@@ -1715,9 +1795,28 @@ function qtLoadTmpl(){
   if(!k) return;
   var tmpl=QT_TEMPLATES[k];
   if(!tmpl) return;
+  var R=bizGetRates();
+  var aaRate=Math.round(R.travel.aaRatePerKm*R.travel.margin*100)/100;
+  var sv=R.solar||BIZ_RATE_DEFAULTS.solar;
   document.getElementById('qt-f-service').value=tmpl.name;
   document.getElementById('qt-li-body').innerHTML='';
-  tmpl.items.forEach(function(it){ qtAddRow(it); });
+  tmpl.items.forEach(function(it){
+    var row=JSON.parse(JSON.stringify(it));
+    // Pull live AA rate into travel placeholder lines
+    if((row.desc||'').toLowerCase().indexOf('travel')>-1&&row.rate===0){
+      row.rate=aaRate;
+      row.basis='AA rate R'+R.travel.aaRatePerKm+'/km × '+R.travel.margin+' margin = R'+aaRate+'/km';
+    }
+    // Pull live solar rates into solar template placeholder lines
+    if(k==='solar'){
+      if(row.desc.indexOf('Solar PV panels')>-1&&row.rate===0){ row.rate=sv.panelRatePerWp; row.basis=sv.panelNote; }
+      if(row.desc.indexOf('inverter')>-1&&row.rate===0){ row.basis=sv.inverterNote; }
+      if(row.desc.indexOf('Battery storage')>-1&&row.rate===0){ row.rate=sv.batteryRatePerKwh; row.basis=sv.batteryNote; }
+      if(row.desc.indexOf('DC cabling')>-1&&row.rate===0){ row.rate=sv.bosAllow; row.basis=sv.bosNote; }
+      if(row.desc.indexOf('Commissioning')>-1&&row.rate===0){ row.rate=sv.commissioningAllow; row.basis='Commissioning, PAT testing, SLD and system handover documentation'; }
+    }
+    qtAddRow(row);
+  });
   qtCalc();
 }
 
@@ -1861,6 +1960,197 @@ function qtPrint(id){
     +'<div style="margin-top:16px;font-size:10.5px;color:#999;text-align:center;">This quotation is valid for 30 days unless otherwise stated. E&amp;OE.</div>'
     +'</div>';
   doPrintDoc(html,'Quotation '+q.quoteNo);
+}
+
+/* ===========================================
+   HANDOVER PACK + SLD
+   =========================================== */
+function handoverPrint(qtId){
+  var q=qtId?bizGet('qt_'+qtId):{};
+  var client=(q&&q.clientId)?bizGet('cl_'+q.clientId)||{}:{};
+  var today2=bizDateStr(Date.now());
+  var projNo='HP-'+(q&&q.quoteNo?q.quoteNo.replace('QT-',''):padN(Math.floor(Math.random()*9000)+1000,4));
+  // Build SLD as inline SVG
+  var sld=''
+    +'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="720" height="323" style="display:block;margin:0 auto;font-family:Arial,sans-serif;">'
+    // PV Array
+    +'<rect x="10" y="120" width="110" height="100" rx="6" fill="#e8f4ed" stroke="#1E8540" stroke-width="1.5"/>'
+    +'<text x="65" y="145" text-anchor="middle" font-size="10" font-weight="bold" fill="#1E8540">PV ARRAY</text>'
+    +'<text x="65" y="160" text-anchor="middle" font-size="9" fill="#444">Panels (Wp)</text>'
+    +'<text x="65" y="175" text-anchor="middle" font-size="9" fill="#444">MC4 Connectors</text>'
+    +'<text x="65" y="190" text-anchor="middle" font-size="9" fill="#444">Mounting Rails</text>'
+    +'<text x="65" y="207" text-anchor="middle" font-size="9" fill="#666">PV Array +/−</text>'
+    // DC line from array
+    +'<line x1="120" y1="170" x2="180" y2="170" stroke="#1E8540" stroke-width="2"/>'
+    +'<text x="150" y="163" text-anchor="middle" font-size="8" fill="#888">DC</text>'
+    // DC Isolator + SPD
+    +'<rect x="180" y="140" width="90" height="60" rx="5" fill="#fff" stroke="#555" stroke-width="1.5"/>'
+    +'<text x="225" y="161" text-anchor="middle" font-size="9" font-weight="bold" fill="#333">DC ISOLATOR</text>'
+    +'<text x="225" y="174" text-anchor="middle" font-size="8" fill="#666">In-line fused</text>'
+    +'<text x="225" y="187" text-anchor="middle" font-size="8" fill="#666">disconnect</text>'
+    // SPD branch below isolator
+    +'<line x1="225" y1="200" x2="225" y2="230" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="4,3"/>'
+    +'<rect x="195" y="230" width="60" height="30" rx="4" fill="#fdf0ef" stroke="#c0392b" stroke-width="1.5"/>'
+    +'<text x="225" y="248" text-anchor="middle" font-size="9" font-weight="bold" fill="#c0392b">SPD (DC)</text>'
+    +'<line x1="225" y1="260" x2="225" y2="275" stroke="#c0392b" stroke-width="1.5"/>'
+    +'<text x="225" y="286" text-anchor="middle" font-size="8" fill="#888">Earth ⏚</text>'
+    // DC line to inverter
+    +'<line x1="270" y1="170" x2="330" y2="170" stroke="#1E8540" stroke-width="2"/>'
+    +'<text x="300" y="163" text-anchor="middle" font-size="8" fill="#888">DC In</text>'
+    // Inverter
+    +'<rect x="330" y="120" width="110" height="100" rx="6" fill="#f0f4ff" stroke="#2a5ba8" stroke-width="1.5"/>'
+    +'<text x="385" y="145" text-anchor="middle" font-size="10" font-weight="bold" fill="#2a5ba8">INVERTER</text>'
+    +'<text x="385" y="160" text-anchor="middle" font-size="9" fill="#444">Grid-Tied</text>'
+    +'<text x="385" y="174" text-anchor="middle" font-size="9" fill="#444">DC→AC</text>'
+    +'<text x="385" y="190" text-anchor="middle" font-size="9" fill="#444">MPPT Tracking</text>'
+    +'<text x="385" y="207" text-anchor="middle" font-size="8" fill="#666">Anti-islanding</text>'
+    // Battery branch (below inverter)
+    +'<line x1="385" y1="220" x2="385" y2="255" stroke="#8b4513" stroke-width="1.5" stroke-dasharray="5,3"/>'
+    +'<rect x="350" y="255" width="70" height="35" rx="4" fill="#fdf5e8" stroke="#8b4513" stroke-width="1.5"/>'
+    +'<text x="385" y="272" text-anchor="middle" font-size="9" font-weight="bold" fill="#8b4513">BATTERY</text>'
+    +'<text x="385" y="284" text-anchor="middle" font-size="8" fill="#8b4513">(if installed)</text>'
+    // AC line to AC isolator
+    +'<line x1="440" y1="170" x2="500" y2="170" stroke="#2a5ba8" stroke-width="2"/>'
+    +'<text x="470" y="163" text-anchor="middle" font-size="8" fill="#888">AC Out</text>'
+    // AC Isolator
+    +'<rect x="500" y="145" width="80" height="50" rx="5" fill="#fff" stroke="#555" stroke-width="1.5"/>'
+    +'<text x="540" y="167" text-anchor="middle" font-size="9" font-weight="bold" fill="#333">AC ISOLATOR</text>'
+    +'<text x="540" y="181" text-anchor="middle" font-size="8" fill="#666">Output switch</text>'
+    // AC line to main DB
+    +'<line x1="580" y1="170" x2="635" y2="170" stroke="#2a5ba8" stroke-width="2"/>'
+    +'<text x="607" y="163" text-anchor="middle" font-size="8" fill="#888">230V AC</text>'
+    // Main DB
+    +'<rect x="635" y="130" width="100" height="80" rx="6" fill="#fff" stroke="#333" stroke-width="2"/>'
+    +'<text x="685" y="155" text-anchor="middle" font-size="10" font-weight="bold" fill="#333">MAIN DB</text>'
+    +'<text x="685" y="169" text-anchor="middle" font-size="9" fill="#444">Distribution</text>'
+    +'<text x="685" y="182" text-anchor="middle" font-size="9" fill="#444">Board</text>'
+    +'<text x="685" y="197" text-anchor="middle" font-size="8" fill="#666">Existing / New</text>'
+    // Grid line from DB (downward)
+    +'<line x1="685" y1="210" x2="685" y2="250" stroke="#333" stroke-width="2"/>'
+    +'<rect x="650" y="250" width="70" height="35" rx="4" fill="#f9f9f9" stroke="#333" stroke-width="1.5"/>'
+    +'<text x="685" y="268" text-anchor="middle" font-size="9" font-weight="bold" fill="#333">GRID / UTILITY</text>'
+    +'<text x="685" y="280" text-anchor="middle" font-size="8" fill="#888">Eskom / Council</text>'
+    // Earth line from main DB
+    +'<line x1="685" y1="130" x2="685" y2="100" stroke="#888" stroke-width="1.5"/>'
+    +'<text x="685" y="96" text-anchor="middle" font-size="9" fill="#666">⏚ Earth</text>'
+    // Legend
+    +'<rect x="10" y="10" width="400" height="40" rx="4" fill="#f7f4ef" stroke="#ccc" stroke-width="1"/>'
+    +'<text x="20" y="27" font-size="11" font-weight="bold" fill="#333">SINGLE LINE DIAGRAM (SLD) — Solar PV Installation</text>'
+    +'<text x="20" y="42" font-size="9" fill="#666">Not to scale · For illustration purposes · Refer to as-built drawings for exact specification</text>'
+    +'<rect x="420" y="10" width="330" height="40" rx="4" fill="#f0f4ff" stroke="#ccc" stroke-width="1"/>'
+    +'<text x="430" y="27" font-size="9" fill="#333">Client: '+esc(client.name||q.clientName||'[Client Name]')+'</text>'
+    +'<text x="430" y="40" font-size="9" fill="#333">Site: '+esc(q.siteAddress||client.address||'[Site Address]')+'</text>'
+    +'</svg>';
+
+  var html='<div style="max-width:800px;margin:0 auto;padding:24px 28px;font-family:Arial,sans-serif;font-size:12px;color:#333;">'
+    // Header
+    +'<div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #1E8540;padding-bottom:12px;margin-bottom:20px;">'
+    +'<div>'
+    +'<div style="font-size:20px;font-weight:800;color:#1E8540;letter-spacing:.03em;">RIBA T TSEKE</div>'
+    +'<div style="font-size:11px;color:#555;margin-top:2px;">Installation Electrician (OHS Act EIR) · NAMB-Registered Assessor</div>'
+    +'<div style="font-size:11px;color:#555;">ribattseke@gmail.com · ribattseke.co.za</div>'
+    +'</div>'
+    +'<div style="text-align:right;">'
+    +'<div style="font-size:16px;font-weight:800;color:#1E8540;">PROJECT HANDOVER PACK</div>'
+    +'<div style="font-size:12px;font-weight:700;margin-top:2px;">'+projNo+'</div>'
+    +'<div style="font-size:11px;color:#666;">Date: '+today2+'</div>'
+    +(q.quoteNo?'<div style="font-size:11px;color:#666;">Quote Ref: '+esc(q.quoteNo)+'</div>':'')
+    +'</div></div>'
+    // Client and site boxes
+    +'<div style="display:flex;gap:20px;margin-bottom:20px;flex-wrap:wrap;">'
+    +'<div style="flex:1;min-width:200px;background:#f7f4ef;border-radius:8px;padding:12px 14px;">'
+    +'<div style="font-size:9px;font-weight:700;letter-spacing:.08em;color:#888;margin-bottom:5px;">CLIENT</div>'
+    +'<div style="font-size:13px;font-weight:700;">'+esc(client.name||q.clientName||'[Client Name]')+'</div>'
+    +(client.company?'<div style="font-size:11px;color:#555;">'+esc(client.company)+'</div>':'')
+    +(client.phone?'<div style="font-size:11px;color:#555;">'+esc(client.phone)+'</div>':'')
+    +(client.email?'<div style="font-size:11px;color:#555;">'+esc(client.email)+'</div>':'')
+    +'</div>'
+    +'<div style="flex:1;min-width:200px;background:#f7f4ef;border-radius:8px;padding:12px 14px;">'
+    +'<div style="font-size:9px;font-weight:700;letter-spacing:.08em;color:#888;margin-bottom:5px;">INSTALLATION SITE</div>'
+    +'<div style="font-size:12px;white-space:pre-line;">'+esc(q.siteAddress||client.address||'[Site Address]')+'</div>'
+    +'</div>'
+    +'<div style="flex:1;min-width:200px;background:#e8f4ed;border-radius:8px;padding:12px 14px;">'
+    +'<div style="font-size:9px;font-weight:700;letter-spacing:.08em;color:#888;margin-bottom:5px;">PROJECT SCOPE</div>'
+    +'<div style="font-size:12px;font-weight:600;">'+esc(q.serviceType||'Solar PV Installation')+'</div>'
+    +'<div style="font-size:11px;color:#555;margin-top:4px;">Completion Date: ___________________</div>'
+    +'<div style="font-size:11px;color:#555;margin-top:3px;">Works Order / PO: ___________________</div>'
+    +'</div></div>'
+    // SLD section
+    +'<div style="border:1px solid #ddd;border-radius:8px;padding:14px;margin-bottom:20px;">'
+    +'<div style="font-size:11px;font-weight:700;color:#1E8540;margin-bottom:10px;text-transform:uppercase;letter-spacing:.06em;">Section 1 — Single Line Diagram (SLD)</div>'
+    +sld
+    +'</div>'
+    // System specs table
+    +'<div style="border:1px solid #ddd;border-radius:8px;padding:14px;margin-bottom:20px;">'
+    +'<div style="font-size:11px;font-weight:700;color:#1E8540;margin-bottom:10px;text-transform:uppercase;letter-spacing:.06em;">Section 2 — System Specification</div>'
+    +'<table style="width:100%;border-collapse:collapse;font-size:11.5px;">'
+    +'<tbody>'
+    +['PV Array Capacity (kWp)','No. of Panels','Panel Manufacturer & Model','Panel Rated Power (Wp each)','Inverter Make & Model','Inverter Rated Output (kW)','Battery Capacity (kWh)','Battery Make & Model','Grid Connection Type','Utility / Municipality','Installation Date'].map(function(label){
+      return '<tr style="border-bottom:1px solid #eee;">'
+        +'<td style="padding:6px 8px;width:50%;font-weight:600;color:#444;">'+label+'</td>'
+        +'<td style="padding:6px 8px;border-left:2px solid #1E8540;min-width:200px;color:#333;">___________________________</td>'
+        +'</tr>';
+    }).join('')
+    +'</tbody></table></div>'
+    // Commissioning checklist
+    +'<div style="border:1px solid #ddd;border-radius:8px;padding:14px;margin-bottom:20px;">'
+    +'<div style="font-size:11px;font-weight:700;color:#1E8540;margin-bottom:10px;text-transform:uppercase;letter-spacing:.06em;">Section 3 — Commissioning Checklist</div>'
+    +'<table style="width:100%;border-collapse:collapse;font-size:11px;">'
+    +'<thead><tr style="background:#f0f7f3;"><th style="padding:5px 8px;text-align:left;border-bottom:1px solid #ccc;">Check Item</th><th style="padding:5px 8px;text-align:center;border-bottom:1px solid #ccc;width:70px;">Pass / Fail</th><th style="padding:5px 8px;text-align:center;border-bottom:1px solid #ccc;width:90px;">Value / Notes</th></tr></thead>'
+    +'<tbody>'
+    +['Visual inspection of PV array and racking','MC4 connector polarity and torque check','DC open-circuit voltage (Voc) measurement per string','DC short-circuit current (Isc) measurement per string','DC insulation resistance test (MΩ) — panels to earth','Inverter DC input within operating range','Inverter AC output voltage (230 V ±10%)','Inverter AC output frequency (50 Hz ±1 Hz)','Earth continuity — array frames to main earth','SPD (DC side) condition and connection check','Battery state-of-charge at handover (if installed)','Grid synchronisation confirmed — no anti-islanding fault','Generation meter / production monitoring operational','No visible cable damage, chafe points or exposed conductors','Roof / mounting structure integrity after installation'].map(function(item){
+      return '<tr style="border-bottom:1px solid #f0f0f0;">'
+        +'<td style="padding:5px 8px;color:#333;">'+item+'</td>'
+        +'<td style="padding:5px 8px;text-align:center;">☐ P &nbsp; ☐ F</td>'
+        +'<td style="padding:5px 8px;text-align:center;">____________</td>'
+        +'</tr>';
+    }).join('')
+    +'</tbody></table></div>'
+    // Test results
+    +'<div style="border:1px solid #ddd;border-radius:8px;padding:14px;margin-bottom:20px;">'
+    +'<div style="font-size:11px;font-weight:700;color:#1E8540;margin-bottom:10px;text-transform:uppercase;letter-spacing:.06em;">Section 4 — String Test Results</div>'
+    +'<table style="width:100%;border-collapse:collapse;font-size:11px;">'
+    +'<thead><tr style="background:#f0f7f3;"><th style="padding:5px 8px;text-align:left;border-bottom:1px solid #ccc;">String</th><th style="padding:5px 8px;text-align:center;border-bottom:1px solid #ccc;">Panels</th><th style="padding:5px 8px;text-align:center;border-bottom:1px solid #ccc;">Voc (V)</th><th style="padding:5px 8px;text-align:center;border-bottom:1px solid #ccc;">Isc (A)</th><th style="padding:5px 8px;text-align:center;border-bottom:1px solid #ccc;">IR (MΩ)</th><th style="padding:5px 8px;text-align:center;border-bottom:1px solid #ccc;">Result</th></tr></thead>'
+    +'<tbody>'
+    +[1,2,3].map(function(n){
+      return '<tr style="border-bottom:1px solid #f0f0f0;">'
+        +'<td style="padding:5px 8px;">String '+n+'</td>'
+        +'<td style="padding:5px 8px;text-align:center;">_______</td>'
+        +'<td style="padding:5px 8px;text-align:center;">_______</td>'
+        +'<td style="padding:5px 8px;text-align:center;">_______</td>'
+        +'<td style="padding:5px 8px;text-align:center;">_______</td>'
+        +'<td style="padding:5px 8px;text-align:center;">☐ Pass ☐ Fail</td>'
+        +'</tr>';
+    }).join('')
+    +'</tbody></table>'
+    +'<div style="font-size:10px;color:#888;margin-top:6px;">Test instrument: _________________________ Calibration date: ____________ Tester: Riba T Tseke</div>'
+    +'</div>'
+    // CoC reference and declaration
+    +'<div style="border:1px solid #ddd;border-radius:8px;padding:14px;margin-bottom:20px;">'
+    +'<div style="font-size:11px;font-weight:700;color:#1E8540;margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em;">Section 5 — Compliance and CoC Reference</div>'
+    +'<div style="font-size:11px;line-height:1.7;">'
+    +'<b>Applicable standards:</b> SANS 10142-1 (Ed 3.3 — 2026), SANS 10292, OHS Act (Act 85 of 1993) Electrical Installation Regulations<br>'
+    +'<b>Supplementary CoC No.:</b> _________________________ <b>&nbsp; CoC Issue Date:</b> _______________<br>'
+    +'<b>Issuing IE:</b> Riba T Tseke &nbsp; <b>Registration:</b> OHS Act EIR — Installation Electrician<br>'
+    +'</div></div>'
+    // Handover sign-off
+    +'<div style="border:1px solid #1E8540;border-radius:8px;padding:14px;background:#e8f4ed;margin-bottom:20px;">'
+    +'<div style="font-size:11px;font-weight:700;color:#1E8540;margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em;">Section 6 — Handover Declaration</div>'
+    +'<div style="font-size:11px;color:#333;line-height:1.7;">I, <b>Riba T Tseke</b>, Installation Electrician registered under the OHS Act Electrical Installation Regulations, declare that the solar PV installation described in this pack has been completed in accordance with the applicable SANS standards and the OHS Act. The system has been commissioned, tested and found to be in a safe and functional condition. All relevant documentation including the Supplementary CoC has been issued or will be issued as indicated above.</div>'
+    +'<div style="display:flex;gap:40px;margin-top:16px;flex-wrap:wrap;">'
+    +'<div><div style="font-size:9.5px;color:#888;margin-bottom:20px;">SIGNATURE — RIBA T TSEKE (IE)</div>'
+    +'<div style="border-top:1px solid #999;width:200px;margin-top:4px;"></div>'
+    +'<div style="font-size:10px;color:#666;margin-top:3px;">Date: ___________________</div></div>'
+    +'<div><div style="font-size:9.5px;color:#888;margin-bottom:20px;">CLIENT SIGNATURE — RECEIPT ACKNOWLEDGED</div>'
+    +'<div style="border-top:1px solid #999;width:200px;margin-top:4px;"></div>'
+    +'<div style="font-size:10px;color:#666;margin-top:3px;">Name &amp; Date: ___________________</div></div>'
+    +'</div></div>'
+    // Warranty note
+    +'<div style="font-size:10px;color:#888;text-align:center;border-top:1px solid #eee;padding-top:12px;">'
+    +'Workmanship warranty: 12 months from completion date · Equipment warranty per manufacturer terms · Riba T Tseke does not cover pre-existing faults or damage not caused by this installation'
+    +'</div>'
+    +'</div>';
+  doPrintDoc(html,'Handover Pack — '+projNo);
 }
 
 /* ===========================================
