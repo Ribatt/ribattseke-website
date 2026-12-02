@@ -3,7 +3,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23006400'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia%2Cserif' font-size='22' font-weight='bold' fill='%23fff'%3E%CE%A9%3C/text%3E%3C/svg%3E">
 <link rel="manifest" href="/site.webmanifest"><link rel="manifest" href="/ard.json" type="application/json">
 <script>/* force reload when browser serves a stale cached index.html */
-(function(){var V='20261202-0900';try{var s=localStorage.getItem('_site_v');if(s&&s!==V){localStorage.setItem('_site_v',V);location.reload(true);}else{localStorage.setItem('_site_v',V);}}catch(e){}})();
+(function(){var V='20261202-1800';try{var s=localStorage.getItem('_site_v');if(s&&s!==V){localStorage.setItem('_site_v',V);location.reload(true);}else{localStorage.setItem('_site_v',V);}}catch(e){}})();
 </script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="prefetch" href="/tab-resources.html?v=3"><!-- library tab -->
 <link rel="prefetch" href="/tab-study.html?v=10">
@@ -639,6 +639,136 @@ footer{padding:20px 0;text-align:center;font-size:12px;color:var(--fg3);}
   position:relative;border-radius:0;
 }
 @media(max-width:600px){.about-banner{height:140px;}}
+
+/* ============================================================
+   REDESIGN: Nav transition for study full-screen mode
+   ============================================================ */
+nav{transition:transform .32s cubic-bezier(.4,0,.2,1),opacity .25s;}
+body.study-mode nav{transform:translateY(-100%);opacity:0;pointer-events:none;}
+
+/* ============================================================
+   REDESIGN: Study full-screen mode
+   ============================================================ */
+body.study-mode #tab-study{
+  position:fixed;inset:0;z-index:55;overflow-y:auto;
+  background:var(--bg);padding:0;border:none;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+.study-exit-btn{
+  display:none;position:fixed;
+  top:calc(10px + env(safe-area-inset-top,0px));
+  left:calc(12px + env(safe-area-inset-left,0px));
+  z-index:60;background:rgba(17,17,17,.88);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  color:#fff;border:1px solid rgba(255,255,255,.2);
+  cursor:pointer;padding:7px 14px 7px 10px;border-radius:30px;
+  font-size:12px;font-weight:600;gap:6px;align-items:center;
+  box-shadow:0 2px 14px rgba(0,0,0,.35);
+  transition:opacity .2s,transform .15s;white-space:nowrap;
+}
+body.study-mode .study-exit-btn{display:flex;}
+
+/* ============================================================
+   REDESIGN: Smooth tab fade-in transitions
+   ============================================================ */
+.tab-panel.tab-entering{animation:tabFadeIn .28s cubic-bezier(.4,0,.2,1) forwards;}
+@keyframes tabFadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* ============================================================
+   REDESIGN: Apple-quality hero (hero2)
+   ============================================================ */
+.hero2{
+  background:var(--bd);color:#fff;
+  margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));
+  margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));
+  padding:0 max(28px,env(safe-area-inset-left,16px));
+  position:relative;overflow:hidden;margin-bottom:0;
+}
+.hero2::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 60% 90% at 97% 50%,rgba(30,133,64,.2) 0%,transparent 60%),
+    radial-gradient(circle 240px at 5% 95%,rgba(30,133,64,.07) 0%,transparent 55%);
+}
+.hero2-inner{max-width:860px;margin:0 auto;padding:60px 0 48px;position:relative;z-index:1;}
+@media(max-width:600px){.hero2-inner{padding:44px 0 36px;}}
+.hero2-eyebrow{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--amb-lt);margin-bottom:16px;
+}
+.hero2-eyebrow-dot{width:5px;height:5px;background:var(--amb-lt);border-radius:50%;flex-shrink:0;}
+.hero2 h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(30px,5.5vw,54px);font-weight:700;
+  line-height:1.06;margin:0 0 14px;color:#fff;
+  text-wrap:balance;max-width:680px;
+}
+.hero2-sub{
+  font-size:clamp(14px,2vw,16px);color:rgba(255,255,255,.62);
+  margin:0 0 28px;line-height:1.65;max-width:540px;
+}
+.hero2-btns{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px;}
+.hero2-btn-primary{
+  background:var(--amb);color:#fff;font-size:14px;font-weight:700;
+  padding:12px 22px;border-radius:8px;text-decoration:none;
+  display:inline-flex;align-items:center;gap:7px;border:none;cursor:pointer;
+  transition:background .15s,transform .1s,box-shadow .15s;
+}
+.hero2-btn-primary:hover{background:#156830;transform:translateY(-1px);box-shadow:0 4px 18px rgba(30,133,64,.4);}
+.hero2-btn-secondary{
+  color:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.24);
+  font-size:14px;font-weight:500;padding:12px 20px;border-radius:8px;
+  text-decoration:none;display:inline-flex;align-items:center;gap:7px;cursor:pointer;
+  transition:border-color .15s,color .15s;
+}
+.hero2-btn-secondary:hover{border-color:rgba(255,255,255,.55);color:#fff;}
+.hero2-stats{
+  display:flex;gap:28px;flex-wrap:wrap;
+  padding-top:22px;border-top:1px solid rgba(255,255,255,.1);
+}
+@media(max-width:420px){.hero2-stats{gap:18px;}}
+.hero2-stat-item{display:flex;flex-direction:column;gap:1px;}
+.hero2-stat-num{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:#fff;line-height:1.1;}
+.hero2-stat-label{font-size:11px;color:rgba(255,255,255,.48);font-weight:500;white-space:nowrap;}
+
+/* ============================================================
+   REDESIGN: Value-prop feature strip (Khan Academy style)
+   ============================================================ */
+.vp-strip{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+  margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));
+  margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));
+  margin-bottom:0;border-bottom:1px solid var(--border);
+}
+@media(max-width:620px){.vp-strip{grid-template-columns:1fr;}}
+.vp-item{
+  padding:26px 22px;border-right:1px solid var(--border);
+  display:flex;flex-direction:column;gap:8px;
+}
+.vp-item:last-child{border-right:none;}
+@media(max-width:620px){
+  .vp-item{border-right:none;border-bottom:1px solid var(--border);padding:18px 20px;}
+  .vp-item:last-child{border-bottom:none;}
+}
+.vp-icon{
+  width:38px;height:38px;border-radius:10px;
+  background:rgba(30,133,64,.1);border:1.5px solid rgba(30,133,64,.2);
+  display:flex;align-items:center;justify-content:center;color:var(--amb);flex-shrink:0;
+}
+.vp-title{font-size:14px;font-weight:700;color:var(--fg);margin:0;}
+.vp-desc{font-size:13px;color:var(--fg2);line-height:1.6;margin:0;}
+
+/* ============================================================
+   REDESIGN: Better loading skeleton (replaces spinner)
+   ============================================================ */
+.tab-skeleton{padding:28px 0;}
+.skel-title{height:22px;width:52%;border-radius:5px;background:var(--border);margin-bottom:16px;animation:skelPulse 1.4s ease-in-out infinite;}
+.skel-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:12px;}
+.skel-line{background:var(--border);border-radius:4px;height:13px;margin-bottom:9px;animation:skelPulse 1.4s ease-in-out infinite;}
+.skel-line:last-child{margin-bottom:0;}
+@keyframes skelPulse{0%,100%{opacity:1}50%{opacity:.35}}
 </style>
 
 <nav>
@@ -668,6 +798,10 @@ footer{padding:20px 0;text-align:center;font-size:12px;color:var(--fg3);}
 
 <main class="wrap">
   <h1 class="sr-only">Riba T Tseke — ribattseke.co.za</h1>
+  <button class="study-exit-btn" onclick="showTab('about')" aria-label="Exit study mode">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+    Back
+  </button>
 
   <section class="tab-panel" id="tab-sessions" hidden>
     <p class="sec-label">November 2026 Sitting — Complete</p>
@@ -1179,33 +1313,57 @@ footer{padding:20px 0;text-align:center;font-size:12px;color:var(--fg3);}
   </section>
 
   <section class="tab-panel" id="tab-about" hidden>
-    <div class="about-banner" id="about-banner-img" style="background-image:url('/yt-banner.jpg');"></div>
-    <p class="sec-label">About &amp; Contact</p>
-
-    <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin:0 0 22px;line-height:1.65;">
-      <p style="margin:0 0 10px;font-size:15px;font-weight:600;color:var(--fg);">What is ribattseke.co.za?</p>
-      <p style="margin:0 0 10px;font-size:14px;color:var(--fg2);">This site is a one-stop platform for South African electricians, technicians, technologists, engineers, newbies and trade students — built and run by a practising Installation Electrician, registered assessor and examination invigilator. It brings together everything you need to pass your trade test, stay compliant, and grow your practice.</p>
-      <ul style="margin:0;padding-left:18px;font-size:13.5px;color:var(--fg2);line-height:1.8;">
-        <li>
-          <strong>LMS (Learning Management System)</strong> — structured study sessions covering the full Installation Rules Companion and ECSA Companion, each ending in a timed quiz:
-          <ul style="margin:6px 0 2px;padding-left:16px;line-height:1.9;">
-            <li><strong>SANS 10142-1</strong> (Paper 1 and Paper 2)</li>
-            <li><strong>SANS 10198-1</strong> (Paper 1)</li>
-            <li><strong>SANS 10198-2</strong> (Paper 1)</li>
-            <li><strong>SANS 1507-1</strong> (Paper 1)</li>
-            <li><strong>SANS 10292</strong> (Paper 1)</li>
-            <li><strong>SANS 10313</strong> (Paper 2)</li>
-            <li><strong>SANS 1973-3</strong> (Paper 2)</li>
-            <li><strong>OHS Act</strong> including the Electrical Installation Regulations, Electrical Machinery Regulations and Construction Regulations (Paper 1)</li>
-          </ul>
-        </li>
-        <li><strong>Sessions</strong> — free YouTube live sessions covering SANS 10142-1 Installation Rules, Paper 1 and Paper 2. Open to all learners.</li>
-        <li><strong>Study Companions</strong> — the Installation Rules Companion and ECSA Companion, plus curated SANS reference downloads and professional stationery combos.</li>
-        <li><strong>Services</strong> — training panel construction, NAMB trade test prep, and professional consulting.</li>
-        <li><strong>Essentials &amp; Tools</strong> — electrician toolkits, site essentials, and dispatch nationally.</li>
-      </ul>
+    <div class="hero2">
+      <div class="hero2-inner">
+        <div class="hero2-eyebrow"><span class="hero2-eyebrow-dot"></span>South African Electrical Trade · DHET Exam Prep</div>
+        <h1>Master the Installation Rules.<br>Pass your DHET exam.</h1>
+        <p class="hero2-sub">Structured LMS, live sessions, study companions and expert mentorship — built by a practising Installation Electrician and NAMB-registered Assessor.</p>
+        <div class="hero2-btns">
+          <a href="/study" onclick="showTab('study');return false;" class="hero2-btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L1 9l4 2.18V15c0 2.21 3.13 4 7 4s7-1.79 7-4v-3.82L22 9l-10-6zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99c0 .95-2.09 2.01-5 2.01s-5-1.06-5-2V12.86l5 2.72 5-2.72v3.13z"/></svg>
+            Start Studying
+          </a>
+          <a href="https://www.youtube.com/@tseke-sk-riba" target="_blank" rel="noopener" class="hero2-btn-secondary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.75 15.5v-7l6.5 3.5-6.5 3.5z"/></svg>
+            Watch Sessions
+          </a>
+        </div>
+        <div class="hero2-stats">
+          <div class="hero2-stat-item">
+            <span class="hero2-stat-num">20</span>
+            <span class="hero2-stat-label">Sessions · Nov 2026</span>
+          </div>
+          <div class="hero2-stat-item">
+            <span class="hero2-stat-num">R1,000</span>
+            <span class="hero2-stat-label">LMS Lifetime Access</span>
+          </div>
+          <div class="hero2-stat-item">
+            <span class="hero2-stat-num">SANS 10142-1</span>
+            <span class="hero2-stat-label">Ed 3.3 · 2026 Edition</span>
+          </div>
+        </div>
+      </div>
     </div>
 
+    <div class="vp-strip">
+      <div class="vp-item">
+        <div class="vp-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L1 9l4 2.18V15c0 2.21 3.13 4 7 4s7-1.79 7-4v-3.82L22 9l-10-6zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99c0 .95-2.09 2.01-5 2.01s-5-1.06-5-2V12.86l5 2.72 5-2.72v3.13z"/></svg></div>
+        <p class="vp-title">Structured LMS</p>
+        <p class="vp-desc">Every SANS standard in Paper 1 and Paper 2 — structured study sessions, each ending with a timed quiz on the content.</p>
+      </div>
+      <div class="vp-item">
+        <div class="vp-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg></div>
+        <p class="vp-title">Free YouTube Sessions</p>
+        <p class="vp-desc">Live and recorded sessions on SANS 10142-1 Installation Rules — open to all learners, no charge.</p>
+      </div>
+      <div class="vp-item">
+        <div class="vp-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg></div>
+        <p class="vp-title">Study Companions</p>
+        <p class="vp-desc">The Installation Rules Companion and ECSA Companion — curated SANS reference guides, delivered nationally.</p>
+      </div>
+    </div>
+
+    <p class="sec-label" style="margin-top:28px;">About &amp; Contact</p>
 
     <div class="profile-grid">
       <div class="pcard">
@@ -1292,8 +1450,26 @@ footer{padding:20px 0;text-align:center;font-size:12px;color:var(--fg3);}
   </section>
 
 <section class="tab-panel" id="tab-study" hidden>
-  <div class="tab-lazy-spinner" aria-hidden="true"></div>
-  </section>
+  <div class="tab-skeleton" aria-hidden="true">
+    <div class="skel-title"></div>
+    <div class="skel-card">
+      <div class="skel-line" style="width:42%"></div>
+      <div class="skel-line" style="width:88%"></div>
+      <div class="skel-line" style="width:72%"></div>
+      <div class="skel-line" style="width:52%"></div>
+    </div>
+    <div class="skel-card">
+      <div class="skel-line" style="width:33%"></div>
+      <div class="skel-line" style="width:91%"></div>
+      <div class="skel-line" style="width:66%"></div>
+    </div>
+    <div class="skel-card">
+      <div class="skel-line" style="width:38%"></div>
+      <div class="skel-line" style="width:79%"></div>
+      <div class="skel-line" style="width:58%"></div>
+    </div>
+  </div>
+</section>
 
 
 </main>
@@ -1695,9 +1871,11 @@ var _tabLoading={};
 var _tabFiles={library:'/tab-resources.html?v=3',study:'/tab-study.html?v=10'};
 
 function _activateTab(name,skipPush){
-  document.querySelectorAll('.tab-panel').forEach(function(p){p.hidden=true;});
+  document.querySelectorAll('.tab-panel').forEach(function(p){p.hidden=true;p.classList.remove('tab-entering');});
   var panel=document.getElementById('tab-'+name);
-  if(panel){panel.hidden=false;}
+  if(panel){panel.hidden=false;void panel.offsetWidth;panel.classList.add('tab-entering');}
+  if(name==='study'){document.body.classList.add('study-mode');}
+  else{document.body.classList.remove('study-mode');}
   document.querySelectorAll('.nav-circ').forEach(function(a){
     a.classList.toggle('active',a.getAttribute('data-tab')===name);
   });
