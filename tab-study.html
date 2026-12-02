@@ -7549,11 +7549,9 @@ function lmsSignin(){
       /* Admin emails always get tier:'both' — upgrade stale records on the spot */
       var _LADM_SI=['ribattseke@gmail.com','ribatt3@gmail.com','60523255@mylife.unisa.ac.za'];
       if(_LADM_SI.indexOf(u)>=0 && p==='20171125'){
-        var _adminChanged=false;
-        if(existing.tier!=='both'){existing.tier='both';_adminChanged=true;}
-        if(!existing.name){existing.name='Riba T Tseke';_adminChanged=true;}
-        if(!existing.displayName){existing.displayName='Riba T Tseke';_adminChanged=true;}
-        if(_adminChanged){try{localStorage.setItem(LMS_NS+u+'_'+p,JSON.stringify(existing));}catch(e){}}
+        /* Always overwrite — stored record may have email as name from an old sign-up */
+        existing.tier='both'; existing.name='Riba T Tseke'; existing.displayName='Riba T Tseke';
+        try{localStorage.setItem(LMS_NS+u+'_'+p,JSON.stringify(existing));}catch(e){}
       }
       /* Persist session so a page refresh does not force re-login */
       try{localStorage.setItem(LMS_NS+'_session',JSON.stringify({u:u,p:p,ts:Date.now()}));}catch(e){}
@@ -8471,11 +8469,14 @@ function lmsAutoRestore(){
       return;
     }
     _lmsUser=sess.u; _lmsKey=sess.p; _lmsProgress=existing;
-    /* Re-derive tier from the stored key (sess.u = key in lowercase) — fixes stale 'ir' tier for EC keys */
-    var _rttTier=lmsCheckKey(sess.u.toUpperCase(),null);
-    if(_rttTier && _rttTier!=='phone_mismatch' && _rttTier!=='grp' && existing.tier!==_rttTier){
-      _lmsProgress.tier=_rttTier;
-      try{_lmsStore();}catch(e){}
+    /* Re-derive tier from the stored activation key — skip for admin emails (sess.u is email, not a key) */
+    var _LADM_SK=['ribattseke@gmail.com','ribatt3@gmail.com','60523255@mylife.unisa.ac.za'];
+    if(_LADM_SK.indexOf((sess.u||'').toLowerCase())<0){
+      var _rttTier=lmsCheckKey(sess.u.toUpperCase(),null);
+      if(_rttTier && _rttTier!=='phone_mismatch' && _rttTier!=='grp' && existing.tier!==_rttTier){
+        _lmsProgress.tier=_rttTier;
+        try{_lmsStore();}catch(e){}
+      }
     }
     /* Refresh the session timestamp */
     try{localStorage.setItem(LMS_NS+'_session',JSON.stringify({u:sess.u,p:sess.p,ts:Date.now()}));}catch(e){}
