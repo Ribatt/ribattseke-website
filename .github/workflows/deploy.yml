@@ -1,8 +1,6 @@
-name: Deploy to Cloudflare Pages
+name: Deploy to Cloudflare Workers
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
     inputs:
       cf_token:
@@ -18,13 +16,16 @@ jobs:
     permissions:
       contents: read
       deployments: write
-    name: Deploy to Cloudflare Pages
+    name: Deploy to Cloudflare Workers
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
       - name: Install Wrangler
         run: npm install -g wrangler
+
+      - name: Remove oversized directories
+        run: rm -rf .git .github node_modules
 
       - name: Deploy to Cloudflare Workers
         env:
