@@ -2,7 +2,7 @@ name = "ribattseke-website"
 compatibility_date = "2024-11-01"
 
 routes = [
-  { pattern = "ribattseke.co.za/*", custom_domain = true }
+  { pattern = "ribattseke.co.za", custom_domain = true }
 ]
 
 [assets]
