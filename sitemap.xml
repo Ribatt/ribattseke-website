@@ -4,15 +4,15 @@
   <!-- Home / main landing page -->
   <url>
     <loc>https://ribattseke.co.za/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <!-- Resources library — public study references -->
   <url>
     <loc>https://ribattseke.co.za/tab-resources.html</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
