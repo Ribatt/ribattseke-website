@@ -2573,6 +2573,15 @@
               <button class="hub-nav-btn" onclick="hubShow('hub-warranty',this)">&#9989; Warranties</button>
             </div>
           </div>
+          <!-- ENGINEERING -->
+          <div class="hub-acc" id="hnacc-engineering">
+            <button class="hub-acc-hdr" onclick="hubAccToggle('hnacc-engineering')"><span>&#9728;&#65039; ENGINEERING</span><span class="hub-acc-arrow">&#9660;</span></button>
+            <div class="hub-acc-body">
+              <button class="hub-nav-btn" onclick="hubShow('hub-pvdesign',this);pvdInit()">&#9728;&#65039; PV Designer</button>
+              <button class="hub-nav-btn" onclick="hubShow('hub-drawing',this);drawInit()">&#9998; Electrical Drawings</button>
+              <button class="hub-nav-btn" onclick="hubShow('hub-pmgr',this);pmgrInit()">&#128203; Project Manager</button>
+            </div>
+          </div>
         </div>
 
         <!-- ===== HUB HOME — main menu ===== -->
@@ -2629,6 +2638,12 @@
               <span style="font-size:22px;">&#128736;&#65039;</span>
               <div style="font-weight:700;font-size:12.5px;margin-top:4px;">Delivery</div>
               <div style="font-size:10.5px;color:var(--fg3);margin-top:2px;">Jobs · Projects · H&amp;S · CoC</div>
+            </button>
+            <!-- ENGINEERING -->
+            <button class="hub-home-card" onclick="hubHomeOpen('hnacc-engineering',['hub-pvdesign','hub-drawing','hub-pmgr'])">
+              <span style="font-size:22px;">&#9728;&#65039;</span>
+              <div style="font-weight:700;font-size:12.5px;margin-top:4px;">Engineering Tools</div>
+              <div style="font-size:10.5px;color:var(--fg3);margin-top:2px;">PV Designer · Drawings · Projects</div>
             </button>
           </div>
         </div>
@@ -3583,6 +3598,45 @@
           </div>
         </div>
         <!-- END IT DEV HUB -->
+
+        <!-- ===== HUB: PV DESIGNER ===== -->
+        <div id="hub-pvdesign" class="hub-section" style="display:none;">
+        <button class="hub-sec-back" onclick="hubClose()">&#8592; Back to Admin Menu</button>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px;">
+            <span style="font-size:24px;">&#9728;&#65039;</span>
+            <div>
+              <h3 style="font-size:15px;font-weight:800;margin:0;">PV System Designer</h3>
+              <p style="font-size:11.5px;color:var(--fg3);margin:0;">Design, size and yield-estimate solar PV systems — better than Helioscope, built for SA.</p>
+            </div>
+          </div>
+          <div id="pvd-root" style="margin-top:14px;"></div>
+        </div>
+
+        <!-- ===== HUB: ELECTRICAL DRAWING TOOL ===== -->
+        <div id="hub-drawing" class="hub-section" style="display:none;">
+        <button class="hub-sec-back" onclick="hubClose()">&#8592; Back to Admin Menu</button>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px;">
+            <span style="font-size:24px;">&#9998;</span>
+            <div>
+              <h3 style="font-size:15px;font-weight:800;margin:0;">Electrical Drawing Tool</h3>
+              <p style="font-size:11.5px;color:var(--fg3);margin:0;">Draw one-line diagrams and wiring schematics with standard IEC/SANS symbols.</p>
+            </div>
+          </div>
+          <div id="draw-root" style="margin-top:14px;"></div>
+        </div>
+
+        <!-- ===== HUB: PROJECT MANAGER ===== -->
+        <div id="hub-pmgr" class="hub-section" style="display:none;">
+        <button class="hub-sec-back" onclick="hubClose()">&#8592; Back to Admin Menu</button>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px;">
+            <span style="font-size:24px;">&#128203;</span>
+            <div>
+              <h3 style="font-size:15px;font-weight:800;margin:0;">Project Manager</h3>
+              <p style="font-size:11.5px;color:var(--fg3);margin:0;">Track solar &amp; electrical projects from proposal through handover — Kanban board built for the field.</p>
+            </div>
+          </div>
+          <div id="pmgr-root" style="margin-top:14px;"></div>
+        </div>
 
         <!-- ===== HUB: QUESTION BANK ===== -->
         <div id="hub-qbank" class="hub-section">
@@ -7594,6 +7648,487 @@ function lmsSignin(){
   }
 }
 
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ENGINEERING TOOLS — PV Designer · Electrical Drawing Tool · Project Manager
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── PV System Designer ───────────────────────────────────────────────────── */
+window.pvdInit = function(){
+  var root = document.getElementById('pvd-root');
+  if(!root || root.dataset.init) return;
+  root.dataset.init = '1';
+
+  var _ROWS=6, _COLS=12;
+  var _grid=[], _cfg={};
+
+  // Load saved state
+  try{ var s=localStorage.getItem('biz_pvd'); if(s){var p=JSON.parse(s);_grid=p.grid||[];_cfg=p.cfg||{};} }catch(e){}
+  if(!_grid.length){ _grid=[]; for(var r=0;r<_ROWS;r++){var row=[];for(var c=0;c<_COLS;c++)row.push(0);_grid.push(row);} }
+
+  function save(){ try{localStorage.setItem('biz_pvd',JSON.stringify({grid:_grid,cfg:_cfg}));}catch(e){} }
+
+  function cfg(key,def){ return _cfg[key]!==undefined?_cfg[key]:def; }
+
+  function calcResults(){
+    var panels=0;
+    for(var r=0;r<_ROWS;r++) for(var c=0;c<_COLS;c++) if(_grid[r][c]) panels++;
+    var wp=parseFloat(cfg('panel_w',415));
+    var peakKw=(panels*wp/1000);
+    var psh=parseFloat(cfg('psh',5.2)); // peak sun hours for SA
+    var losses=parseFloat(cfg('losses',18))/100;
+    var annualKwh=Math.round(peakKw*psh*365*(1-losses));
+    var tariff=parseFloat(cfg('tariff',2.85));
+    var annualRev=Math.round(annualKwh*tariff);
+    var sysAcKw=parseFloat(cfg('inv_kw',peakKw));
+    var dcAcRatio=sysAcKw>0?(peakKw/sysAcKw).toFixed(2):'-';
+    var strLen=parseInt(cfg('str_len',10));
+    var strings=strLen>0?Math.floor(panels/strLen):0;
+    var rem=strLen>0?panels%strLen:0;
+    var costPerKwp=parseFloat(cfg('cost_kwp',18500));
+    var totalCost=Math.round(peakKw*costPerKwp);
+    var payback=annualRev>0?(totalCost/annualRev).toFixed(1):'—';
+    var co2=Math.round(annualKwh*0.9/1000); // 0.9 kg CO2/kWh SA grid
+    return{panels,peakKw:peakKw.toFixed(2),annualKwh,annualRev,dcAcRatio,strings,rem,totalCost,payback,co2,sysAcKw:sysAcKw.toFixed(1)};
+  }
+
+  function colorForString(r,c){
+    var strLen=parseInt(cfg('str_len',10));
+    var idx=0; var n=0;
+    for(var rr=0;rr<_ROWS;rr++) for(var cc=0;cc<_COLS;cc++){ if(_grid[rr][cc]){if(rr===r&&cc===c){return idx;}n++;if(n>=strLen){n=0;idx++;}} }
+    return 0;
+  }
+  var STR_COLORS=['#2a5ba8','#1e8540','#c0392b','#e67e22','#8e44ad','#16a085','#2c3e50','#d35400','#27ae60','#c0392b','#2980b9','#f39c12'];
+
+  function renderGrid(){
+    var el=document.getElementById('pvd-grid');
+    if(!el)return;
+    var strLen=parseInt(cfg('str_len',10));
+    var html='<table style="border-collapse:collapse;margin:0 auto;">';
+    for(var r=0;r<_ROWS;r++){
+      html+='<tr>';
+      for(var c=0;c<_COLS;c++){
+        var on=_grid[r][c];
+        var col=on?STR_COLORS[colorForString(r,c)%STR_COLORS.length]:'transparent';
+        var border=on?'2px solid '+col:'2px solid #ccc';
+        html+='<td onclick="pvdToggle('+r+','+c+')" style="width:38px;height:28px;cursor:pointer;border:'+border+';border-radius:4px;background:'+(on?col+'22':'transparent')+';transition:background .1s;" title="Row '+(r+1)+' Col '+(c+1)+'">'
+          +(on?'<svg viewBox="0 0 38 28" width="38" height="28"><rect x="2" y="2" width="34" height="24" rx="3" fill="'+col+'" opacity=".25"/><line x1="2" y1="14" x2="36" y2="14" stroke="'+col+'" stroke-width="1"/><line x1="8" y1="2" x2="8" y2="26" stroke="'+col+'" stroke-width=".8" stroke-dasharray="2"/><line x1="19" y1="2" x2="19" y2="26" stroke="'+col+'" stroke-width=".8" stroke-dasharray="2"/><line x1="30" y1="2" x2="30" y2="26" stroke="'+col+'" stroke-width=".8" stroke-dasharray="2"/></svg>':'')
+          +'</td>';
+      }
+      html+='</tr>';
+    }
+    html+='</table>';
+    el.innerHTML=html;
+    updateResults();
+  }
+
+  function updateResults(){
+    var R=calcResults();
+    var el=document.getElementById('pvd-results');
+    if(!el)return;
+    el.innerHTML='<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;">'
+      +stat('Total Panels',R.panels,'panels')
+      +stat('Peak Power',R.peakKw,'kWp')
+      +stat('AC Output',R.sysAcKw,'kW')
+      +stat('DC/AC Ratio',R.dcAcRatio,'')
+      +stat('Strings',R.strings+(R.rem?' (+'+R.rem+' stray)':''),'')
+      +stat('Annual Yield',R.annualKwh.toLocaleString(),'kWh/yr')
+      +stat('Annual Revenue','R '+R.annualRev.toLocaleString(),'')
+      +stat('System Cost','R '+R.totalCost.toLocaleString(),'')
+      +stat('Payback',R.payback,'years')
+      +stat('CO₂ Offset',R.co2,'t/yr')
+      +'</div>';
+  }
+  function stat(label,val,unit){
+    return '<div style="background:var(--bg-alt);border-radius:9px;padding:11px 13px;">'
+      +'<div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--fg3);">'+label+'</div>'
+      +'<div style="font-size:18px;font-weight:800;color:var(--fg);margin-top:3px;">'+val+(unit?'<span style="font-size:11px;font-weight:500;color:var(--fg3);margin-left:3px;">'+unit+'</span>':'')+'</div>'
+      +'</div>';
+  }
+
+  function cfgField(key,label,type,opts){
+    var val=cfg(key,opts&&opts.def!==undefined?opts.def:'');
+    var id='pvd-cfg-'+key;
+    if(type==='select'&&opts&&opts.options){
+      return '<label style="font-size:12px;font-weight:600;color:var(--fg2);">'+label+'<select id="'+id+'" onchange="pvdCfgChange(\''+key+'\',this.value)" style="display:block;width:100%;margin-top:3px;padding:7px 9px;border:1.5px solid var(--border);border-radius:7px;background:var(--bg);color:var(--fg);font-size:12px;">'
+        +opts.options.map(function(o){return'<option value="'+o[0]+'"'+(val==o[0]?' selected':'')+'>'+(o[1]||o[0])+'</option>';}).join('')
+        +'</select></label>';
+    }
+    return '<label style="font-size:12px;font-weight:600;color:var(--fg2);">'+label+'<input id="'+id+'" type="'+(type||'text')+'" value="'+val+'" onchange="pvdCfgChange(\''+key+'\',this.value)" style="display:block;width:100%;margin-top:3px;padding:7px 9px;border:1.5px solid var(--border);border-radius:7px;background:var(--bg);color:var(--fg);font-size:12px;box-sizing:border-box;"></label>';
+  }
+
+  root.innerHTML='<div style="display:grid;grid-template-columns:240px 1fr;gap:16px;min-height:400px;">'
+    // CONFIG PANEL
+    +'<div style="background:var(--bg-alt);border-radius:12px;padding:14px;border:1px solid var(--border);overflow-y:auto;">'
+    +'<div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--amb);margin-bottom:12px;">&#9881;&#65039; System Config</div>'
+    +'<div style="display:flex;flex-direction:column;gap:9px;">'
+    +cfgField('site','Site Name','text',{def:'My PV Site'})
+    +cfgField('panel_w','Panel Wattage (W)','number',{def:415})
+    +cfgField('str_len','Panels per String','number',{def:10})
+    +cfgField('inv_kw','Inverter Size (kW)','number',{def:5})
+    +cfgField('psh','Peak Sun Hours','number',{def:5.2})
+    +cfgField('losses','System Losses (%)','number',{def:18})
+    +cfgField('tilt','Panel Tilt (°)','number',{def:25})
+    +cfgField('azimuth','Azimuth (°, 0=N)','number',{def:0})
+    +cfgField('tariff','Tariff (R/kWh)','number',{def:2.85})
+    +cfgField('cost_kwp','Cost per kWp (R)','number',{def:18500})
+    +'<div style="display:flex;gap:7px;margin-top:4px;">'
+    +'<button onclick="pvdFill(1)" style="flex:1;padding:7px;border-radius:7px;border:none;background:#1e8540;color:#fff;font-size:11px;font-weight:700;cursor:pointer;">Fill All</button>'
+    +'<button onclick="pvdFill(0)" style="flex:1;padding:7px;border-radius:7px;border:none;background:#c0392b;color:#fff;font-size:11px;font-weight:700;cursor:pointer;">Clear All</button>'
+    +'</div>'
+    +'<button onclick="pvdExport()" style="width:100%;padding:8px;border-radius:7px;border:none;background:#2a5ba8;color:#fff;font-size:11px;font-weight:700;cursor:pointer;margin-top:4px;">&#128196; Export Report</button>'
+    +'</div></div>'
+    // MAIN AREA
+    +'<div>'
+    +'<div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--fg3);margin-bottom:10px;">&#128447; Panel Layout — click to toggle panels · colour = string</div>'
+    +'<div id="pvd-grid" style="overflow-x:auto;padding-bottom:10px;"></div>'
+    +'<div style="font-size:11px;color:var(--fg3);margin:8px 0 14px;">Grid: '+_ROWS+' rows × '+_COLS+' cols. Each cell = one panel. Colours show string groupings.</div>'
+    +'<div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--fg3);margin-bottom:10px;">&#128202; Yield &amp; Financial Summary</div>'
+    +'<div id="pvd-results"></div>'
+    +'</div>'
+    +'</div>';
+
+  window.pvdToggle=function(r,c){ _grid[r][c]=_grid[r][c]?0:1; save(); renderGrid(); };
+  window.pvdFill=function(v){ for(var r=0;r<_ROWS;r++) for(var c=0;c<_COLS;c++) _grid[r][c]=v; save(); renderGrid(); };
+  window.pvdCfgChange=function(key,val){ _cfg[key]=val; save(); renderGrid(); };
+  window.pvdExport=function(){
+    var R=calcResults();
+    var site=cfg('site','My PV Site');
+    var date=new Date().toLocaleDateString('en-ZA');
+    var w=window.open('','_blank','width=700,height=900');
+    if(!w)return;
+    w.document.write('<html><head><title>PV Report — '+site+'</title><style>body{font-family:Arial,sans-serif;padding:30px;color:#222;}h1{color:#2a5ba8;border-bottom:3px solid #2a5ba8;padding-bottom:8px;}table{width:100%;border-collapse:collapse;margin:16px 0;}td,th{padding:9px 12px;text-align:left;border-bottom:1px solid #ddd;}th{font-size:11px;text-transform:uppercase;color:#888;letter-spacing:.07em;}@media print{button{display:none}}</style></head><body>'
+      +'<h1>&#9728; PV System Report</h1>'
+      +'<p><strong>Site:</strong> '+site+' &nbsp;|&nbsp; <strong>Date:</strong> '+date+'</p>'
+      +'<table><thead><tr><th>Parameter</th><th>Value</th></tr></thead><tbody>'
+      +'<tr><td>Total Panels</td><td>'+R.panels+'</td></tr>'
+      +'<tr><td>Panel Wattage</td><td>'+cfg('panel_w',415)+' W</td></tr>'
+      +'<tr><td>Peak Power (DC)</td><td>'+R.peakKw+' kWp</td></tr>'
+      +'<tr><td>Inverter Size</td><td>'+R.sysAcKw+' kW</td></tr>'
+      +'<tr><td>DC/AC Ratio</td><td>'+R.dcAcRatio+'</td></tr>'
+      +'<tr><td>Strings</td><td>'+R.strings+(R.rem?' (+'+R.rem+' panels unstrung)':'')+'</td></tr>'
+      +'<tr><td>Tilt / Azimuth</td><td>'+cfg('tilt',25)+'° / '+cfg('azimuth',0)+'°</td></tr>'
+      +'<tr><td>Peak Sun Hours</td><td>'+cfg('psh',5.2)+' h/day</td></tr>'
+      +'<tr><td>System Losses</td><td>'+cfg('losses',18)+'%</td></tr>'
+      +'<tr><td>Annual Yield</td><td>'+R.annualKwh.toLocaleString()+' kWh/yr</td></tr>'
+      +'<tr><td>Tariff</td><td>R '+cfg('tariff',2.85)+'/kWh</td></tr>'
+      +'<tr><td>Annual Revenue</td><td>R '+R.annualRev.toLocaleString()+'</td></tr>'
+      +'<tr><td>System Cost</td><td>R '+R.totalCost.toLocaleString()+'</td></tr>'
+      +'<tr><td>Simple Payback</td><td>'+R.payback+' years</td></tr>'
+      +'<tr><td>CO₂ Offset</td><td>'+R.co2+' t CO₂/yr</td></tr>'
+      +'</tbody></table>'
+      +'<p style="font-size:11px;color:#999;margin-top:20px;">Generated by Riba T Tseke Business Hub · ribattseke.co.za</p>'
+      +'<button onclick="window.print()" style="padding:9px 18px;background:#2a5ba8;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:700;">&#128197; Print Report</button>'
+      +'</body></html>');
+    w.document.close();
+  };
+
+  renderGrid();
+};
+
+/* ── Electrical Drawing Tool ──────────────────────────────────────────────── */
+window.drawInit = function(){
+  var root = document.getElementById('draw-root');
+  if(!root || root.dataset.init) return;
+  root.dataset.init = '1';
+
+  var _tool='select', _elements=[], _selected=null, _drawing=null;
+  var _nextId=1;
+
+  try{ var s=localStorage.getItem('biz_draw'); if(s){var p=JSON.parse(s);_elements=p.elements||[];_nextId=p.nextId||1;} }catch(e){}
+
+  function save(){ try{localStorage.setItem('biz_draw',JSON.stringify({elements:_elements,nextId:_nextId}));}catch(e){} }
+
+  var SYMBOLS = {
+    source: {label:'AC Source',w:40,h:40,draw:function(x,y,sel){return'<circle cx="'+(x+20)+'" cy="'+(y+20)+'" r="18" fill="none" stroke="'+(sel?'#2a5ba8':'#333')+'" stroke-width="2"/><text x="'+(x+20)+'" y="'+(y+25)+'" text-anchor="middle" font-size="13" fill="'+(sel?'#2a5ba8':'#333')+'">~</text>';}},
+    generator:{label:'Generator',w:40,h:40,draw:function(x,y,sel){return'<circle cx="'+(x+20)+'" cy="'+(y+20)+'" r="18" fill="none" stroke="'+(sel?'#2a5ba8':'#333')+'" stroke-width="2"/><text x="'+(x+20)+'" y="'+(y+25)+'" text-anchor="middle" font-size="12" fill="'+(sel?'#2a5ba8':'#333')+'">G</text>';}},
+    isolator:{label:'Isolator',w:50,h:30,draw:function(x,y,sel){var c=sel?'#2a5ba8':'#333';return'<line x1="'+x+'" y1="'+(y+15)+'" x2="'+(x+15)+'" y2="'+(y+15)+'" stroke="'+c+'" stroke-width="2"/><rect x="'+(x+15)+'" y="'+(y+5)+'" width="20" height="20" fill="none" stroke="'+c+'" stroke-width="2"/><line x1="'+(x+15)+'" y1="'+(y+15)+'" x2="'+(x+35)+'" y2="'+(y+5)+'" stroke="'+c+'" stroke-width="2"/><line x1="'+(x+35)+'" y1="'+(y+15)+'" x2="'+(x+50)+'" y2="'+(y+15)+'" stroke="'+c+'" stroke-width="2"/>';}},
+    mcb:   {label:'MCB',w:30,h:40,draw:function(x,y,sel){var c=sel?'#2a5ba8':'#333';return'<line x1="'+(x+15)+'" y1="'+y+'" x2="'+(x+15)+'" y2="'+(y+10)+'" stroke="'+c+'" stroke-width="2"/><rect x="'+x+'" y="'+(y+10)+'" width="30" height="20" rx="4" fill="none" stroke="'+c+'" stroke-width="2"/><text x="'+(x+15)+'" y="'+(y+25)+'" text-anchor="middle" font-size="10" fill="'+c+'">MCB</text><line x1="'+(x+15)+'" y1="'+(y+30)+'" x2="'+(x+15)+'" y2="'+(y+40)+'" stroke="'+c+'" stroke-width="2"/>';}},
+    rccb:  {label:'RCCB',w:30,h:40,draw:function(x,y,sel){var c=sel?'#2a5ba8':'#c0392b';return'<line x1="'+(x+15)+'" y1="'+y+'" x2="'+(x+15)+'" y2="'+(y+10)+'" stroke="'+c+'" stroke-width="2"/><rect x="'+x+'" y="'+(y+10)+'" width="30" height="20" rx="4" fill="none" stroke="'+c+'" stroke-width="2"/><text x="'+(x+15)+'" y="'+(y+25)+'" text-anchor="middle" font-size="9" fill="'+c+'">RCCB</text><line x1="'+(x+15)+'" y1="'+(y+30)+'" x2="'+(x+15)+'" y2="'+(y+40)+'" stroke="'+c+'" stroke-width="2"/>';}},
+    db:    {label:'Distribution Board',w:50,h:40,draw:function(x,y,sel){var c=sel?'#2a5ba8':'#333';return'<rect x="'+x+'" y="'+y+'" width="50" height="40" rx="4" fill="none" stroke="'+c+'" stroke-width="2"/><text x="'+(x+25)+'" y="'+(y+16)+'" text-anchor="middle" font-size="10" fill="'+c+'">DB</text><line x1="'+(x+5)+'" y1="'+(y+22)+'" x2="'+(x+45)+'" y2="'+(y+22)+'" stroke="'+c+'" stroke-width="1"/><line x1="'+(x+10)+'" y1="'+(y+28)+'" x2="'+(x+10)+'" y2="'+(y+36)+'" stroke="'+c+'" stroke-width="1.5"/><line x1="'+(x+20)+'" y1="'+(y+28)+'" x2="'+(x+20)+'" y2="'+(y+36)+'" stroke="'+c+'" stroke-width="1.5"/><line x1="'+(x+30)+'" y1="'+(y+28)+'" x2="'+(x+30)+'" y2="'+(y+36)+'" stroke="'+c+'" stroke-width="1.5"/><line x1="'+(x+40)+'" y1="'+(y+28)+'" x2="'+(x+40)+'" y2="'+(y+36)+'" stroke="'+c+'" stroke-width="1.5"/>';}},
+    load:  {label:'Load/Consumer',w:40,h:30,draw:function(x,y,sel){var c=sel?'#2a5ba8':'#333';return'<line x1="'+x+'" y1="'+(y+15)+'" x2="'+(x+10)+'" y2="'+(y+15)+'" stroke="'+c+'" stroke-width="2"/><rect x="'+(x+10)+'" y="'+y+'" width="20" height="30" fill="none" stroke="'+c+'" stroke-width="2"/><line x1="'+(x+30)+'" y1="'+(y+15)+'" x2="'+(x+40)+'" y2="'+(y+15)+'" stroke="'+c+'" stroke-width="2"/>';}},
+    solar: {label:'Solar Panel',w:50,h:30,draw:function(x,y,sel){var c=sel?'#2a5ba8':'#e67e22';return'<rect x="'+x+'" y="'+y+'" width="50" height="30" fill="none" stroke="'+c+'" stroke-width="2"/><line x1="'+(x+17)+'" y1="'+y+'" x2="'+(x+17)+'" y2="'+(y+30)+'" stroke="'+c+'" stroke-width="1"/><line x1="'+(x+33)+'" y1="'+y+'" x2="'+(x+33)+'" y2="'+(y+30)+'" stroke="'+c+'" stroke-width="1"/><line x1="'+x+'" y1="'+(y+10)+'" x2="'+(x+50)+'" y2="'+(y+10)+'" stroke="'+c+'" stroke-width="1"/><line x1="'+x+'" y1="'+(y+20)+'" x2="'+(x+50)+'" y2="'+(y+20)+'" stroke="'+c+'" stroke-width="1"/>';}},
+    inverter:{label:'Inverter',w:50,h:40,draw:function(x,y,sel){var c=sel?'#2a5ba8':'#8e44ad';return'<rect x="'+x+'" y="'+y+'" width="50" height="40" rx="4" fill="none" stroke="'+c+'" stroke-width="2"/><text x="'+(x+25)+'" y="'+(y+16)+'" text-anchor="middle" font-size="9" fill="'+c+'">INV</text><text x="'+(x+25)+'" y="'+(y+30)+'" text-anchor="middle" font-size="10" fill="'+c+'">DC/AC</text>';}},
+    earth: {label:'Earth',w:30,h:30,draw:function(x,y,sel){var c=sel?'#2a5ba8':'#1e8540';return'<line x1="'+(x+15)+'" y1="'+y+'" x2="'+(x+15)+'" y2="'+(y+15)+'" stroke="'+c+'" stroke-width="2"/><line x1="'+x+'" y1="'+(y+15)+'" x2="'+(x+30)+'" y2="'+(y+15)+'" stroke="'+c+'" stroke-width="2"/><line x1="'+(x+5)+'" y1="'+(y+21)+'" x2="'+(x+25)+'" y2="'+(y+21)+'" stroke="'+c+'" stroke-width="2"/><line x1="'+(x+10)+'" y1="'+(y+27)+'" x2="'+(x+20)+'" y2="'+(y+27)+'" stroke="'+c+'" stroke-width="2"/>';}},
+    text:  {label:'Text Label',w:60,h:20,draw:function(x,y,sel,lbl){var c=sel?'#2a5ba8':'#555';return'<text x="'+x+'" y="'+(y+14)+'" font-size="12" fill="'+c+'" font-family="Arial,sans-serif">'+(lbl||'Label')+'</text>';}}
+  };
+
+  var TOOLS=[
+    {id:'select',icon:'&#9654;',label:'Select'},
+    {id:'wire',icon:'&#9135;&#65038;',label:'Wire/Cable'},
+    {id:'source',icon:'~',label:'AC Source'},
+    {id:'generator',icon:'G',label:'Generator'},
+    {id:'isolator',icon:'ISO',label:'Isolator'},
+    {id:'mcb',icon:'MCB',label:'MCB'},
+    {id:'rccb',icon:'RCD',label:'RCCB'},
+    {id:'db',icon:'DB',label:'DB'},
+    {id:'load',icon:'&#9633;',label:'Load'},
+    {id:'solar',icon:'&#9728;',label:'PV Panel'},
+    {id:'inverter',icon:'INV',label:'Inverter'},
+    {id:'earth',icon:'&#9178;',label:'Earth'},
+    {id:'text',icon:'T',label:'Text'}
+  ];
+
+  function renderSVG(){
+    var W=900,H=500;
+    var html='<svg id="draw-canvas" width="'+W+'" height="'+H+'" style="border:1.5px solid var(--border);border-radius:8px;background:var(--bg);display:block;cursor:'+((_tool==='select')?'default':'crosshair')+';" onclick="drawCanvasClick(event)">';
+    // Grid dots
+    for(var gx=20;gx<W;gx+=20) for(var gy=20;gy<H;gy+=20)
+      html+='<circle cx="'+gx+'" cy="'+gy+'" r="1" fill="rgba(0,0,0,0.08)"/>';
+    // Elements
+    _elements.forEach(function(el){
+      var sel=(el.id===_selected);
+      if(el.type==='wire'){
+        html+='<line x1="'+el.x1+'" y1="'+el.y1+'" x2="'+el.x2+'" y2="'+el.y2+'" stroke="'+(sel?'#2a5ba8':'#333')+'" stroke-width="'+(sel?3:2)+'" onclick="drawSelectEl(event,'+el.id+')" style="cursor:pointer;" />';
+        if(el.label) html+='<text x="'+((el.x1+el.x2)/2)+'" y="'+((el.y1+el.y2)/2-5)+'" text-anchor="middle" font-size="10" fill="#888">'+el.label+'</text>';
+      } else if(SYMBOLS[el.type]){
+        var sym=SYMBOLS[el.type];
+        html+='<g onclick="drawSelectEl(event,'+el.id+')" style="cursor:pointer;">';
+        html+=sym.draw(el.x,el.y,sel,el.label);
+        if(el.label&&el.type!=='text') html+='<text x="'+(el.x+(sym.w/2))+'" y="'+(el.y+sym.h+13)+'" text-anchor="middle" font-size="10" fill="'+(sel?'#2a5ba8':'#888')+'">'+el.label+'</text>';
+        html+='</g>';
+      }
+    });
+    // Drawing wire
+    if(_drawing&&_tool==='wire'){
+      html+='<line x1="'+_drawing.x1+'" y1="'+_drawing.y1+'" x2="'+_drawing.x1+'" y2="'+_drawing.y1+'" id="draw-wip" stroke="#2a5ba8" stroke-width="2" stroke-dasharray="5"/>';
+    }
+    html+='</svg>';
+    return html;
+  }
+
+  function snap(v){ return Math.round(v/20)*20; }
+
+  function render(){
+    var toolbar=document.getElementById('draw-toolbar');
+    var canvas=document.getElementById('draw-canvas-wrap');
+    var props=document.getElementById('draw-props');
+    if(toolbar) toolbar.innerHTML=TOOLS.map(function(t){
+      return'<button onclick="drawSetTool(\''+t.id+'\')" title="'+t.label+'" style="padding:6px 9px;border-radius:7px;border:1.5px solid '+((_tool===t.id)?'#2a5ba8':'var(--border)')+';background:'+((_tool===t.id)?'#2a5ba8':'var(--bg)')+';color:'+((_tool===t.id)?'#fff':'var(--fg)')+';font-size:12px;font-weight:600;cursor:pointer;min-width:36px;">'+t.icon+'</button>';
+    }).join(' ');
+    if(canvas) canvas.innerHTML=renderSVG();
+    var sel=_elements.find(function(e){return e.id===_selected;});
+    if(props){
+      if(sel){
+        props.innerHTML='<div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--fg3);margin-bottom:8px;">Selected: '+(SYMBOLS[sel.type]&&SYMBOLS[sel.type].label||sel.type)+'</div>'
+          +'<label style="font-size:12px;font-weight:600;color:var(--fg2);">Label<input type="text" value="'+(sel.label||'')+'" onchange="drawSetLabel(this.value)" style="display:block;width:100%;margin-top:3px;padding:7px 9px;border:1.5px solid var(--border);border-radius:7px;background:var(--bg);color:var(--fg);font-size:12px;box-sizing:border-box;"></label>'
+          +(sel.type==='wire'?'<label style="font-size:12px;font-weight:600;color:var(--fg2);margin-top:8px;display:block;">Cable Size<input type="text" value="'+(sel.cableSize||'')+'" placeholder="e.g. 10mm²" onchange="drawSetCable(this.value)" style="display:block;width:100%;margin-top:3px;padding:7px 9px;border:1.5px solid var(--border);border-radius:7px;background:var(--bg);color:var(--fg);font-size:12px;box-sizing:border-box;"></label>':'')
+          +'<button onclick="drawDelete()" style="margin-top:10px;width:100%;padding:7px;border-radius:7px;border:none;background:#c0392b;color:#fff;font-size:12px;font-weight:700;cursor:pointer;">&#128465; Delete</button>';
+      } else {
+        props.innerHTML='<div style="font-size:12px;color:var(--fg3);line-height:1.6;">Click an element to select it.<br>Right-click to delete.<br><br>Tool: <strong>'+(_tool.charAt(0).toUpperCase()+_tool.slice(1))+'</strong></div>';
+      }
+    }
+    // Wire-in-progress mousemove
+    var svgEl=document.getElementById('draw-canvas');
+    if(svgEl) svgEl.onmousemove=function(e){
+      if(!_drawing||_tool!=='wire')return;
+      var rect=svgEl.getBoundingClientRect();
+      var ex=snap(e.clientX-rect.left),ey=snap(e.clientY-rect.top);
+      var wip=document.getElementById('draw-wip');
+      if(wip){wip.setAttribute('x2',ex);wip.setAttribute('y2',ey);}
+    };
+    if(svgEl) svgEl.oncontextmenu=function(e){e.preventDefault();if(_selected)drawDelete();};
+  }
+
+  window.drawSetTool=function(t){_tool=t;_selected=null;_drawing=null;render();};
+  window.drawSelectEl=function(e,id){e.stopPropagation();_selected=id;render();};
+  window.drawSetLabel=function(v){var el=_elements.find(function(e){return e.id===_selected;});if(el){el.label=v;save();render();}};
+  window.drawSetCable=function(v){var el=_elements.find(function(e){return e.id===_selected;});if(el){el.cableSize=v;el.label=v;save();render();}};
+  window.drawDelete=function(){_elements=_elements.filter(function(e){return e.id!==_selected;});_selected=null;save();render();};
+  window.drawCanvasClick=function(e){
+    var svg=document.getElementById('draw-canvas');
+    if(!svg)return;
+    var rect=svg.getBoundingClientRect();
+    var mx=snap(e.clientX-rect.left),my=snap(e.clientY-rect.top);
+    if(_tool==='select'){_selected=null;render();return;}
+    if(_tool==='wire'){
+      if(!_drawing){_drawing={x1:mx,y1:my};render();}
+      else{_elements.push({id:_nextId++,type:'wire',x1:_drawing.x1,y1:_drawing.y1,x2:mx,y2:my,label:''});_drawing=null;save();render();}
+      return;
+    }
+    if(SYMBOLS[_tool]){
+      var lbl=_tool==='text'?'Label':'';
+      _elements.push({id:_nextId++,type:_tool,x:mx,y:my,label:lbl});
+      save();render();
+    }
+  };
+  window.drawNew=function(){if(!confirm('Clear the canvas and start a new drawing?'))return;_elements=[];_selected=null;_drawing=null;_nextId=1;save();render();};
+  window.drawExportSVG=function(){
+    var svg=document.getElementById('draw-canvas');
+    if(!svg)return;
+    var blob=new Blob([svg.outerHTML],{type:'image/svg+xml'});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a');a.href=url;a.download='electrical-drawing.svg';a.click();URL.revokeObjectURL(url);
+  };
+
+  root.innerHTML='<div style="display:grid;grid-template-columns:1fr 160px;gap:12px;">'
+    +'<div>'
+    +'<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">'
+    +'<div id="draw-toolbar" style="display:flex;gap:5px;flex-wrap:wrap;"></div>'
+    +'<div style="margin-left:auto;display:flex;gap:7px;">'
+    +'<button onclick="drawNew()" style="padding:6px 11px;border-radius:7px;border:1.5px solid var(--border);background:var(--bg);color:var(--fg);font-size:12px;font-weight:600;cursor:pointer;">&#128196; New</button>'
+    +'<button onclick="drawExportSVG()" style="padding:6px 11px;border-radius:7px;border:none;background:#2a5ba8;color:#fff;font-size:12px;font-weight:600;cursor:pointer;">&#11015; SVG</button>'
+    +'</div></div>'
+    +'<div id="draw-canvas-wrap" style="overflow-x:auto;"></div>'
+    +'<div style="font-size:11px;color:var(--fg3);margin-top:7px;">Click to place components. Click-click to draw wires. Click wire/component to select, then edit in panel. Right-click or Delete button to remove.</div>'
+    +'</div>'
+    +'<div>'
+    +'<div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--fg3);margin-bottom:10px;">Properties</div>'
+    +'<div id="draw-props" style="background:var(--bg-alt);border:1px solid var(--border);border-radius:9px;padding:12px;min-height:100px;"></div>'
+    +'</div>'
+    +'</div>';
+
+  render();
+};
+
+/* ── Project Manager ──────────────────────────────────────────────────────── */
+window.pmgrInit = function(){
+  var root = document.getElementById('pmgr-root');
+  if(!root || root.dataset.init) return;
+  root.dataset.init = '1';
+
+  var _projects=[], _activePid=null;
+  var _COLS=['proposal','design','procurement','installation','commissioning','handover','complete'];
+  var _COL_LABELS={proposal:'Proposal',design:'Design',procurement:'Procurement',installation:'Installation',commissioning:'Commissioning',handover:'Handover',complete:'Complete'};
+  var _COL_COLORS={proposal:'#8e44ad',design:'#2a5ba8',procurement:'#e67e22',installation:'#1e8540',commissioning:'#c0392b',handover:'#16a085',complete:'#2c3e50'};
+  var _PRI_COLORS={high:'#c0392b',medium:'#e67e22',low:'#1e8540'};
+
+  try{ var s=localStorage.getItem('biz_pmgr'); if(s){var p=JSON.parse(s);_projects=p.projects||[];_activePid=p.activePid||null;} }catch(e){}
+
+  function save(){ try{localStorage.setItem('biz_pmgr',JSON.stringify({projects:_projects,activePid:_activePid}));}catch(e){} }
+
+  function uid(){ return Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,6); }
+  function proj(){ return _projects.find(function(p){return p.id===_activePid;})||null; }
+
+  function renderProjectList(){
+    var el=document.getElementById('pmgr-plist');
+    if(!el)return;
+    var total=_projects.length;
+    var active=_projects.filter(function(p){return p.status!=='complete';}).length;
+    var html='<div style="font-size:11px;color:var(--fg3);margin-bottom:8px;">'+total+' projects · '+active+' active</div>';
+    _projects.forEach(function(p){
+      var isSel=(p.id===_activePid);
+      var tasks=p.tasks||[];
+      var done=tasks.filter(function(t){return t.col==='complete';}).length;
+      html+='<div onclick="pmgrSelectProj(\''+p.id+'\')" style="padding:10px 12px;border-radius:9px;border:1.5px solid '+(isSel?'var(--amb)':'var(--border)')+';background:'+(isSel?'rgba(42,91,168,.07)':'var(--bg)')+';margin-bottom:7px;cursor:pointer;">'
+        +'<div style="font-size:13px;font-weight:700;color:var(--fg);">'+p.name+'</div>'
+        +'<div style="font-size:11px;color:var(--fg3);margin-top:2px;">'+p.client+' · '+(_COL_LABELS[p.stage]||p.stage)+'</div>'
+        +'<div style="font-size:11px;color:var(--fg3);">'+done+'/'+tasks.length+' tasks done</div>'
+        +(p.budget?'<div style="font-size:11px;color:#1e8540;margin-top:2px;">R '+parseFloat(p.budget).toLocaleString()+'</div>':'')
+        +'</div>';
+    });
+    html+='<button onclick="pmgrNewProj()" style="width:100%;padding:9px;border-radius:8px;border:2px dashed var(--border);background:transparent;color:var(--fg3);font-size:12px;font-weight:600;cursor:pointer;margin-top:4px;">+ New Project</button>';
+    el.innerHTML=html;
+  }
+
+  function renderBoard(){
+    var el=document.getElementById('pmgr-board');
+    if(!el)return;
+    var p=proj();
+    if(!p){el.innerHTML='<div style="text-align:center;padding:40px;color:var(--fg3);font-size:13px;">Select or create a project to view its board.</div>';return;}
+    var tasks=p.tasks||[];
+    var html='<div style="margin-bottom:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">'
+      +'<div><div style="font-size:17px;font-weight:800;color:var(--fg);">'+p.name+'</div>'
+      +'<div style="font-size:12px;color:var(--fg3);">'+p.client+(p.type?' · '+p.type:'')+(p.start?' · Started '+p.start:'')+'</div></div>'
+      +'<div style="margin-left:auto;display:flex;gap:7px;">'
+      +'<button onclick="pmgrAddTask()" style="padding:7px 13px;border-radius:7px;border:none;background:#1e8540;color:#fff;font-size:12px;font-weight:700;cursor:pointer;">+ Task</button>'
+      +'<button onclick="pmgrEditProj()" style="padding:7px 13px;border-radius:7px;border:1.5px solid var(--border);background:var(--bg);color:var(--fg);font-size:12px;font-weight:600;cursor:pointer;">&#9881;&#65039; Edit</button>'
+      +'<button onclick="pmgrDeleteProj()" style="padding:7px 13px;border-radius:7px;border:none;background:#c0392b;color:#fff;font-size:12px;font-weight:700;cursor:pointer;">&#128465;</button>'
+      +'</div></div>'
+      +'<div style="display:grid;grid-template-columns:repeat('+_COLS.length+',minmax(130px,1fr));gap:8px;overflow-x:auto;">';
+    _COLS.forEach(function(col){
+      var colTasks=tasks.filter(function(t){return t.col===col;});
+      var cc=_COL_COLORS[col];
+      html+='<div style="background:var(--bg-alt);border-radius:9px;padding:10px;border-top:3px solid '+cc+';min-height:120px;">'
+        +'<div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:'+cc+';margin-bottom:8px;">'+_COL_LABELS[col]+' <span style="color:var(--fg3);">'+colTasks.length+'</span></div>';
+      colTasks.forEach(function(t){
+        var pc=_PRI_COLORS[t.priority]||'#888';
+        html+='<div style="background:var(--bg);border-radius:7px;padding:9px 10px;margin-bottom:7px;border:1px solid var(--border);cursor:pointer;" onclick="pmgrEditTask(\''+t.id+'\')">'
+          +'<div style="font-size:12.5px;font-weight:700;color:var(--fg);line-height:1.3;">'+t.name+'</div>'
+          +(t.assignee?'<div style="font-size:10.5px;color:var(--fg3);margin-top:3px;">&#128100; '+t.assignee+'</div>':'')
+          +(t.due?'<div style="font-size:10.5px;color:var(--fg3);">&#128197; '+t.due+'</div>':'')
+          +'<div style="margin-top:5px;display:flex;gap:5px;align-items:center;">'
+          +'<span style="font-size:9.5px;padding:2px 7px;border-radius:10px;background:'+pc+'22;color:'+pc+';font-weight:700;">'+( t.priority||'—' )+'</span>'
+          +'<div style="margin-left:auto;display:flex;gap:4px;">';
+        // Prev/next col arrows
+        var ci=_COLS.indexOf(col);
+        if(ci>0) html+='<button onclick="pmgrMoveTask(event,\''+t.id+'\','+(ci-1)+')" style="padding:2px 6px;border-radius:4px;border:1px solid var(--border);background:transparent;cursor:pointer;font-size:10px;" title="Move left">&#8592;</button>';
+        if(ci<_COLS.length-1) html+='<button onclick="pmgrMoveTask(event,\''+t.id+'\','+(ci+1)+')" style="padding:2px 6px;border-radius:4px;border:none;background:'+cc+';color:#fff;cursor:pointer;font-size:10px;" title="Move right">&#8594;</button>';
+        html+='</div></div></div>';
+      });
+      html+='</div>';
+    });
+    html+='</div>';
+    el.innerHTML=html;
+  }
+
+  function render(){ renderProjectList(); renderBoard(); }
+
+  window.pmgrSelectProj=function(id){_activePid=id;save();render();};
+  window.pmgrNewProj=function(){
+    var name=prompt('Project name:'); if(!name)return;
+    var client=prompt('Client name:')||'';
+    var type=prompt('Type (Solar PV / Electrical / Other):')||'Solar PV';
+    var budget=prompt('Budget (R, optional):') || '';
+    var p={id:uid(),name:name,client:client,type:type,budget:budget,start:new Date().toLocaleDateString('en-ZA'),stage:'proposal',tasks:[]};
+    _projects.push(p); _activePid=p.id; save(); render();
+  };
+  window.pmgrEditProj=function(){
+    var p=proj(); if(!p)return;
+    var name=prompt('Project name:',p.name); if(!name)return;
+    p.name=name;
+    p.client=prompt('Client name:',p.client)||p.client;
+    p.type=prompt('Type:',p.type)||p.type;
+    p.budget=prompt('Budget (R):',p.budget)||p.budget;
+    save(); render();
+  };
+  window.pmgrDeleteProj=function(){
+    if(!confirm('Delete this project and all its tasks?'))return;
+    _projects=_projects.filter(function(p){return p.id!==_activePid;});
+    _activePid=_projects.length?_projects[0].id:null;
+    save(); render();
+  };
+  window.pmgrAddTask=function(){
+    var p=proj(); if(!p)return;
+    var name=prompt('Task name:'); if(!name)return;
+    var assignee=prompt('Assign to:')||'';
+    var priority=prompt('Priority (high/medium/low):','medium')||'medium';
+    var due=prompt('Due date (optional):')||'';
+    if(!p.tasks)p.tasks=[];
+    p.tasks.push({id:uid(),name:name,assignee:assignee,priority:priority,due:due,col:'proposal'});
+    save(); render();
+  };
+  window.pmgrEditTask=function(tid){
+    var p=proj(); if(!p)return;
+    var t=(p.tasks||[]).find(function(x){return x.id===tid;}); if(!t)return;
+    var name=prompt('Task name:',t.name); if(!name)return;
+    t.name=name;
+    t.assignee=prompt('Assign to:',t.assignee)||'';
+    t.priority=prompt('Priority (high/medium/low):',t.priority)||'medium';
+    t.due=prompt('Due date:',t.due)||'';
+    if(confirm('Delete this task?')){p.tasks=p.tasks.filter(function(x){return x.id!==tid;});}
+    save(); render();
+  };
+  window.pmgrMoveTask=function(e,tid,colIdx){
+    e.stopPropagation();
+    var p=proj(); if(!p)return;
+    var t=(p.tasks||[]).find(function(x){return x.id===tid;}); if(!t)return;
+    t.col=_COLS[colIdx];
+    save(); render();
+  };
+
+  root.innerHTML='<div style="display:grid;grid-template-columns:220px 1fr;gap:16px;">'
+    +'<div>'
+    +'<div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--fg3);margin-bottom:10px;">&#128203; Projects</div>'
+    +'<div id="pmgr-plist"></div>'
+    +'</div>'
+    +'<div>'
+    +'<div id="pmgr-board"></div>'
+    +'</div>'
+    +'</div>';
+
+  render();
+};
 
 /* ── Dev Queue Panel ─────────────────────────────────────────────────────── */
 window.devQueueInit = function(){
