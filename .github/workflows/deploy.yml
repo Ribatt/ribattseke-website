@@ -26,12 +26,9 @@ jobs:
       - name: Install Wrangler
         run: npm install -g wrangler
 
-      - name: Deploy to Cloudflare Pages
+      - name: Deploy to Cloudflare Workers
         env:
           CLOUDFLARE_API_TOKEN: ${{ github.event.inputs.cf_token || secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ github.event.inputs.cf_account || secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          wrangler pages deploy . \
-            --project-name ribattseke-website \
-            --branch main \
-            --commit-dirty=true
+          wrangler deploy --name ribattseke-website
