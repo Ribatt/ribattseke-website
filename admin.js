@@ -190,6 +190,19 @@ function lmsAdmPinSubmit(){
   if(btoa(val)!==ADM_CORRECT){ if(err) err.textContent='Incorrect PIN. Try again.'; inp.value=''; inp.focus(); return; }
   var ov=document.getElementById('lms-adm-pin-overlay');
   if(ov) ov.remove();
+  /* Switch to admin view FIRST, then populate it */
+  if(typeof lmsShowView==='function') lmsShowView('lms-admin');
+  /* Reset hub to home main menu */
+  setTimeout(function(){
+    var nav=document.getElementById('hub-nav-v');
+    if(nav) nav.style.display='none';
+    document.querySelectorAll('.hub-section').forEach(function(s){s.style.display='none';s.classList.remove('active');});
+    var home=document.getElementById('hub-home');
+    if(home){home.style.display='block';home.classList.add('active');}
+    /* Show signed-in email in header */
+    var emailLabel=document.getElementById('lms-admin-email-label');
+    if(emailLabel) emailLabel.textContent='Signed in as '+emailVal;
+  },1);
   lmsOpenAdmin();
 }
 
