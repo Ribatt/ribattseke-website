@@ -68,7 +68,7 @@
               <svg width="30" height="30" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><text x="30" y="23" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#fff" letter-spacing="1">RT</text><line x1="14" y1="28" x2="46" y2="28" stroke="rgba(255,255,255,0.6)" stroke-width="1.2"/><text x="30" y="40" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="400" fill="rgba(255,255,255,0.85)" letter-spacing="2">TSEKE</text></svg>
             </div>
             <div class="lms-portal-name">Create Your Account</div>
-            <div class="lms-portal-sub">Tseke sends your access key via WhatsApp once confirmed</div>
+            <div class="lms-portal-sub">Tseke will confirm your registration via WhatsApp</div>
           </div>
           <div class="lms-portal-card">
 
@@ -84,7 +84,7 @@
               </div>
             </div>
 
-            <label class="lms-label" style="margin-top:12px;">Cell number * <span style="font-weight:400;color:var(--fg3);font-size:11px;">(WhatsApp — your key arrives here)</span></label>
+            <label class="lms-label" style="margin-top:12px;">Cell number * <span style="font-weight:400;color:var(--fg3);font-size:11px;">(WhatsApp — Tseke will reach you here)</span></label>
             <input class="lms-input" id="lms-su-cell" type="tel" placeholder="e.g. 082 456 7890" autocomplete="tel">
 
             <label class="lms-label" style="margin-top:12px;">Email address *</label>
@@ -142,12 +142,12 @@
               <svg width="30" height="30" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><text x="30" y="23" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#fff" letter-spacing="1">RT</text><line x1="14" y1="28" x2="46" y2="28" stroke="rgba(255,255,255,0.6)" stroke-width="1.2"/><text x="30" y="40" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="400" fill="rgba(255,255,255,0.85)" letter-spacing="2">TSEKE</text></svg>
             </div>
             <div class="lms-portal-name">Sign In</div>
-            <div class="lms-portal-sub">Username / PIN or Access Key</div>
+            <div class="lms-portal-sub">Sign in with your username and PIN</div>
           </div>
           <div class="lms-portal-card">
             <label class="lms-label">Email / Username</label>
             <input class="lms-input" id="lms-u" type="text" placeholder="Your email or username" autocomplete="username" autocapitalize="none">
-            <label class="lms-label">PIN <span style="font-size:12px;color:#9ca3af;font-weight:400;">(numeric — not your RTT key)</span></label>
+            <label class="lms-label">PIN</label>
             <div style="position:relative;">
               <input class="lms-input" id="lms-p" type="password" placeholder="Numeric PIN you chose at sign-up" autocomplete="current-password" style="padding-right:46px;">
               <button type="button" onclick="(function(btn){var i=document.getElementById('lms-p');if(!i)return;i.type=i.type==='password'?'text':'password';btn.textContent=i.type==='password'?'👁':'🙈';}).call(this)" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:17px;padding:4px;line-height:1;color:#6b7280;">👁</button>
@@ -167,18 +167,6 @@
               </div>
             </details>
 
-            <div style="margin:18px 0 14px;display:flex;align-items:center;gap:10px;">
-              <span style="flex:1;height:1px;background:#e5e7eb;"></span>
-              <span style="font-size:12px;color:#9ca3af;white-space:nowrap;">or use your Access Key</span>
-              <span style="flex:1;height:1px;background:#e5e7eb;"></span>
-            </div>
-
-            <label class="lms-label">Your first name</label>
-            <input class="lms-input" id="lms-key-name" type="text" placeholder="e.g. Khanyisile" autocomplete="given-name" autocapitalize="words">
-            <label class="lms-label">Access Key</label>
-            <input class="lms-input" id="lms-key-input" type="text" placeholder="Enter your Access Key" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.04em;" oninput="this.value=this.value.toUpperCase()">
-            <div class="lms-err" id="lms-key-err"></div>
-            <button type="button" class="lms-btn-sec" onclick="lmsSigninByKey()" style="font-weight:700;border-color:#1E8540;color:#1E8540;">Sign in with Access Key</button>
             <button type="button" class="lms-btn-sec" onclick="lmsShowView('lms-login')">&#8592; Back to main sign in</button>
           </div>
           <div style="text-align:center;padding:14px 0 4px;font-size:10.5px;color:rgba(0,0,0,.35);">ribattseke.co.za</div>
@@ -274,7 +262,7 @@
             <!-- Free intro segment teaser -->
             <div style="padding:13px 14px;background:rgba(30,133,64,.06);border:1.5px solid rgba(30,133,64,.18);border-radius:10px;margin-bottom:10px;">
               <div style="font-weight:700;font-size:13px;margin-bottom:3px;">&#128218; Study Platform — Preview</div>
-              <div style="font-size:11.5px;color:var(--fg3);line-height:1.6;margin-bottom:8px;">Once your companion is assigned you get: interactive study notes for every DHET topic, quizzes after each segment, an Exam Predictor, and a full ECSA registration workspace (ECSA track).</div>
+              <div style="font-size:11.5px;color:var(--fg3);line-height:1.6;margin-bottom:8px;">Once your companion is assigned you get: interactive study notes for every Installation Rules topic, quizzes after each segment, an Exam Predictor, and a full ECSA registration workspace (ECSA track).</div>
               <div style="display:flex;flex-wrap:wrap;gap:6px;">
                 <span style="font-size:11px;background:var(--bg);border:1px solid var(--border);border-radius:5px;padding:3px 8px;font-weight:600;">&#9989; IR Companion</span>
                 <span style="font-size:11px;background:var(--bg);border:1px solid var(--border);border-radius:5px;padding:3px 8px;font-weight:600;">&#9989; ECSA Companion</span>
@@ -293,7 +281,7 @@
         <div class="lms-card">
           <div id="lms-pay-atvet-block">
             <h3>Africa TVET College student</h3>
-            <p style="font-size:12.5px;color:var(--fg2);line-height:1.6;margin-bottom:12px;">Your cohort key gives you <strong>free platform access</strong>. Two optional extras below.</p>
+            <p style="font-size:12.5px;color:var(--fg2);line-height:1.6;margin-bottom:12px;">Your cohort enrolment gives you <strong>free platform access</strong>. Two optional extras below.</p>
 
             <!-- PDF Study Guide (any amount — pay what you can) -->
             <div class="lms-tier-box" style="margin-bottom:12px;border-color:var(--amb);">
@@ -366,7 +354,7 @@
 
           <div id="lms-pay-regular-block" style="display:none;">
             <h3>Choose your companion</h3>
-            <p style="font-size:12.5px;color:var(--fg2);line-height:1.6;margin-bottom:8px;">Session recordings are <strong>free on YouTube</strong>. These companions add quizzes, study notes and worked examples on the platform. Tseke will WhatsApp your personal key once confirmed.</p>
+            <p style="font-size:12.5px;color:var(--fg2);line-height:1.6;margin-bottom:8px;">Session recordings are <strong>free on YouTube</strong>. These companions add quizzes, study notes and worked examples on the platform. Tseke will assign your companion after confirming your registration.</p>
             <div class="lms-tier-box" style="margin-bottom:12px;cursor:pointer;" onclick="lmsRegularTier('full')">
               <div style="display:flex;justify-content:space-between;align-items:center;">
                 <span class="tier-tag paid">Installation Rules Companion</span>
@@ -464,7 +452,7 @@
       <div id="lms-paywall" class="lms-view">
         <div class="lms-paywall-card">
           <h3>Study access &amp; pricing</h3>
-          <p style="font-size:13px;color:var(--fg2);margin:0 0 16px;line-height:1.6;">Session recordings are free on YouTube. The Study platform adds quizzes, session notes, progress tracking and worked examples. Choose the tier that suits you — Tseke will send your personal key via WhatsApp once confirmed.</p>
+          <p style="font-size:13px;color:var(--fg2);margin:0 0 16px;line-height:1.6;">Session recordings are free on YouTube. The Study platform adds quizzes, session notes, progress tracking and worked examples. Choose the tier that suits you — Tseke will assign your companion after confirming your registration.</p>
 
           <!-- Tier 0: Free YouTube recordings -->
           <div class="lms-tier-box" style="border-color:#c4302b;margin-bottom:12px;">
@@ -489,7 +477,7 @@
               <li>All quizzes, session study notes, worked examples</li>
               <li>Lifetime platform access — no expiry</li>
               <li>WhatsApp support from Tseke after purchase</li>
-              <li style="color:var(--amb);font-weight:600;">WhatsApp Tseke to arrange payment and receive your key: 072 474 8888</li>
+              <li style="color:var(--amb);font-weight:600;">WhatsApp Tseke to arrange payment: 072 474 8888</li>
             </ul>
             <p style="margin-top:8px;font-size:12.5px;"><strong>EFT payment details on request — WhatsApp:</strong> 072 474 8888</p>
           </div>
@@ -508,8 +496,7 @@
             <p style="margin-top:8px;font-size:12.5px;"><strong>WhatsApp for a quote:</strong> 072 474 8888</p>
           </div>
 
-          <p style="font-size:11.5px;color:var(--fg3);margin:12px 0 4px;text-align:center;line-height:1.5;">Keys are issued personally by Tseke via WhatsApp. When you upgrade, your existing key is updated — no new key needed. Payment reference: your name and cell number.</p>
-          <button class="lms-btn-sec" onclick="lmsShowView('lms-access')" style="margin-top:4px;">I already have a key</button>
+          <p style="font-size:11.5px;color:var(--fg3);margin:12px 0 4px;text-align:center;line-height:1.5;">Payment reference: your name and cell number. Tseke will confirm and assign your companion after payment is verified.</p>
           <button class="lms-btn-sec" onclick="lmsShowView('lms-login')">Back to sign in</button>
         </div>
       </div>
@@ -1251,7 +1238,7 @@
             }
 
             var SEG_CONTENT={
-              1:'<p><strong>INSTALLATION RULES STUDY COMPANION — eBOOK 00</strong><br>Orientation &amp; Regulatory Framework<br>DHET Programme No. 51108848 · South African Electrical Installation Rules<br>Edition 1 · Nov 2025 · Riba T Tseke</p><h4 style="margin:12px 0 4px;">About the Author</h4><p>Riba T Tseke is an Installation Electrician with approximately a decade of post-apprenticeship experience in electrical contracting, renewable energy engineering, and technical training. He has lectured Installation Rules (Paper 1 and Paper 2) to cohorts across South Africa and is the author of this study companion series. His trade test was completed through the Mining Qualifications Authority (MQA) under QCTO, and he holds the National Diploma in Electrical Engineering (NQF 6) from UNISA.</p><h4 style="margin:12px 0 4px;">Acknowledgements</h4><p><strong>Thabo Ndlovu Pr Eng</strong> undertook a detailed technical review of this material and brought to it the full weight of his professional engineering perspective. He challenged, with considerable persistence and precision, the treatment of the regulatory hierarchy, the relationship between the OHS Act and its subordinate instruments, and the basis of protection philosophy as it applies to low-voltage installations. The resulting arguments were the kind that improve a document rather than merely contest it. The author is grateful for his candour, his rigour, and his refusal to accept imprecision. Any technical errors that remain are solely the author\'s own.</p><p><strong>Humphrey Thekwane Nkadimeng, Installation Electrician</strong>, reviewed this material from the perspective of the working registered person in the field. His observations were grounded in the kind of practical experience that does not come from textbooks — the daily reality of inspections, test results that do not behave as the formula predicts, and examination questions that reveal gaps between classroom understanding and site competence. His questions were uncomfortable in the best possible way, and several sections were rewritten because of them.</p><h4 style="margin:12px 0 4px;">Organisations Acknowledged</h4><p>ECA(SA) — Electrical Contractors Association of South Africa · SAIEE — South African Institute of Electrical Engineers · AREP — Association for Renewable Energy Practitioners · EWSETA — Energy and Water Sector Education and Training Authority · CETA — Construction Education and Training Authority</p><p><em>The organisations listed above are acknowledged for general professional context. Their listing does not imply endorsement of this publication, nor any formal affiliation between those organisations and this study companion.</em></p><h4 style="margin:12px 0 4px;">Legal Notice</h4><p>© 2026 Riba T Tseke. This study companion is produced for educational guidance only. It does not replace the official DHET syllabus documents, the OHS Act 85 of 1993, or the referenced SANS standards. Candidates must consult the latest official publications and the DHET examination bulletin for binding requirements. All SANS clause references apply to SANS 10142-1 Edition 3.3 unless otherwise stated.</p>',
+              1:'<p><strong>INSTALLATION RULES STUDY COMPANION — eBOOK 00</strong><br>Orientation &amp; Regulatory Framework<br>South African Electrical Installation Rules (SANS 10142-1)<br>Edition 1 · Nov 2025 · Riba T Tseke</p><h4 style="margin:12px 0 4px;">About the Author</h4><p>Riba T Tseke is an Installation Electrician with approximately a decade of post-apprenticeship experience in electrical contracting, renewable energy engineering, and technical training. He has lectured Installation Rules (Paper 1 and Paper 2) to cohorts across South Africa and is the author of this study companion series. His trade test was completed through the Mining Qualifications Authority (MQA) under QCTO, and he holds the National Diploma in Electrical Engineering (NQF 6) from UNISA.</p><h4 style="margin:12px 0 4px;">Acknowledgements</h4><p><strong>Thabo Ndlovu Pr Eng</strong> undertook a detailed technical review of this material and brought to it the full weight of his professional engineering perspective. He challenged, with considerable persistence and precision, the treatment of the regulatory hierarchy, the relationship between the OHS Act and its subordinate instruments, and the basis of protection philosophy as it applies to low-voltage installations. The resulting arguments were the kind that improve a document rather than merely contest it. The author is grateful for his candour, his rigour, and his refusal to accept imprecision. Any technical errors that remain are solely the author\'s own.</p><p><strong>Humphrey Thekwane Nkadimeng, Installation Electrician</strong>, reviewed this material from the perspective of the working registered person in the field. His observations were grounded in the kind of practical experience that does not come from textbooks — the daily reality of inspections, test results that do not behave as the formula predicts, and examination questions that reveal gaps between classroom understanding and site competence. His questions were uncomfortable in the best possible way, and several sections were rewritten because of them.</p><h4 style="margin:12px 0 4px;">Organisations Acknowledged</h4><p>ECA(SA) — Electrical Contractors Association of South Africa · SAIEE — South African Institute of Electrical Engineers · AREP — Association for Renewable Energy Practitioners · EWSETA — Energy and Water Sector Education and Training Authority · CETA — Construction Education and Training Authority</p><p><em>The organisations listed above are acknowledged for general professional context. Their listing does not imply endorsement of this publication, nor any formal affiliation between those organisations and this study companion.</em></p><h4 style="margin:12px 0 4px;">Legal Notice</h4><p>© 2026 Riba T Tseke. This study companion is produced for educational guidance only. It does not replace the official DHET syllabus documents, the OHS Act 85 of 1993, or the referenced SANS standards. Candidates must consult the latest official publications and the DHET examination bulletin for binding requirements. All SANS clause references apply to SANS 10142-1 Edition 3.3 unless otherwise stated.</p>',
 
               2:'<h4 style="margin:0 0 8px;">1 — Scope</h4><p>This eBook provides orientation material for candidates registered for the Department of Higher Education and Training (DHET) Installation Rules examination, Programme No. 51108848. It covers the regulatory ecosystem, registration categories, examination structure, and the structure of SANS 10142-1, preparing candidates to engage with the technical content that follows in eBooks 01 through 10.</p><p>This eBook does not cover the technical installation requirements of SANS 10142-1. Those are addressed in the Level 3 (Paper 1) and Level 4 (Paper 2) eBooks respectively. The Specialised Electrical Installation Codes (Programme No. 51108849) are outside the scope of this study series and are addressed in a separate companion.</p><p><strong>WHO THIS EBOOK IS FOR:</strong> Trade-tested electricians who have completed their apprenticeship and are preparing to register with the Department of Employment and Labour (DoEL) as an Installation Electrician. It assumes no prior knowledge of the examination structure or the South African standards framework.</p><h4 style="margin:12px 0 8px;">2 — Normative References</h4><p>The following documents are referenced throughout this eBook. For dated references, only the edition cited applies. For undated references, the latest edition applies.</p><p><em>SABS retains copyright in all SANS publications under the Standards Act 8 of 2008. Clause descriptions in this study companion are paraphrased summaries for educational orientation only. Official copies of all standards must be obtained directly from SABS.</em></p><table style="width:100%;border-collapse:collapse;font-size:12px;margin-bottom:10px;"><tr style="background:rgba(30,133,64,.08);"><th style="padding:5px 8px;text-align:left;border:1px solid var(--border);">Reference</th><th style="padding:5px 8px;text-align:left;border:1px solid var(--border);">Full title</th></tr><tr><td style="padding:5px 8px;border:1px solid var(--border);font-weight:700;">OHS Act 85/1993</td><td style="padding:5px 8px;border:1px solid var(--border);">Occupational Health and Safety Act 85 of 1993</td></tr><tr style="background:var(--bg-alt);"><td style="padding:5px 8px;border:1px solid var(--border);font-weight:700;">EIR 2009</td><td style="padding:5px 8px;border:1px solid var(--border);">Electrical Installation Regulations, 2009 (promulgated under the OHS Act)</td></tr><tr><td style="padding:5px 8px;border:1px solid var(--border);font-weight:700;">EMR 2011</td><td style="padding:5px 8px;border:1px solid var(--border);">Electrical Machinery Regulations, 2011 (promulgated under the OHS Act)</td></tr><tr style="background:var(--bg-alt);"><td style="padding:5px 8px;border:1px solid var(--border);font-weight:700;">EPA 46/2000</td><td style="padding:5px 8px;border:1px solid var(--border);">Engineering Profession Act 46 of 2000</td></tr><tr><td style="padding:5px 8px;border:1px solid var(--border);font-weight:700;">SANS 10142-1 Ed 3.3</td><td style="padding:5px 8px;border:1px solid var(--border);">The wiring of premises — Part 1: Low-voltage installations. Edition 3.3 (Amendment 3) was gazetted June 2026. Edition 3.2 remains in force under a 12-month parallel test-report transition window expiring June 2027. Examination questions are set against Ed. 3.3 from the 2026/2027 sitting cycle.</td></tr></table><h4 style="margin:12px 0 8px;">3 — Definitions</h4><table style="width:100%;border-collapse:collapse;font-size:12px;"><tr><td style="padding:6px 8px;border:1px solid var(--border);font-weight:700;width:30%;">CoC</td><td style="padding:6px 8px;border:1px solid var(--border);">Certificate of Compliance — a legal document comprising Annexure 1 (affidavit attesting that an electrical installation complies with the prescribed standards) and the associated Test Report. Issued by a registered person after conducting all prescribed inspections and tests.</td></tr><tr style="background:var(--bg-alt);"><td style="padding:6px 8px;border:1px solid var(--border);font-weight:700;">Registered person</td><td style="padding:6px 8px;border:1px solid var(--border);">A person registered with the DoEL under the Electrical Installation Regulations to perform electrical installation work in one or more registration categories (SPT, IE, or MIE).</td></tr><tr><td style="padding:6px 8px;border:1px solid var(--border);font-weight:700;">Installation work</td><td style="padding:6px 8px;border:1px solid var(--border);">Any activity, construction, modification, maintenance, repair, inspection, or testing of an electrical installation as defined in Regulation 1 of the EIR.</td></tr><tr style="background:var(--bg-alt);"><td style="padding:6px 8px;border:1px solid var(--border);font-weight:700;">SANS code</td><td style="padding:6px 8px;border:1px solid var(--border);">A South African National Standard published by the South African Bureau of Standards (SABS) on behalf of the DTIC. A SANS code is a voluntary standard unless incorporated by reference into a statute or regulation, at which point it carries the force of law.</td></tr></table><h4 style="margin:12px 0 8px;">3.2 — Abbreviations</h4><p>AIA — Approved Inspection Authority &nbsp;·&nbsp; DHET — Department of Higher Education and Training &nbsp;·&nbsp; DoEL — Department of Employment and Labour &nbsp;·&nbsp; ECSA — Engineering Council of South Africa &nbsp;·&nbsp; EIR — Electrical Installation Regulations &nbsp;·&nbsp; EMR — Electrical Machinery Regulations &nbsp;·&nbsp; IE — Installation Electrician &nbsp;·&nbsp; MIE — Master Installation Electrician &nbsp;·&nbsp; OHS Act — Occupational Health and Safety Act 85 of 1993 &nbsp;·&nbsp; PSCC — Prospective Short-Circuit Current &nbsp;·&nbsp; SABS — South African Bureau of Standards &nbsp;·&nbsp; SANS — South African National Standard &nbsp;·&nbsp; SPT — Electrical Tester for Single Phase</p>',
 
@@ -7813,7 +7800,7 @@ function lmsDoSignup(){
   if(!surname){err.textContent='Please enter your surname.';return;}
   if(!u){err.textContent='Please choose a username.';return;}
   if(u.length<3){err.textContent='Username must be at least 3 characters.';return;}
-  if(!cell){err.textContent='Please enter your cell number so Tseke can WhatsApp your key.';return;}
+  if(!cell){err.textContent='Please enter your cell number so Tseke can reach you on WhatsApp.';return;}
   if(!email){err.textContent='Please enter your email address.';return;}
   if(!p||p.length<3){err.textContent='PIN must be at least 3 characters.';return;}
   // Duplicate username check
@@ -7891,7 +7878,7 @@ function _lmsShowDuplicatePopup(cell){
   bg.innerHTML='<div style="background:var(--surface,#fff);border-radius:14px;padding:24px;max-width:340px;width:100%;text-align:center;box-shadow:0 8px 32px rgba(0,0,0,.18);">'
     +'<div style="font-size:36px;margin-bottom:10px;">📱</div>'
     +'<h3 style="margin:0 0 10px;font-size:17px;">Already registered</h3>'
-    +'<p style="font-size:13px;color:var(--fg2,#555);line-height:1.6;margin-bottom:18px;">It looks like this username or phone number has already been registered. Follow up with Tseke on WhatsApp to get your access key.</p>'
+    +'<p style="font-size:13px;color:var(--fg2,#555);line-height:1.6;margin-bottom:18px;">It looks like this username or phone number has already been registered. Sign in with your username and PIN, or WhatsApp Tseke on 072 474 8888 if you need help.</p>'
     +'<a href="'+waLink+'" target="_blank" style="display:block;background:#25D366;color:#fff;border-radius:9px;padding:12px;font-weight:700;font-size:14px;text-decoration:none;margin-bottom:10px;">💬 Follow up on WhatsApp</a>'
     +'<button onclick="this.closest(\'.biz-modal-bg\').remove()" style="background:none;border:none;color:var(--fg2,#555);font-size:13px;cursor:pointer;padding:6px;">Close</button>'
     +'</div>';
@@ -8039,7 +8026,7 @@ function _lmsGoAwaiting(){
   var am=document.getElementById('lms-await-msg');
   var au=document.getElementById('lms-await-u');
   var ap=document.getElementById('lms-await-p');
-  if(am) am.textContent='Account created for '+u+'. Tseke will WhatsApp '+cell+' with your access key. Come back and sign in once you receive it.';
+  if(am) am.textContent='Account created for '+u+'. Tseke will WhatsApp '+cell+' to confirm your registration. Sign in any time while you wait.';
   if(au) au.textContent=u;
   if(ap) ap.textContent=p;
   lmsShowView('lms-awaiting');
