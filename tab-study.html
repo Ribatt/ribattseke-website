@@ -12661,8 +12661,8 @@ function _ecsaS2Review(id){
   if(!p.outcomes||p.outcomes.length===0)issues.push({sev:'incomplete',msg:'No ECSA Outcomes selected for this period. Tick the Outcomes (C1–C11) covered by this experience.'});
 
   var ready=issues.length===0;
-  var html='<div style="border-radius:9px;border:1.5px solid '+(ready?'#145a2e':issues.some(function(i){return i.sev==='incomplete';}))?'#c0392b':'#e67e22')+';padding:12px 14px;">'
-    +'<div style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;color:'+(ready?'#145a2e':issues.some(function(i){return i.sev==='incomplete';}))?'#c0392b':'#e67e22')+'">'
+  var html='<div style="border-radius:9px;border:1.5px solid '+(ready?'#145a2e':issues.some(function(i){return i.sev==='incomplete';})?'#c0392b':'#e67e22')+';padding:12px 14px;">'
+    +'<div style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;color:'+(ready?'#145a2e':issues.some(function(i){return i.sev==='incomplete';})?'#c0392b':'#e67e22')+'">'
     +'&#128270; AI Diagnostic Result — '+(ready?'&#10003; Ready':'&#9888; What to Change')+'</div>';
   if(ready){html+='<div style="font-size:13px;color:#145a2e;">All word limits and format checks pass. Review your content for authenticity and first-person specificity before submission.</div>';}
   else{
@@ -12702,8 +12702,8 @@ function _ecsaS3Review(n){
     }
   });
   var ready=issues.length===0;
-  var html='<div style="border-radius:9px;border:1.5px solid '+(ready?'#145a2e':issues.some(function(i){return i.sev==='incomplete';}))?'#c0392b':'#e67e22')+';padding:12px 14px;">'
-    +'<div style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;color:'+(ready?'#145a2e':issues.some(function(i){return i.sev==='incomplete';}))?'#c0392b':'#e67e22')+'">'
+  var html='<div style="border-radius:9px;border:1.5px solid '+(ready?'#145a2e':issues.some(function(i){return i.sev==='incomplete';})?'#c0392b':'#e67e22')+';padding:12px 14px;">'
+    +'<div style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;color:'+(ready?'#145a2e':issues.some(function(i){return i.sev==='incomplete';})?'#c0392b':'#e67e22')+'">'
     +'&#128270; Outcome '+n+' Diagnostic — '+(ready?'&#10003; Ready':'&#9888; What to Change')+'</div>';
   if(ready){html+='<div style="font-size:13px;color:#145a2e;">Outcome '+n+' word checks pass. Confirm specific engineering acts, standards and design decisions are present before submission.</div>';}
   else{html+=issues.map(function(iss){var col=iss.sev==='incomplete'?'#c0392b':'#e67e22';return '<div style="display:flex;gap:8px;margin-bottom:7px;font-size:12.5px;color:var(--fg2);line-height:1.6;"><span style="color:'+col+';flex-shrink:0;font-weight:800;">'+(iss.sev==='incomplete'?'&#10005;':'&#9888;')+'</span><span>'+iss.msg+'</span></div>';}).join('');}
