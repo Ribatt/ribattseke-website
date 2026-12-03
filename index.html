@@ -13,15 +13,15 @@
 .lms-wrap{max-width:520px;margin:0 auto;}
 .lms-view{display:none;}
 .lms-view.active{display:block;}
-/* ── Login Shell (page wrapper) ── */
-.lms-login-shell{background:#0d4f26;min-height:200px;padding:0 0 32px;max-width:520px;margin:0 auto;border-radius:14px;overflow:hidden;}
-/* ── Portal header band inside shell ── */
-.lms-portal-band{background:#0d4f26;padding:28px 28px 20px;text-align:center;border-bottom:3px solid rgba(255,255,255,.12);}
-.lms-portal-band .lms-portal-logo{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;}
-.lms-portal-band .lms-portal-name{font-size:19px;font-weight:800;color:#fff;letter-spacing:-.01em;}
-.lms-portal-band .lms-portal-sub{font-size:11.5px;color:rgba(255,255,255,.65);letter-spacing:.05em;text-transform:uppercase;margin-top:3px;}
+/* ── Login Shell — Apple-style white card ── */
+.lms-login-shell{background:#fff;max-width:460px;margin:0 auto;border-radius:18px;overflow:hidden;box-shadow:0 2px 24px rgba(0,0,0,.08),0 1px 4px rgba(0,0,0,.04);}
+/* ── Portal header band — clean white top ── */
+.lms-portal-band{background:#fff;padding:36px 32px 20px;text-align:center;border-bottom:1px solid #f0f0f0;}
+.lms-portal-band .lms-portal-logo{width:60px;height:60px;border-radius:14px;background:#1E8540;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;box-shadow:0 4px 12px rgba(30,133,64,.25);}
+.lms-portal-band .lms-portal-name{font-size:20px;font-weight:700;color:#1d1d1f;letter-spacing:-.02em;}
+.lms-portal-band .lms-portal-sub{font-size:13px;color:#6e6e73;margin-top:4px;font-weight:400;}
 /* ── White card inside shell ── */
-.lms-portal-card{background:#fff;margin:0;padding:28px 28px 24px;border-radius:0 0 14px 14px;}
+.lms-portal-card{background:#fff;margin:0;padding:28px 32px 24px;}
 /* ── Keep .lms-card for other views that use it ── */
 .lms-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:28px 24px;max-width:520px;margin:0 auto;box-shadow:0 4px 24px rgba(0,0,0,.09);}
 .lms-card h3{font-size:18px;font-weight:700;margin:0 0 6px;color:#0F0F0F;}
@@ -157,9 +157,9 @@ select.lms-input{cursor:pointer;}
 .lms-tier-box .tier-tag{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:10px;margin-bottom:6px;letter-spacing:.05em;}
 .tier-tag.cohort{background:rgba(30,133,64,.12);color:var(--amb);}
 .tier-tag.paid{background:rgba(30,100,180,.12);color:#1a64b4;}
-/* ===== ADMIN PANEL ===== */
-.lms-admin-hdr{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border);}
-.lms-admin-hdr h3{margin:0;font-size:16px;}
+/* ===== ADMIN PANEL — Apple-style ===== */
+.lms-admin-hdr{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-bottom:20px;padding:16px 20px;background:var(--surface);border-radius:14px;border:1px solid var(--border);box-shadow:0 1px 4px rgba(0,0,0,.04);}
+.lms-admin-hdr h3{margin:0;font-size:15px;font-weight:700;color:var(--fg);}
 /* Ensure no student dashboard elements bleed into admin view */
 #lms-admin #lms-dash-name,
 #lms-admin #lms-dash-sub,
@@ -199,8 +199,8 @@ select.lms-input{cursor:pointer;}
 .hub-nav-btn.active{background:var(--amb);color:#fff;border-color:var(--amb);}
 /* Vertical accordion nav */
 .hub-nav-v{display:flex;flex-direction:column;gap:4px;margin-bottom:18px;}
-.hub-acc{border-radius:10px;overflow:hidden;border:1px solid var(--border);}
-.hub-acc-hdr{width:100%;display:flex;justify-content:space-between;align-items:center;padding:13px 16px;font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:var(--bg-alt);color:var(--fg);border:none;cursor:pointer;text-align:left;transition:background .15s;}
+.hub-acc{border-radius:12px;overflow:hidden;border:1px solid var(--border);box-shadow:0 1px 3px rgba(0,0,0,.03);}
+.hub-acc-hdr{width:100%;display:flex;justify-content:space-between;align-items:center;padding:13px 16px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--bg-alt);color:var(--fg);border:none;cursor:pointer;text-align:left;transition:background .15s;}
 .hub-acc-hdr:hover{background:rgba(var(--amb-rgb,30,133,64),.08);}
 .hub-acc-arrow{font-size:10px;color:var(--fg3);transition:transform .2s;}
 .hub-acc.hub-acc-open .hub-acc-arrow{transform:rotate(180deg);}
@@ -213,26 +213,26 @@ select.lms-input{cursor:pointer;}
 .lms-course-card:hover{box-shadow:0 6px 24px rgba(0,0,0,.12);transform:translateY(-2px);border-color:var(--amb);}
 .hub-sec-back{display:flex;align-items:center;gap:8px;margin-bottom:16px;padding:10px 14px;background:var(--bg-alt);border-radius:9px;border:1px solid var(--border);cursor:pointer;font-size:12px;font-weight:700;color:var(--fg2);letter-spacing:.03em;width:100%;text-align:left;transition:background .15s;}
 .hub-sec-back:hover{background:rgba(var(--amb-rgb,30,133,64),.08);}
-/* Hub accordion group accent colors */
-#hnacc-design .hub-acc-hdr{background:#1a2f4a;color:#7bbfff;border-left:3px solid #3a8ee6;}
-#hnacc-compliance .hub-acc-hdr{background:#2d1f3d;color:#c49bff;border-left:3px solid #9b59d8;}
-#hnacc-people .hub-acc-hdr{background:#1f3028;color:#7dd9a0;border-left:3px solid #2ecc71;}
-#hnacc-training .hub-acc-hdr{background:#2d2200;color:#f5c842;border-left:3px solid #e6a817;}
-#hnacc-pipeline .hub-acc-hdr{background:#2a1a10;color:#f4a261;border-left:3px solid #e07535;}
-#hnacc-finance .hub-acc-hdr{background:#0d2a1a;color:#52d6a0;border-left:3px solid #1db86e;}
-#hnacc-logistics .hub-acc-hdr{background:#1a1a2e;color:#9eacff;border-left:3px solid #5a6fe8;}
-#hnacc-delivery .hub-acc-hdr{background:#2d1010;color:#ff9b9b;border-left:3px solid #e63535;}
-#hnacc-design .hub-acc-hdr:hover{background:#1f3a5a;}
-#hnacc-compliance .hub-acc-hdr:hover{background:#37254a;}
-#hnacc-people .hub-acc-hdr:hover{background:#243a2f;}
-#hnacc-training .hub-acc-hdr:hover{background:#382b00;}
-#hnacc-pipeline .hub-acc-hdr:hover{background:#352012;}
-#hnacc-finance .hub-acc-hdr:hover{background:#103420;}
-#hnacc-logistics .hub-acc-hdr:hover{background:#1f1f38;}
-#hnacc-delivery .hub-acc-hdr:hover{background:#381515;}
+/* Hub accordion group accent colors — refined Apple-style */
+#hnacc-design .hub-acc-hdr{background:rgba(58,142,230,.08);color:#1a66c8;border-left:3px solid #3a8ee6;}
+#hnacc-compliance .hub-acc-hdr{background:rgba(155,89,216,.08);color:#7a3dba;border-left:3px solid #9b59d8;}
+#hnacc-people .hub-acc-hdr{background:rgba(46,204,113,.08);color:#1a7a42;border-left:3px solid #2ecc71;}
+#hnacc-training .hub-acc-hdr{background:rgba(230,168,23,.08);color:#9a6800;border-left:3px solid #e6a817;}
+#hnacc-pipeline .hub-acc-hdr{background:rgba(224,117,53,.08);color:#b85c20;border-left:3px solid #e07535;}
+#hnacc-finance .hub-acc-hdr{background:rgba(29,184,110,.08);color:#0a6e3a;border-left:3px solid #1db86e;}
+#hnacc-logistics .hub-acc-hdr{background:rgba(90,111,232,.08);color:#3344cc;border-left:3px solid #5a6fe8;}
+#hnacc-delivery .hub-acc-hdr{background:rgba(230,53,53,.08);color:#c01e1e;border-left:3px solid #e63535;}
+#hnacc-design .hub-acc-hdr:hover{background:rgba(58,142,230,.14);}
+#hnacc-compliance .hub-acc-hdr:hover{background:rgba(155,89,216,.14);}
+#hnacc-people .hub-acc-hdr:hover{background:rgba(46,204,113,.14);}
+#hnacc-training .hub-acc-hdr:hover{background:rgba(230,168,23,.14);}
+#hnacc-pipeline .hub-acc-hdr:hover{background:rgba(224,117,53,.14);}
+#hnacc-finance .hub-acc-hdr:hover{background:rgba(29,184,110,.14);}
+#hnacc-logistics .hub-acc-hdr:hover{background:rgba(90,111,232,.14);}
+#hnacc-delivery .hub-acc-hdr:hover{background:rgba(230,53,53,.14);}
 /* Hub home main menu cards */
-.hub-home-card{display:flex;flex-direction:column;align-items:flex-start;padding:14px 16px;border-radius:12px;border:1px solid var(--border);background:var(--bg-alt);cursor:pointer;text-align:left;transition:background .15s,border-color .15s;width:100%;}
-.hub-home-card:hover{background:rgba(var(--amb-rgb,30,133,64),.08);border-color:var(--amb);}
+.hub-home-card{display:flex;flex-direction:column;align-items:flex-start;padding:16px 16px;border-radius:14px;border:1px solid var(--border);background:var(--surface);cursor:pointer;text-align:left;transition:all .18s;width:100%;box-shadow:0 1px 4px rgba(0,0,0,.04);}
+.hub-home-card:hover{background:var(--bg-alt);border-color:var(--amb);box-shadow:0 4px 16px rgba(0,0,0,.09);transform:translateY(-1px);}
 /* ===== BIZ SHARED ===== */
 .biz-toolbar{display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap;}
 .biz-search{flex:1;min-width:140px;padding:8px 11px;border-radius:8px;border:1px solid var(--border);background:var(--bg-alt);color:var(--fg);font-size:13px;}
@@ -1315,7 +1315,6 @@ body.study-mode .study-exit-btn{display:flex;}
   <section class="tab-panel" id="tab-about" hidden>
     <div class="hero2">
       <div class="hero2-inner">
-        <div class="hero2-eyebrow"><span class="hero2-eyebrow-dot"></span>South African Electrical Trade · DHET Exam Prep</div>
         <h1>Master the Installation Rules.<br>Pass your DHET exam.</h1>
         <p class="hero2-sub">Structured LMS, live sessions, study companions and expert mentorship — built by a practising Installation Electrician and NAMB-registered Assessor.</p>
         <div class="hero2-btns">
