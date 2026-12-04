@@ -2355,7 +2355,7 @@
         </div>
         <!-- sub-bar -->
         <div class="msp-subbar">
-          <div class="msp-subbar-pill">DHET 11040412 &amp; 11040432</div>
+          <div class="msp-subbar-pill">DHET Installation Rules</div>
           <div class="msp-subbar-pill">Installation Electrician (Wireman&#8217;s Licence)</div>
         </div>
 
@@ -2375,44 +2375,44 @@
             <tbody>
               <tr>
                 <td>Aug 2026</td>
-                <td>DHET Paper 1 &amp; 2</td>
-                <td>DHET 11040412 / 32</td>
+                <td>Paper 1 &amp; 2</td>
+                <td>Installation Electrician</td>
                 <td><span class="msp-sched-badge" style="background:rgba(120,120,120,.1);color:#888;">Closed</span></td>
               </tr>
               <tr>
                 <td>Nov 2026</td>
-                <td>DHET Paper 1 &amp; 2</td>
-                <td>DHET 11040412 / 32</td>
+                <td>Paper 1 &amp; 2</td>
+                <td>Installation Electrician</td>
                 <td><span class="msp-sched-badge" style="background:rgba(120,120,120,.1);color:#888;">Closed</span></td>
               </tr>
               <tr>
                 <td>Apr 2027</td>
-                <td>DHET Paper 1 (T880)</td>
-                <td>DHET 11040412</td>
+                <td>Paper 1</td>
+                <td>Installation Rules</td>
                 <td><span class="msp-sched-badge" style="background:rgba(37,99,168,.12);color:#2563a8;">Upcoming</span></td>
               </tr>
               <tr>
                 <td>Apr 2027</td>
-                <td>DHET Paper 2 (T890)</td>
-                <td>DHET 11040432</td>
+                <td>Paper 2</td>
+                <td>Installation Rules</td>
                 <td><span class="msp-sched-badge" style="background:rgba(37,99,168,.12);color:#2563a8;">Upcoming</span></td>
               </tr>
               <tr>
                 <td>Aug 2027</td>
-                <td>DHET Paper 1 (T880)</td>
-                <td>DHET 11040412</td>
+                <td>Paper 1</td>
+                <td>Installation Rules</td>
                 <td><span class="msp-sched-badge" style="background:rgba(37,99,168,.12);color:#2563a8;">Upcoming</span></td>
               </tr>
               <tr>
                 <td>Aug 2027</td>
-                <td>DHET Paper 2 (T890)</td>
-                <td>DHET 11040432</td>
+                <td>Paper 2</td>
+                <td>Installation Rules</td>
                 <td><span class="msp-sched-badge" style="background:rgba(37,99,168,.12);color:#2563a8;">Upcoming</span></td>
               </tr>
               <tr>
                 <td>Nov 2027</td>
-                <td>DHET Paper 1 &amp; 2</td>
-                <td>DHET 11040412 / 32</td>
+                <td>Paper 1 &amp; 2</td>
+                <td>Installation Rules</td>
                 <td><span class="msp-sched-badge" style="background:rgba(37,99,168,.12);color:#2563a8;">Upcoming</span></td>
               </tr>
               <tr>
@@ -9705,7 +9705,15 @@ function lmsShowDash(){lmsDashGoHome();lmsDashUpdateCards();
   } else {
     _lmsCompanionType = 'ir';
   }
-  /* Override companion from URL sub-path: /study/ecsa or /study/ir */
+  // Build volume progress overview and render volume blocks
+  try{ _buildTrackDash(prog); }catch(e){}
+  /* Show the dashboard view FIRST so the URL updates to /study before
+     the sub-path check below runs — otherwise pressing Dashboard from
+     /study/unisa would read 'unisa' and immediately redirect back */
+  lmsShowView('lms-dash');
+  /* Override companion from URL sub-path: /study/ecsa or /study/ir
+     Read AFTER lmsShowView('lms-dash') so the URL is already /study
+     and the unisa branch never fires on an explicit Dashboard click */
   try{
     var _urlSub=window._lmsRestoreSubpath||location.pathname.replace(/^\//,'').split('/')[1]||'';
     if(_urlSub==='ecsa'&&(hasECSAKey||hasIRKey)) _lmsCompanionType='ecsa';
@@ -9714,9 +9722,6 @@ function lmsShowDash(){lmsDashGoHome();lmsDashUpdateCards();
     window._lmsRestoreSubpath=null;
   }catch(e){}
   setTimeout(function(){ lmsSetCompanion(_lmsCompanionType); }, 50);
-  // Build volume progress overview and render volume blocks
-  try{ _buildTrackDash(prog); }catch(e){}
-  lmsShowView('lms-dash');
   // Restore saved level (default 1 for new students) — user-namespaced key takes priority
   var savedLevel=1;
   try{
