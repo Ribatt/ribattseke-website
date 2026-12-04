@@ -145,6 +145,9 @@
             <div class="lms-portal-sub">Sign in with your username and PIN</div>
           </div>
           <div class="lms-portal-card">
+            <div style="margin-bottom:14px;">
+              <button type="button" onclick="lmsShowView('lms-login')" style="background:none;border:none;padding:0;font-size:12.5px;color:#6b7280;cursor:pointer;display:inline-flex;align-items:center;gap:4px;">&#8592; Back to sign in</button>
+            </div>
             <label class="lms-label">Email / Username</label>
             <input class="lms-input" id="lms-u" type="text" placeholder="Your email or username" autocomplete="username" autocapitalize="none">
             <label class="lms-label">PIN</label>
@@ -167,7 +170,6 @@
               </div>
             </details>
 
-            <button type="button" class="lms-btn-sec" onclick="lmsShowView('lms-login')">&#8592; Back to main sign in</button>
           </div>
           <div style="text-align:center;padding:14px 0 4px;font-size:10.5px;color:rgba(0,0,0,.35);">ribattseke.co.za</div>
         </div>
@@ -2373,27 +2375,45 @@
             <tbody>
               <tr>
                 <td>Aug 2026</td>
+                <td>DHET Paper 1 &amp; 2</td>
+                <td>DHET 11040412 / 32</td>
+                <td><span class="msp-sched-badge" style="background:rgba(120,120,120,.1);color:#888;">Closed</span></td>
+              </tr>
+              <tr>
+                <td>Nov 2026</td>
+                <td>DHET Paper 1 &amp; 2</td>
+                <td>DHET 11040412 / 32</td>
+                <td><span class="msp-sched-badge" style="background:rgba(120,120,120,.1);color:#888;">Closed</span></td>
+              </tr>
+              <tr>
+                <td>Apr 2027</td>
                 <td>DHET Paper 1 (T880)</td>
                 <td>DHET 11040412</td>
                 <td><span class="msp-sched-badge" style="background:rgba(37,99,168,.12);color:#2563a8;">Upcoming</span></td>
               </tr>
               <tr>
-                <td>Aug 2026</td>
+                <td>Apr 2027</td>
                 <td>DHET Paper 2 (T890)</td>
                 <td>DHET 11040432</td>
                 <td><span class="msp-sched-badge" style="background:rgba(37,99,168,.12);color:#2563a8;">Upcoming</span></td>
               </tr>
               <tr>
-                <td>Nov 2026</td>
+                <td>Aug 2027</td>
                 <td>DHET Paper 1 (T880)</td>
                 <td>DHET 11040412</td>
-                <td><span class="msp-sched-badge" style="background:rgba(30,133,64,.1);color:#1E8540;">Open</span></td>
+                <td><span class="msp-sched-badge" style="background:rgba(37,99,168,.12);color:#2563a8;">Upcoming</span></td>
               </tr>
               <tr>
-                <td>Nov 2026</td>
+                <td>Aug 2027</td>
                 <td>DHET Paper 2 (T890)</td>
                 <td>DHET 11040432</td>
-                <td><span class="msp-sched-badge" style="background:rgba(30,133,64,.1);color:#1E8540;">Open</span></td>
+                <td><span class="msp-sched-badge" style="background:rgba(37,99,168,.12);color:#2563a8;">Upcoming</span></td>
+              </tr>
+              <tr>
+                <td>Nov 2027</td>
+                <td>DHET Paper 1 &amp; 2</td>
+                <td>DHET 11040412 / 32</td>
+                <td><span class="msp-sched-badge" style="background:rgba(37,99,168,.12);color:#2563a8;">Upcoming</span></td>
               </tr>
               <tr>
                 <td>Ongoing</td>
@@ -7491,6 +7511,12 @@ function lmsShowView(id){
       if(remOn&&savedU&&savedP){
         if(uInp&&!uInp.value) uInp.value=savedU;
         if(pInp&&!pInp.value) pInp.value=savedP;
+        /* Hide public header immediately so there is no visible flash before dashboard loads */
+        var _t1=document.getElementById('study-public-title');if(_t1)_t1.style.display='none';
+        var _d1=document.getElementById('lms-public-desc');if(_d1)_d1.style.display='none';
+        var _ul1=document.getElementById('lms-public-ul');if(_ul1)_ul1.style.display='none';
+        var _h1=document.getElementById('lms-public-hint');if(_h1)_h1.style.display='none';
+        var _pb1=document.getElementById('lms-portal-band');if(_pb1)_pb1.style.display='none';
         /* auto-login silently */
         setTimeout(function(){lmsSignin();},120);
       } else {
@@ -7512,6 +7538,12 @@ function lmsShowView(id){
       if(remEmailOn&&savedEmail&&savedPw){
         if(eInp&&!eInp.value) eInp.value=savedEmail;
         if(pwInp&&!pwInp.value) pwInp.value=savedPw;
+        /* Hide public header immediately so there is no visible flash before dashboard loads */
+        var _t2=document.getElementById('study-public-title');if(_t2)_t2.style.display='none';
+        var _d2=document.getElementById('lms-public-desc');if(_d2)_d2.style.display='none';
+        var _ul2=document.getElementById('lms-public-ul');if(_ul2)_ul2.style.display='none';
+        var _h2=document.getElementById('lms-public-hint');if(_h2)_h2.style.display='none';
+        var _pb=document.getElementById('lms-portal-band');if(_pb)_pb.style.display='none';
         /* auto-login silently — same as the lms-signin path */
         setTimeout(function(){lmsDoEmailLogin();},120);
       }

@@ -6,7 +6,7 @@
 (function(){var V='20261202-1800';try{var s=localStorage.getItem('_site_v');if(s&&s!==V){localStorage.setItem('_site_v',V);location.reload();}else{localStorage.setItem('_site_v',V);}}catch(e){}})();
 </script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="prefetch" href="/tab-resources.html?v=3"><!-- library tab -->
-<link rel="prefetch" href="/tab-study.html?v=15">
+<link rel="prefetch" href="/tab-study.html?v=16">
 <meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Riba T Tseke — Installation Electrician (DoEL Wireman's Licence, NQF 6), SANS 10142-1 Installation Rules lecturer, solar PV specialist, and NAMB/QCTO assessor based in Gauteng, South Africa. DHET IE exam study platform, YouTube live sessions, and professional electrical services.">
 <meta name="keywords" content="Riba T Tseke, Tshegofatso Riba, Installation Electrician Gauteng, SANS 10142-1 lecturer, Installation Rules study, DHET IE exam, solar PV Gauteng, NAMB assessor, QCTO assessor, Wetility Energy, ribattseke, electrical contractor South Africa"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* ===== LMS PORTAL STYLES v3 — institutional quality ===== */
@@ -16,13 +16,16 @@
 .lms-view.active{display:block;}
 /* ── Login Shell — Apple-style white card ── */
 .lms-login-shell{background:#fff;max-width:460px;margin:0 auto;border-radius:18px;overflow:hidden;box-shadow:0 2px 24px rgba(0,0,0,.08),0 1px 4px rgba(0,0,0,.04);}
+@media(max-width:500px){.lms-login-shell{margin:0 12px;border-radius:14px;}}
 /* ── Portal header band — clean white top ── */
-.lms-portal-band{background:#fff;padding:36px 32px 20px;text-align:center;border-bottom:1px solid #f0f0f0;}
-.lms-portal-band .lms-portal-logo{width:60px;height:60px;border-radius:14px;background:#1E8540;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;box-shadow:0 4px 12px rgba(30,133,64,.25);}
-.lms-portal-band .lms-portal-name{font-size:20px;font-weight:700;color:#1d1d1f;letter-spacing:-.02em;}
+.lms-portal-band{background:#fff;padding:30px 24px 18px;text-align:center;border-bottom:1px solid #f0f0f0;}
+@media(max-width:400px){.lms-portal-band{padding:22px 16px 14px;}}
+.lms-portal-band .lms-portal-logo{width:56px;height:56px;border-radius:13px;background:#1E8540;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;box-shadow:0 4px 12px rgba(30,133,64,.25);}
+.lms-portal-band .lms-portal-name{font-size:19px;font-weight:700;color:#1d1d1f;letter-spacing:-.02em;}
 .lms-portal-band .lms-portal-sub{font-size:13px;color:#6e6e73;margin-top:4px;font-weight:400;}
 /* ── White card inside shell ── */
-.lms-portal-card{background:#fff;margin:0;padding:28px 32px 24px;}
+.lms-portal-card{background:#fff;margin:0;padding:24px 24px 20px;}
+@media(max-width:400px){.lms-portal-card{padding:18px 16px 16px;}}
 /* ── Keep .lms-card for other views that use it ── */
 .lms-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:28px 24px;max-width:520px;margin:0 auto;box-shadow:0 4px 24px rgba(0,0,0,.09);}
 .lms-card h3{font-size:18px;font-weight:700;margin:0 0 6px;color:#0F0F0F;}
@@ -1868,7 +1871,7 @@ function selTxt(el){var r=document.createRange();r.selectNodeContents(el);var s=
 
 var _tabLoaded={};
 var _tabLoading={};
-var _tabFiles={library:'/tab-resources.html?v=3',study:'/tab-study.html?v=15'};
+var _tabFiles={library:'/tab-resources.html?v=3',study:'/tab-study.html?v=16'};
 
 function _activateTab(name,skipPush){
   document.querySelectorAll('.tab-panel').forEach(function(p){p.hidden=true;p.classList.remove('tab-entering');});
