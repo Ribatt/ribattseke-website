@@ -12381,29 +12381,12 @@ function _ecsaCompanionHTML(){
 function _ecsaCompanionInit(){
   var cat = _ecsaGetCat();
   if(!cat){
-    // Show registration-category prompt before the workspace
-    var ws = document.getElementById('ecsa-ws');
-    if(ws){
-      var overlay = document.createElement('div');
-      overlay.id = 'ecsa-cat-prompt';
-      overlay.style.cssText = 'position:absolute;inset:0;background:var(--bg,#fff);border-radius:12px;display:flex;align-items:center;justify-content:center;z-index:10;padding:20px;box-sizing:border-box;';
-      overlay.innerHTML = '<div style="max-width:400px;width:100%;text-align:center;">'
-        +'<div style="font-size:36px;margin-bottom:14px;">&#127919;</div>'
-        +'<div style="font-size:17px;font-weight:800;color:var(--fg,#111);margin-bottom:8px;">Welcome to the ECSA Companion</div>'
-        +'<p style="font-size:13px;color:var(--fg2,#555);line-height:1.6;margin-bottom:22px;">Select your registration category so your workspace is tailored to your pathway.</p>'
-        +'<div style="display:flex;flex-direction:column;gap:10px;">'
-        +'<button onclick="_ecsaPickCat(\'pr_techni\')" style="padding:14px 18px;border-radius:10px;border:2px solid #2a5ba8;background:#2a5ba8;color:#fff;font-size:14px;font-weight:700;cursor:pointer;">Future Pr. Techni<br><span style="font-size:11px;font-weight:400;opacity:.85;">NQF 6 — National Diploma pathway</span></button>'
-        +'<button onclick="_ecsaPickCat(\'pr_tech\')"   style="padding:14px 18px;border-radius:10px;border:2px solid #1a6fa0;background:#1a6fa0;color:#fff;font-size:14px;font-weight:700;cursor:pointer;">Future Pr. Tech Eng<br><span style="font-size:11px;font-weight:400;opacity:.85;">NQF 7/8 — B.Tech or equivalent pathway</span></button>'
-        +'<button onclick="_ecsaPickCat(\'pr_eng\')"    style="padding:14px 18px;border-radius:10px;border:2px solid #145a2e;background:#145a2e;color:#fff;font-size:14px;font-weight:700;cursor:pointer;">Future Pr. Eng<br><span style="font-size:11px;font-weight:400;opacity:.85;">NQF 8 — B.Eng (Hons) or equivalent pathway</span></button>'
-        +'</div>'
-        +'<p style="font-size:11px;color:var(--fg3,#999);margin-top:14px;">You can change this at any time from the Overview tab.</p>'
-        +'</div>';
-      ws.style.position = 'relative';
-      ws.appendChild(overlay);
-    }
-  } else {
-    setTimeout(function(){ ecsaSub('s1'); }, 40);
+    /* Platform default: Pr. Techni Eng (NQF 6 — Installation Electrician → ECSA pathway) */
+    _ecsaSetCat('pr_techni');
+    var d=_ecsaData(); d.cat='pr_techni'; _ecsaStore();
   }
+  /* Open Resources (overview) tab first — user sees milestones, VA memberships, pathway at a glance */
+  setTimeout(function(){ ecsaSub('resources'); }, 40);
 }
 function _ecsaPickCat(cat){
   _ecsaSetCat(cat);
@@ -13362,19 +13345,41 @@ function _ecsaS5Upload(key,val){var d=_ecsaData();d[key]=val;_ecsaStore();}
 function _ecsaResources(){
   var d=_ecsaData();
   var cat=d.cat||'pr_techni';
-  var catLabel={'pr_techni':'Pr. Techni Eng (NQF 6)','pr_tech':'Pr. Tech Eng (NQF 7/8)','pr_eng':'Pr. Eng (NQF 8)','pr_cert':'Pr. Cert Eng'}[cat]||'Not set';
+  var catLabel={'pr_techni':'Pr. Techni Eng (NQF 6)','pr_tech':'Pr. Tech Eng (NQF 7/8)','pr_eng':'Pr. Eng (NQF 8)','pr_cert':'Pr. Cert Eng'}[cat]||'Pr. Techni Eng (NQF 6)';
+  /* Stage progress counts */
+  var periods=(d.periods||[]).length;
+  var erWords=_wordCount(d.er_intro||'')+(d.er_sections||[]).reduce(function(a,s){return a+_wordCount(s.text||'');},0);
+  var refCount=(d.referees||[]).length;
+  var stageStatus=[
+    {label:'Stage 1 — Eligibility', tab:'s1',  done:!!(d.cat&&d.route&&d.declared_g)},
+    {label:'Stage 2 — TER / TEO',   tab:'s2',  done:periods>0},
+    {label:'Stage 3 — Eng Report',  tab:'s3',  done:erWords>500},
+    {label:'Stage 4 — IPD / EDR',   tab:'s4',  done:!!(d.ipd_date||d.edr_done)},
+    {label:'Stage 5 — Referees',    tab:'s5',  done:refCount>=2}
+  ];
+  var doneCount=stageStatus.filter(function(s){return s.done;}).length;
+  var pct=Math.round(doneCount/stageStatus.length*100);
+  var stageCards=stageStatus.map(function(s){
+    return '<button onclick="ecsaSub(\''+s.tab+'\')" style="display:flex;align-items:center;gap:10px;text-align:left;padding:11px 13px;border-radius:9px;border:1.5px solid '+(s.done?'#145a2e':'var(--border)')+';background:'+(s.done?'rgba(20,90,46,.06)':'var(--bg-alt)')+';cursor:pointer;width:100%;">'
+      +'<span style="font-size:16px;">'+(s.done?'&#9989;':'&#9711;')+'</span>'
+      +'<span style="font-size:13px;font-weight:700;color:'+(s.done?'#145a2e':'var(--fg)')+';">'+s.label+'</span>'
+      +'</button>';
+  }).join('');
   return '<div style="max-width:640px;">'
-    +'<div style="background:linear-gradient(135deg,#2a5ba8,#1a3d78);border-radius:12px;padding:16px 20px;color:#fff;margin-bottom:18px;">'
-    +'<div style="font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-bottom:4px;">ECSA Companion</div>'
-    +'<div style="font-size:17px;font-weight:800;line-height:1.2;">Resources &amp; Reference</div>'
-    +'<div style="font-size:12px;opacity:.85;margin-top:5px;">Category: '+catLabel+' &bull; <span onclick="ecsaSub(\'s1\')" style="cursor:pointer;text-decoration:underline;">Change in Stage 1</span></div>'
+    +'<div style="background:linear-gradient(135deg,#2a5ba8,#1a3d78);border-radius:12px;padding:18px 20px;color:#fff;margin-bottom:16px;">'
+    +'<div style="font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-bottom:4px;">ECSA Companion — Your Pathway</div>'
+    +'<div style="font-size:18px;font-weight:800;line-height:1.2;margin-bottom:4px;">&#127919; '+catLabel+'</div>'
+    +'<div style="font-size:12px;opacity:.85;">&#128161; '+_ecsaDailyMsg()+'</div>'
     +'</div>'
-    +'<div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--fg3);margin-bottom:10px;">Quick Navigation</div>'
-    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:20px;">'
-    +['s1:&#9989; Stage 1 — Eligibility','s2:&#128203; Stage 2 — TER Builder','s3:&#128196; Stage 3 — Eng Report','s4:&#127979; Stage 4 — IPD','s5:&#128101; Stage 5 — Referees'].map(function(x){
-      var parts=x.split(':');
-      return '<button onclick="ecsaSub(\''+parts[0]+'\')" style="text-align:left;padding:11px 13px;border-radius:9px;border:1px solid var(--border);background:var(--bg-alt);cursor:pointer;font-size:12.5px;font-weight:600;color:var(--fg2);">'+parts[1]+'</button>';
-    }).join('')
+    +'<div style="border:1px solid var(--border);border-radius:11px;padding:14px 16px;margin-bottom:16px;background:var(--bg-alt);">'
+    +'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">'
+    +'<div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--fg3);">Registration Progress</div>'
+    +'<div style="font-size:13px;font-weight:800;color:#2a5ba8;">'+doneCount+' / '+stageStatus.length+' stages started</div>'
+    +'</div>'
+    +'<div style="height:7px;background:#e0e0e0;border-radius:4px;overflow:hidden;margin-bottom:14px;">'
+    +'<div style="height:100%;width:'+pct+'%;background:linear-gradient(90deg,#2a5ba8,#145a2e);border-radius:4px;transition:width .4s;"></div>'
+    +'</div>'
+    +'<div style="display:flex;flex-direction:column;gap:7px;">'+stageCards+'</div>'
     +'</div>'
     +_ecsaOverview()
     +'</div>';
