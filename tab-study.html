@@ -7488,8 +7488,8 @@ function lmsShowView(id){
   // Scroll the LMS section into view (not window top — that hides it below the fold)
   var lmsWrap=document.querySelector('.lms-wrap')||document.querySelector('.lms-container')||el;
   if(lmsWrap) lmsWrap.scrollIntoView({behavior:'smooth',block:'start'});
-  // Hide headings when inside admin or dashboard
-  var hide = (id==='lms-admin'||id==='lms-dash'||id==='lms-quiz'||id==='lms-predictor');
+  // Hide public headings and portal band when inside any post-login view
+  var hide = (id==='lms-admin'||id==='lms-dash'||id==='lms-quiz'||id==='lms-predictor'||id==='lms-unisa'||id==='lms-settings'||id==='lms-free');
   var t=document.getElementById('study-public-title');
   if(t) t.style.display=hide?'none':'';
   var d=document.getElementById('lms-public-desc');
@@ -7498,6 +7498,8 @@ function lmsShowView(id){
   if(ul) ul.style.display=hide?'none':'';
   var hint=document.getElementById('lms-public-hint');
   if(hint) hint.style.display=hide?'none':'';
+  var pb=document.getElementById('lms-portal-band');
+  if(pb) pb.style.display=hide?'none':'';
   // Remember me: restore credentials on sign-in screen
   if(id==='lms-signin'){
     try{
