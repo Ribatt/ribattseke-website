@@ -2,7 +2,7 @@
     <h2 class="sec-title" id="study-public-title">Learning Companion</h2>
     <p id="lms-public-desc" style="font-size:13.5px;color:var(--fg2);margin:0 0 20px;line-height:1.6;max-width:620px;">Two structured learning paths, one platform.</p>
     <ul id="lms-public-ul" style="font-size:13.5px;color:var(--fg2);margin:0 0 22px;padding-left:20px;line-height:1.9;max-width:600px;">
-      <li><strong style="color:var(--fg);">Installation Rules Companion</strong> — guided study for the IE exam across both Paper 1 (Installation Rules — Code 11040412) and Paper 2 (Installation Rules — Code 11040432), with eBooks, quizzes, session recordings and a sitting predictor.</li>
+      <li><strong style="color:var(--fg);">Installation Rules Companion</strong> — guided study for the IE exam across both Paper 1 (Installation Rules) and Paper 2 (Installation Rules), with eBooks, quizzes, session recordings and a sitting predictor.</li>
       <li><strong style="color:var(--fg);">ECSA Companion</strong> — a structured mentorship platform guiding candidate engineers, technologists and technicians from Training Plan setup to Professional Review readiness, with direct WhatsApp access throughout.</li>
     </ul>
     <p id="lms-public-hint" style="font-size:12px;color:var(--fg3);margin:0 0 20px;">Sign in below to access your portal. No login is needed to watch YouTube session recordings.</p>
@@ -361,7 +361,7 @@
                 <span style="font-weight:700;font-size:17px;color:var(--amb);">R1&thinsp;000</span>
               </div>
               <h4 style="margin:8px 0 4px;">Installation Rules — full study pack</h4>
-              <p style="font-size:12.5px;color:var(--fg2);">Full study guide PDF, past papers with worked solutions, all quizzes and notes for the DHET IE exam. Lifetime access.</p>
+              <p style="font-size:12.5px;color:var(--fg2);">Full study guide PDF, past papers with worked solutions, all quizzes and notes for the IE trade exam. Lifetime access.</p>
             </div>
             <div class="lms-tier-box" style="cursor:pointer;border-color:#2a5ba8;" onclick="lmsRegularTier('ecsa')">
               <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -559,11 +559,11 @@
 /* ── Portal sub-nav bar (companion selector + breadcrumb) ─── */
 .portal-subbar{background:#0a3d1e;color:#fff;padding:0 16px;margin:0 -16px 16px;display:flex;align-items:center;justify-content:space-between;min-height:38px;border-bottom:1px solid rgba(255,255,255,.08);}
 .portal-subbar-label{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55);}
-#lms-companion-toggle{display:flex;gap:0;overflow:hidden;}
-#lms-tog-ir,#lms-tog-ecsa{padding:0 13px;height:38px;border:none;cursor:pointer;font-size:11.5px;font-weight:700;letter-spacing:.02em;transition:background .15s,color .15s;white-space:nowrap;}
-#lms-tog-ir.tog-active,#lms-tog-ecsa.tog-active{background:#1E8540;color:#fff;}
+#lms-companion-toggle{display:flex;gap:0;overflow:hidden;background:rgba(255,255,255,.08);border-radius:8px;padding:3px;}
+#lms-tog-ir,#lms-tog-ecsa{padding:0 14px;height:30px;border:none;cursor:pointer;font-size:11.5px;font-weight:700;letter-spacing:.02em;transition:background .15s,color .15s,box-shadow .15s;white-space:nowrap;border-radius:6px;}
+#lms-tog-ir.tog-active,#lms-tog-ecsa.tog-active{background:#1E8540;color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);}
 #lms-tog-ir:not(.tog-active),#lms-tog-ecsa:not(.tog-active){background:transparent;color:rgba(255,255,255,.55);}
-#lms-tog-ir:not(.tog-active):hover,#lms-tog-ecsa:not(.tog-active):hover{background:rgba(255,255,255,.08);color:#fff;}
+#lms-tog-ir:not(.tog-active):hover,#lms-tog-ecsa:not(.tog-active):hover{background:rgba(255,255,255,.12);color:#fff;}
 
 /* ── Dashboard content area ───────────────────── */
 .dash-content-wrap{padding-top:4px;}
@@ -789,7 +789,7 @@
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/></svg>
                 </div>
                 <div class="dash-cc-info">
-                  <div class="dash-cc-eyebrow">Level 3 &mdash; Books 03&ndash;18 &mdash; Paper 1 &mdash; Code 11040412</div>
+                  <div class="dash-cc-eyebrow">Level 3 &mdash; Books 03&ndash;18 &mdash; Paper 1</div>
                   <div class="dash-cc-title">Paper 1 Standards &amp; Books</div>
                   <div class="dash-cc-desc">OHS, EIR, EMR, Construction Regs, SANS 10142-1 &sect;&sect;1&ndash;5 &amp; 7, Annexes + more</div>
                 </div>
@@ -827,7 +827,7 @@
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/></svg>
                 </div>
                 <div class="dash-cc-info">
-                  <div class="dash-cc-eyebrow">Level 4 &mdash; Books 19&ndash;32 &mdash; Paper 2 &mdash; Code 11040432</div>
+                  <div class="dash-cc-eyebrow">Level 4 &mdash; Books 19&ndash;32 &mdash; Paper 2</div>
                   <div class="dash-cc-title">Paper 2 Standards &amp; Books</div>
                   <div class="dash-cc-desc">SANS 10142-1 &sect;&sect;6 &amp; 8, Annexes B/C/E/G/K/L/N/O, SANS 1973-3, calculations</div>
                 </div>
@@ -954,7 +954,7 @@
               <!-- P1 Historical Appearances -->
               <div style="border:1px solid var(--border);border-radius:12px;overflow:hidden;">
                 <div style="background:var(--amb);padding:10px 14px;">
-                  <div style="font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.75);margin-bottom:1px;">T880 · Paper 1 · Code 11040412 · 17 sittings analysed</div>
+                  <div style="font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.75);margin-bottom:1px;">Paper 1 · 17 sittings analysed</div>
                   <div style="font-size:13px;font-weight:700;color:#fff;">Which standard or topic appeared in which question — based on actual past papers</div>
                 </div>
 
@@ -1093,7 +1093,7 @@
                     <span style="color:var(--fg2);font-size:10.5px;padding:0 0 0;grid-column:1/-1;">
                       <strong>Q9</strong>: 2004.08 (combined with SABS 0198 — scope &amp; installation), 2005.08 (why earth conductor tinned in Norsk cable; 3 marking items) &nbsp;|&nbsp;
                       <strong>Q10</strong>: 2007.08 (scope, armour, core, tests) &nbsp;|&nbsp;
-                      <strong>Q11</strong>: 2006.04 (scope; 3 marking requirements per coil — legible &amp; indelible) — appeared in early papers (pre-2010); not seen post-2016. Confirm current DHET syllabus inclusion before prioritising study time.
+                      <strong>Q11</strong>: 2006.04 (scope; 3 marking requirements per coil — legible &amp; indelible) — appeared in early papers (pre-2010); not seen post-2016. Confirm current syllabus inclusion before prioritising study time.
                     </span>
 
                   </div>
@@ -1103,7 +1103,7 @@
               <!-- P2 Historical Appearances -->
               <div style="border:1px solid var(--border);border-radius:12px;overflow:hidden;">
                 <div style="background:#2a5ba8;padding:10px 14px;">
-                  <div style="font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.75);margin-bottom:1px;">T890 · Paper 2 · Code 11040432 · 2 sittings analysed</div>
+                  <div style="font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.75);margin-bottom:1px;">Paper 2 · 2 sittings analysed</div>
                   <div style="font-size:13px;font-weight:700;color:#fff;">Which topic appeared in which question — based on actual past papers</div>
                 </div>
                 <div style="padding:12px 14px;background:var(--bg);">
@@ -1180,7 +1180,7 @@
             <div id="eb00-quiz-progress-hint" style="font-size:11px;color:var(--fg3);margin-bottom:6px;display:none;"><span id="eb00-quiz-lock-pct"></span> — complete remaining segments after the quiz for full mastery</div>
             <div style="font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--amb);margin-bottom:6px;">Level 1 Checkpoint</div>
             <div style="font-size:14px;font-weight:700;color:var(--fg);margin-bottom:8px;">Orientation Quiz</div>
-            <p style="font-size:12.5px;color:var(--fg2);line-height:1.6;margin:0 0 12px;">Test your understanding of the regulatory framework, DoEL and ECSA registration, DHET exam structure and SANS 10142-1 navigation before moving to Level 2.</p>
+            <p style="font-size:12.5px;color:var(--fg2);line-height:1.6;margin:0 0 12px;">Test your understanding of the regulatory framework, DoEL and ECSA registration, the IE exam structure and SANS 10142-1 navigation before moving to Level 2.</p>
             <button onclick="lmsStartQuiz('eb00',0)" style="background:var(--amb);color:#fff;border:none;padding:11px 24px;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;">Start Level 1 Quiz →</button>
           </div>
 
@@ -1190,11 +1190,11 @@
             var NS='lms4_eb00_';
             var SEGS=[
               {id:1,title:'Getting Started & Companion Overview',pages:'1–6',w:10,desc:'Edition context, author credentials, acknowledgements, legal notices and table of contents'},
-              {id:2,title:'Scope & Normative References',pages:'7–11',w:10,desc:'DHET Programme 51108848 scope, exclusions, dated/undated references, SANS 10142-1 Ed. 3.3 notes'},
+              {id:2,title:'Scope & Normative References',pages:'7–11',w:10,desc:'Scope of the installation rules programme, exclusions, dated/undated references, SANS 10142-1 Ed. 3.3 notes'},
               {id:3,title:'Definitions & Abbreviations',pages:'12–16',w:10,desc:'Key terms: CoC, Registered person, Installation work, SANS code, and regulatory abbreviations'},
               {id:4,title:'South African Regulatory Framework',pages:'17–23',w:15,desc:'Legal hierarchy pyramid, Acts vs. subordinate regulations, how SANS codes become enforceable, CoC duties'},
               {id:5,title:'DoEL & ECSA Registration',pages:'24–32',w:15,desc:'SPT, IE and MIE scopes under EIR Reg. 6, CoC liability, ECSA categories'},
-              {id:6,title:'Exam Structure & SANS 10142-1',pages:'33–40',w:15,desc:'Paper 1 (Code 11040412) and Paper 2 (Code 11040432) breakdown, exam rules, mark taxonomy, SANS navigation and amendments'},
+              {id:6,title:'Exam Structure & SANS 10142-1',pages:'33–40',w:15,desc:'Paper 1 and Paper 2 breakdown, exam rules, mark taxonomy, SANS navigation and amendments'},
               {id:7,title:'Progression, LMS & Print',pages:'41–45',w:15,desc:'Trade test to IE and MIE pathway, 5-level LMS learning journey, printed companion / quiz transition'},
               {id:8,title:'Bibliography & Reference Index',pages:'46–50',w:10,desc:'Complete IEEE-numbered reference list ([1]–[19]) and quick lookup index'}
             ];
@@ -1208,7 +1208,7 @@
               var el=document.getElementById('eb00-welcome-banner');if(!el)return;
               var pct=_pct(),s=_seg(_active);
               if(pct===0){
-                el.innerHTML='<div style="background:linear-gradient(135deg,rgba(30,133,64,.1),rgba(30,133,64,.04));border:1px solid rgba(30,133,64,.2);border-radius:12px;padding:14px 16px;margin-bottom:14px;"><div style="font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--amb);margin-bottom:5px;">Welcome to Book 01</div><p style="font-size:12.5px;color:var(--fg);line-height:1.65;margin:0;">This companion walks you through the South African regulatory framework, DoEL and ECSA registration, DHET Programme No. 51108848 exam structure, and SANS 10142-1. Work through all 8 segments in order. Progress is tracked and auto-saved as you read. Tap <strong>Segment 1</strong> below to begin.</p></div>';
+                el.innerHTML='<div style="background:linear-gradient(135deg,rgba(30,133,64,.1),rgba(30,133,64,.04));border:1px solid rgba(30,133,64,.2);border-radius:12px;padding:14px 16px;margin-bottom:14px;"><div style="font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--amb);margin-bottom:5px;">Welcome to Book 01</div><p style="font-size:12.5px;color:var(--fg);line-height:1.65;margin:0;">This companion walks you through the South African regulatory framework, DoEL and ECSA registration, the IE exam structure, and SANS 10142-1. Work through all 8 segments in order. Progress is tracked and auto-saved as you read. Tap <strong>Segment 1</strong> below to begin.</p></div>';
               } else {
                 el.innerHTML='<div style="background:linear-gradient(135deg,rgba(30,133,64,.1),rgba(30,133,64,.04));border:1px solid rgba(30,133,64,.2);border-radius:12px;padding:14px 16px;margin-bottom:14px;"><div style="font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--amb);margin-bottom:5px;">Welcome back</div><p style="font-size:12.5px;color:var(--fg);line-height:1.65;margin:0;">You are at <strong>'+pct+'% completion</strong>'+(s?' — Segment '+_active+': <em>'+s.title+'</em> in progress':'')+'. Your progress has been auto-saved. Continue below or tap a completed segment to review.</p></div>';
               }
@@ -2488,6 +2488,7 @@
             <div class="hub-acc-body">
               <button class="hub-nav-btn" onclick="hubShow('hub-ithub',this)">&#128295; IT Dev Hub</button>
               <button class="hub-nav-btn" onclick="hubShow('hub-devqueue',this);devQueueInit()">&#128221; Dev Queue</button>
+              <button class="hub-nav-btn" onclick="hubShow('hub-wtest',this);wtestInit()">&#128300; Website Tester</button>
             </div>
           </div>
           <!-- COMPLIANCE -->
@@ -2592,7 +2593,7 @@
           </div>
           <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;">
             <!-- DESIGN & IT -->
-            <button class="hub-home-card" onclick="hubHomeOpen('hnacc-design',['hub-ithub','hub-devqueue'])">
+            <button class="hub-home-card" onclick="hubHomeOpen('hnacc-design',['hub-ithub','hub-devqueue','hub-wtest'])">
               <span style="font-size:22px;">&#128296;</span>
               <div style="font-weight:700;font-size:12.5px;margin-top:4px;">Design &amp; IT</div>
               <div style="font-size:10.5px;color:var(--fg3);margin-top:2px;">IT Dev Hub · Dev Queue</div>
@@ -3471,6 +3472,19 @@
               <button class="lms-btn" style="font-size:12px;padding:8px 14px;background:#7b3fa5;" onclick="hubShow('hub-devqueue',null);devQueueInit()">&#128221; Open Dev Queue</button>
             </div>
           </div>
+        </div>
+
+        <!-- ===== HUB: WEBSITE TESTER ===== -->
+        <div id="hub-wtest" class="hub-section" style="display:none;">
+          <button class="hub-sec-back" onclick="hubClose()">&#8592; Back to Admin Menu</button>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px;">
+            <span style="font-size:24px;">&#128300;</span>
+            <div>
+              <h3 style="font-size:15px;font-weight:800;margin:0;">Website Tester</h3>
+              <p style="font-size:11.5px;color:var(--fg3);margin:0;">Automated checks for ribattseke.co.za — SEO, schema, performance, mobile and sitemap.</p>
+            </div>
+          </div>
+          <div id="wtest-root" style="margin-top:14px;"></div>
         </div>
 
         <!-- ===== HUB: IT DEVELOPER HUB ===== -->
@@ -6851,6 +6865,10 @@ if(typeof hubShow==='undefined'){
         else if(id==='hub-facilitator'&&typeof _facilRenderSessionList==='function')_facilRenderSessionList();
         else if(id==='hub-devqueue'&&typeof devQueueInit==='function')devQueueInit();
         else if(id==='hub-lms')admLmsRender();
+        else if(id==='hub-pvdesign'&&typeof pvdInit==='function')pvdInit();
+        else if(id==='hub-drawing'&&typeof drawInit==='function')drawInit();
+        else if(id==='hub-pmgr'&&typeof pmgrInit==='function')pmgrInit();
+        else if(id==='hub-wtest'&&typeof wtestInit==='function')wtestInit();
       }catch(err){}
     },30);
   };
@@ -7652,6 +7670,190 @@ function lmsSignin(){
 /* ═══════════════════════════════════════════════════════════════════════════
    ENGINEERING TOOLS — PV Designer · Electrical Drawing Tool · Project Manager
    ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Website Tester ───────────────────────────────────────────────────────── */
+window.wtestInit = function(){
+  var root = document.getElementById('wtest-root');
+  if(!root || root.dataset.init) return;
+  root.dataset.init = '1';
+  var SITE = 'https://ribattseke.co.za';
+  var checks = [
+    {id:'meta',label:'Page title & meta description',desc:'Checks <title> and meta description are present and within recommended lengths.'},
+    {id:'og',label:'Open Graph tags',desc:'Checks og:title, og:description, og:image for social sharing.'},
+    {id:'schema',label:'Schema.org structured data',desc:'Verifies JSON-LD Person and Course schema exist in the page.'},
+    {id:'sitemap',label:'Sitemap accessibility',desc:'Fetches /sitemap.xml and confirms it is a valid XML document.'},
+    {id:'robots',label:'Robots.txt',desc:'Fetches /robots.txt and checks it allows indexing.'},
+    {id:'canonical',label:'Canonical URL',desc:'Verifies canonical link tag is present and points to the correct URL.'},
+    {id:'mobile',label:'Viewport meta tag',desc:'Checks the page has a proper responsive viewport meta tag.'},
+    {id:'https',label:'HTTPS & redirects',desc:'Confirms the site is served over HTTPS.'},
+    {id:'favicon',label:'Favicon',desc:'Checks for a favicon link in the page head.'},
+    {id:'h1',label:'H1 heading',desc:'Verifies at least one H1 heading is present on the page.'},
+    {id:'speed',label:'Resource hints',desc:'Checks for preload or preconnect hints that boost load speed.'},
+    {id:'sameAs',label:'sameAs social links',desc:'Verifies YouTube and LinkedIn sameAs in Person schema.'}
+  ];
+  root.innerHTML = '<div style="margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">'
+    +'<div style="font-size:11.5px;color:var(--fg3);">Tests run against: <strong style="color:var(--fg);">ribattseke.co.za</strong></div>'
+    +'<button id="wtest-run-btn" onclick="wtestRun()" style="background:var(--amb);color:#fff;border:none;padding:9px 20px;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;">&#9654; Run All Tests</button>'
+    +'</div>'
+    +'<div id="wtest-progress" style="display:none;font-size:12px;color:var(--fg3);margin-bottom:10px;"></div>'
+    +'<div id="wtest-results" style="display:flex;flex-direction:column;gap:7px;">'
+    + checks.map(function(c){
+        return '<div class="wtest-row" id="wtest-'+c.id+'" style="border:1px solid var(--border);border-radius:10px;padding:11px 13px;display:flex;align-items:flex-start;gap:10px;">'
+          +'<span class="wtest-icon" style="font-size:16px;flex-shrink:0;margin-top:1px;">&#9898;</span>'
+          +'<div style="flex:1;min-width:0;">'
+          +'<div style="font-size:13px;font-weight:700;color:var(--fg);">'+c.label+'</div>'
+          +'<div style="font-size:11.5px;color:var(--fg3);margin-top:2px;">'+c.desc+'</div>'
+          +'<div class="wtest-detail" style="font-size:11px;color:var(--amb);margin-top:4px;display:none;"></div>'
+          +'</div>'
+          +'<span class="wtest-status" style="font-size:10.5px;font-weight:800;letter-spacing:.05em;flex-shrink:0;padding:2px 8px;border-radius:5px;background:var(--bg-alt);color:var(--fg3);">PENDING</span>'
+          +'</div>';
+      }).join('')
+    +'</div>'
+    +'<div id="wtest-summary" style="display:none;margin-top:14px;padding:13px 15px;border-radius:10px;border:1px solid var(--border);background:var(--bg-alt);">'
+    +'<div style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--fg3);margin-bottom:6px;">Test Summary</div>'
+    +'<div id="wtest-summary-text" style="font-size:13px;font-weight:700;color:var(--fg);"></div>'
+    +'</div>';
+
+  window.wtestRun = function(){
+    var btn = document.getElementById('wtest-run-btn');
+    var prog = document.getElementById('wtest-progress');
+    if(btn) btn.disabled = true;
+    if(prog){prog.style.display='block'; prog.textContent='Fetching page…';}
+    // Reset all rows
+    checks.forEach(function(c){
+      var row = document.getElementById('wtest-'+c.id);
+      if(!row) return;
+      row.querySelector('.wtest-icon').textContent = '⏳';
+      row.querySelector('.wtest-status').textContent = 'TESTING';
+      row.querySelector('.wtest-status').style.background = 'rgba(255,180,0,.12)';
+      row.querySelector('.wtest-status').style.color = '#b87a00';
+      row.querySelector('.wtest-detail').style.display = 'none';
+    });
+    document.getElementById('wtest-summary').style.display = 'none';
+
+    // Fetch the homepage
+    var corsProxy = 'https://ribattseke.co.za'; // same-origin not available; use fetch with no-cors fallback
+    // We'll fetch sitemap and robots directly; for the main page we detect via link header
+    var passed=0, failed=0, warned=0;
+
+    function markRow(id, state, detail){
+      var row = document.getElementById('wtest-'+id);
+      if(!row) return;
+      var icon = row.querySelector('.wtest-icon');
+      var status = row.querySelector('.wtest-status');
+      var det = row.querySelector('.wtest-detail');
+      if(state==='pass'){icon.textContent='✅'; status.textContent='PASS'; status.style.background='rgba(30,133,64,.12)'; status.style.color='#1a7a46'; passed++;}
+      else if(state==='fail'){icon.textContent='❌'; status.textContent='FAIL'; status.style.background='rgba(180,30,30,.12)'; status.style.color='#a02020'; failed++;}
+      else if(state==='warn'){icon.textContent='⚠️'; status.textContent='WARN'; status.style.background='rgba(200,120,0,.12)'; status.style.color='#b87a00'; warned++;}
+      if(detail){det.textContent=detail; det.style.display='block'; det.style.color=(state==='pass'?'#1a7a46':state==='warn'?'#b87a00':'#a02020');}
+    }
+
+    function summarise(){
+      var el=document.getElementById('wtest-summary'); var txt=document.getElementById('wtest-summary-text');
+      var total=checks.length;
+      el.style.display='block';
+      txt.textContent='✅ '+passed+' passed · ⚠️ '+warned+' warnings · ❌ '+failed+' failed out of '+total+' checks.';
+      txt.style.color=failed>0?'#a02020':warned>0?'#b87a00':'#1a7a46';
+      if(btn) btn.disabled=false;
+      if(prog) prog.textContent='Done — '+new Date().toLocaleTimeString();
+    }
+
+    // Fetch home page HTML
+    fetch(SITE+'/', {cache:'no-store'}).then(function(r){ return r.text(); }).then(function(html){
+      var parser = new DOMParser();
+      var doc = parser.parseFromString(html, 'text/html');
+
+      // 1. Meta title + description
+      var title = doc.querySelector('title');
+      var metaDesc = doc.querySelector('meta[name="description"]');
+      if(title && title.textContent.length>=10 && title.textContent.length<=70 && metaDesc && metaDesc.getAttribute('content') && metaDesc.getAttribute('content').length>=50)
+        markRow('meta','pass','Title: '+title.textContent.length+' chars · Desc: '+metaDesc.getAttribute('content').length+' chars');
+      else if(title && metaDesc)
+        markRow('meta','warn','Title: '+(title?title.textContent.length:'missing')+' chars · Desc: '+(metaDesc?metaDesc.getAttribute('content').length:'missing')+' chars');
+      else markRow('meta','fail','Missing title or meta description');
+
+      // 2. OG tags
+      var og=['og:title','og:description','og:image'];
+      var ogMissing=og.filter(function(p){return !doc.querySelector('meta[property="'+p+'"]');});
+      if(ogMissing.length===0) markRow('og','pass','All 3 OG tags present');
+      else markRow('og','fail','Missing: '+ogMissing.join(', '));
+
+      // 3. Schema.org
+      var scripts=doc.querySelectorAll('script[type="application/ld+json"]');
+      var schemas=[];
+      scripts.forEach(function(s){try{var j=JSON.parse(s.textContent);schemas.push(j['@type']||'');}catch(e){}});
+      var hasPerson=schemas.some(function(t){return t==='Person';});
+      var hasCourse=schemas.some(function(t){return t==='Course';});
+      if(hasPerson&&hasCourse) markRow('schema','pass','Person + Course schema found');
+      else if(hasPerson) markRow('schema','warn','Person schema found — Course schema missing');
+      else markRow('schema','fail','No Person or Course schema found');
+
+      // 4a. Canonical
+      var canon=doc.querySelector('link[rel="canonical"]');
+      if(canon&&canon.getAttribute('href')&&canon.getAttribute('href').includes('ribattseke')) markRow('canonical','pass',canon.getAttribute('href'));
+      else markRow('canonical',canon?'warn':'fail',canon?'Canonical href: '+canon.getAttribute('href'):'No canonical tag found');
+
+      // 4b. Viewport
+      var vp=doc.querySelector('meta[name="viewport"]');
+      if(vp&&vp.getAttribute('content')&&vp.getAttribute('content').includes('width=device-width')) markRow('mobile','pass',vp.getAttribute('content'));
+      else markRow('mobile',vp?'warn':'fail',vp?vp.getAttribute('content'):'No viewport meta found');
+
+      // 5. HTTPS
+      markRow('https','pass','Fetched successfully over HTTPS');
+
+      // 6. Favicon
+      var fav=doc.querySelector('link[rel~="icon"]');
+      if(fav) markRow('favicon','pass','Favicon link: '+fav.getAttribute('href'));
+      else markRow('favicon','warn','No explicit favicon link tag found');
+
+      // 7. H1
+      var h1=doc.querySelector('h1');
+      if(h1) markRow('h1','pass','H1: "'+h1.textContent.trim().substring(0,60)+'"');
+      else markRow('h1','fail','No H1 heading found on page');
+
+      // 8. Resource hints
+      var preload=doc.querySelectorAll('link[rel="preload"],link[rel="preconnect"]');
+      if(preload.length>0) markRow('speed','pass',preload.length+' preload/preconnect hints found');
+      else markRow('speed','warn','No preload or preconnect hints — consider adding for fonts/CSS');
+
+      // 9. sameAs
+      var ldScripts=doc.querySelectorAll('script[type="application/ld+json"]');
+      var hasSameAs=false;
+      ldScripts.forEach(function(s){try{var j=JSON.parse(s.textContent); if(Array.isArray(j.sameAs)&&j.sameAs.length>0)hasSameAs=true;}catch(e){}});
+      if(hasSameAs) markRow('sameAs','pass','sameAs links found in schema');
+      else markRow('sameAs','fail','No sameAs social links in Person schema');
+
+      // Now fetch sitemap and robots in parallel
+      return Promise.all([
+        fetch(SITE+'/sitemap.xml',{cache:'no-store'}).then(function(r){return r.text();}).catch(function(){return null;}),
+        fetch(SITE+'/robots.txt',{cache:'no-store'}).then(function(r){return r.text();}).catch(function(){return null;})
+      ]);
+    }).then(function(results){
+      var sitemapText=results[0]; var robotsText=results[1];
+      // Sitemap
+      if(sitemapText&&sitemapText.includes('<urlset')&&sitemapText.includes('ribattseke.co.za'))
+        markRow('sitemap','pass','sitemap.xml loaded and valid XML');
+      else if(sitemapText) markRow('sitemap','warn','Fetched but may not be valid: '+sitemapText.substring(0,60));
+      else markRow('sitemap','fail','Could not fetch /sitemap.xml');
+      // Robots
+      if(robotsText&&!robotsText.includes('Disallow: /'))
+        markRow('robots','pass','robots.txt present — no blanket disallow');
+      else if(robotsText&&robotsText.includes('Disallow: /'))
+        markRow('robots','fail','robots.txt blocks all crawlers (Disallow: /)');
+      else markRow('robots','warn','Could not fetch /robots.txt or empty response');
+      summarise();
+    }).catch(function(err){
+      // If fetch fails (CORS block), show partial info
+      ['meta','og','schema','canonical','mobile','favicon','h1','speed','sameAs'].forEach(function(id){
+        markRow(id,'warn','Fetch blocked by browser — check these manually');
+      });
+      markRow('https',location.protocol==='https:'?'pass':'fail',location.protocol==='https:'?'Page loaded over HTTPS':'Not HTTPS');
+      markRow('sitemap','warn','Could not auto-check — visit /sitemap.xml manually');
+      markRow('robots','warn','Could not auto-check — visit /robots.txt manually');
+      summarise();
+    });
+  };
+};
 
 /* ── PV System Designer ───────────────────────────────────────────────────── */
 window.pvdInit = function(){
@@ -8892,11 +9094,11 @@ function lmsUnisaRender(){
 
   /* Module tiles: eb00–eb04 */
   var modules=[
-    {code:'MOD-01',color:'#1a7a46',title:'Level 1 — Orientation & Regulatory Framework',sub:'OHS Act 85/1993 · Electrical Installation Regs, 2009',level:1},
-    {code:'MOD-02',color:'#2a7a4b',title:'Level 2 — Electrical Fundamentals',sub:'Ohm\'s Law · Circuits · Measurement',level:2},
-    {code:'MOD-03',color:'#2563a8',title:'Level 3 — DHET 11040412 (Paper 1)',sub:'SANS 10142-1 clause 1–clause 7 · 16 tracks',level:3},
-    {code:'MOD-04',color:'#1b4d8a',title:'Level 4 — DHET 11040432 (Paper 2)',sub:'SANS 10142-1 clause 6/clause 8 · Annexes · 14 tracks',level:4},
-    {code:'MOD-05',color:'#1a4d6a',title:'Level 5 — Exam Readiness & Predictor',sub:'Section-weight model · Past papers',level:5}
+    {code:'PHASE-01',color:'#1a7a46',title:'Level 1 — Orientation & Regulatory Framework',sub:'OHS Act 85/1993 · Electrical Installation Regs, 2009',level:1},
+    {code:'PHASE-02',color:'#2a7a4b',title:'Level 2 — Electrical Fundamentals',sub:'Ohm\'s Law · Circuits · Measurement',level:2},
+    {code:'PHASE-03',color:'#2563a8',title:'Level 3 — Installation Rules (Paper 1)',sub:'SANS 10142-1 clause 1–clause 7 · 16 tracks',level:3},
+    {code:'PHASE-04',color:'#1b4d8a',title:'Level 4 — Installation Rules (Paper 2)',sub:'SANS 10142-1 clause 6/clause 8 · Annexes · 14 tracks',level:4},
+    {code:'PHASE-05',color:'#1a4d6a',title:'Level 5 — Exam Readiness & Predictor',sub:'Section-weight model · Past papers',level:5}
   ];
   var prog=_lmsProgress||{};
   var grid=document.getElementById('msp-modules-grid');
