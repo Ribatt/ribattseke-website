@@ -653,15 +653,6 @@
             </div>
           </div>
 
-          <!-- ══ PORTAL SUB-BAR (companion selector) ══ -->
-          <div class="portal-subbar">
-            <span class="portal-subbar-label">Companion</span>
-            <div id="lms-companion-toggle">
-              <button id="lms-tog-ir" class="tog-active" onclick="lmsSetCompanion('ir')">Installation Rules</button>
-              <button id="lms-tog-ecsa" onclick="lmsSetCompanion('ecsa')">ECSA Companion</button>
-            </div>
-          </div>
-
           <!-- ══ DASHBOARD CONTENT ══ -->
           <div class="dash-content-wrap">
 
@@ -878,6 +869,15 @@
           </div><!-- /lms-course-cards -->
           </div><!-- /dash-content-wrap -->
         </div><!-- /lms-dash-home -->
+
+        <!-- ══ PORTAL SUB-BAR (companion selector) — persistent, shown in both home and course views ══ -->
+        <div class="portal-subbar" id="lms-companion-subbar">
+          <span class="portal-subbar-label">Companion</span>
+          <div id="lms-companion-toggle">
+            <button id="lms-tog-ir" class="tog-active" onclick="lmsSetCompanion('ir')">Installation Rules</button>
+            <button id="lms-tog-ecsa" onclick="lmsSetCompanion('ecsa')">ECSA Companion</button>
+          </div>
+        </div>
 
         <!-- ══ COURSE VIEW (shown when a book is opened) ══ -->
         <div id="lms-dash-course" style="display:none;">
@@ -6726,6 +6726,12 @@ function lmsSetCompanion(type){
       _stdBadge.style.display = '';
     }
   }
+  // Ensure the course panel is visible (companion content lives in lms-dash-course)
+  var _home = document.getElementById('lms-dash-home');
+  var _course = document.getElementById('lms-dash-course');
+  if(_home) _home.style.display = 'none';
+  if(_course) _course.style.display = 'block';
+
   // Show content for selected companion
   var tc2 = document.getElementById('lms-tracks-container');
   if(_lmsCompanionType === 'ecsa'){
