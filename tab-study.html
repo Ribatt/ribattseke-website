@@ -6645,7 +6645,7 @@ function lmsSetLoginRoute(route){
   if(catWrap) catWrap.style.display = (route === 'ecsa') ? 'block' : 'none';
 }
 
-function lmsSetCompanion(type){
+function lmsSetCompanion(type, _silent){
   var requestedType = type || 'ir';
   var rawTier = (_lmsProgress||{}).tier || '';
   var userTier = (rawTier === 'ir' || rawTier === 'ecsa' || rawTier === 'both') ? rawTier : 'ir';
@@ -6726,11 +6726,14 @@ function lmsSetCompanion(type){
       _stdBadge.style.display = '';
     }
   }
-  // Ensure the course panel is visible (companion content lives in lms-dash-course)
-  var _home = document.getElementById('lms-dash-home');
-  var _course = document.getElementById('lms-dash-course');
-  if(_home) _home.style.display = 'none';
-  if(_course) _course.style.display = 'block';
+  // Only switch to course panel view when user explicitly clicked a companion toggle
+  // (_silent=true means called from lmsShowDash init — don't hide the home cards)
+  if(!_silent){
+    var _home = document.getElementById('lms-dash-home');
+    var _course = document.getElementById('lms-dash-course');
+    if(_home) _home.style.display = 'none';
+    if(_course) _course.style.display = 'block';
+  }
 
   // Show content for selected companion
   var tc2 = document.getElementById('lms-tracks-container');
@@ -9652,7 +9655,7 @@ function lmsShowDash(){lmsDashGoHome();lmsDashUpdateCards();
     else if(_urlSub==='unisa'&&typeof lmsUnisaRender==='function'){setTimeout(function(){lmsShowView('lms-unisa');if(typeof lmsUnisaRender==='function')lmsUnisaRender();},100);}
     window._lmsRestoreSubpath=null;
   }catch(e){}
-  setTimeout(function(){ lmsSetCompanion(_lmsCompanionType); }, 50);
+  setTimeout(function(){ lmsSetCompanion(_lmsCompanionType, true); }, 50); // silent: keep home cards visible
   // Restore saved level (default 1 for new students) — user-namespaced key takes priority
   var savedLevel=1;
   try{
