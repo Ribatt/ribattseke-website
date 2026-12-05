@@ -1078,6 +1078,9 @@ function hubShow(id,btn){
   if(id==='hub-invoices') invRender();
   if(id==='hub-grp'&&typeof grpKeyRender==='function') grpKeyRender();
   if(id==='hub-ppapers'&&typeof ppRender==='function') ppRender();
+  if(id==='hub-pvdesign'&&typeof pvdInit==='function') pvdInit();
+  if(id==='hub-drawing'&&typeof drawInit==='function') drawInit();
+  if(id==='hub-pmgr'&&typeof pmgrInit==='function') pmgrInit();
 }
 /* hubClose: hide current panel, return to hub-home main menu */
 window.hubClose=function(){
