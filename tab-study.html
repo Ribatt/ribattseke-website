@@ -539,6 +539,15 @@
       <!-- DASHBOARD VIEW -->
       <div id="lms-dash" class="lms-view">
 
+        <!-- ══ PORTAL SUB-BAR (companion selector) — ALWAYS at top, visible in both home and course views ══ -->
+        <div class="portal-subbar" id="lms-companion-subbar">
+          <span class="portal-subbar-label">Companion</span>
+          <div id="lms-companion-toggle">
+            <button id="lms-tog-ir" class="tog-active" onclick="lmsSetCompanion('ir')">Installation Rules</button>
+            <button id="lms-tog-ecsa" onclick="lmsSetCompanion('ecsa')">ECSA Companion</button>
+          </div>
+        </div>
+
         <!-- ══ DASHBOARD HOME ══ -->
         <div id="lms-dash-home">
 <style>
@@ -869,15 +878,6 @@
           </div><!-- /lms-course-cards -->
           </div><!-- /dash-content-wrap -->
         </div><!-- /lms-dash-home -->
-
-        <!-- ══ PORTAL SUB-BAR (companion selector) — persistent, shown in both home and course views ══ -->
-        <div class="portal-subbar" id="lms-companion-subbar">
-          <span class="portal-subbar-label">Companion</span>
-          <div id="lms-companion-toggle">
-            <button id="lms-tog-ir" class="tog-active" onclick="lmsSetCompanion('ir')">Installation Rules</button>
-            <button id="lms-tog-ecsa" onclick="lmsSetCompanion('ecsa')">ECSA Companion</button>
-          </div>
-        </div>
 
         <!-- ══ COURSE VIEW (shown when a book is opened) ══ -->
         <div id="lms-dash-course" style="display:none;">
